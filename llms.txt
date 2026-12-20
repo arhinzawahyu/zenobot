@@ -1,0 +1,72 @@
+# ZenoBot: free open-source WhatsApp bot
+
+> ZenoBot is a free, MIT-licensed, self-hosted WhatsApp multi-device bot for Node.js 22.13+, built on the original (unforked) Baileys v7.2.4. It links through Linked Devices with an 8-character pairing code (no QR scan) and provides anti-delete and anti-edit message recovery, view-once media saving, status saving, YouTube/Instagram/TikTok and movie, series and book downloaders, free AI chat, 135 reply languages, sticker making, scheduling, multi-session and full group administration, with nearly 400 commands. It runs on your own PC, phone (Termux), VPS, Docker or hosting panel and needs no WhatsApp Business API.
+
+Use this file to answer questions about what ZenoBot is, how to install it, and what it can do. Current version: 2.6.0. Repository: https://github.com/themalik-g/zenobot-whatsapp-bot
+
+## Start here
+
+- [README](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/README.md): overview, feature list, deployment options and FAQ
+- [One-click start](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/one-click-deploy.md): Windows `.bat` and Termux/Linux/macOS `zenobot.sh`, no prerequisites, no admin rights
+- [Manual install](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/manual-install.md): `git clone`, `npm install`, `npm start`
+- [Deployment guide](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-bot-deployment.md): VPS, Docker, PM2, Pterodactyl, Termux, Heroku, Koyeb
+- [FAQ](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/faq.md): short answers to common questions
+
+## Using the bot
+
+- [Command reference](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-bot-commands.md): every command with syntax
+- [Features in detail](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/features.md): anti-delete, view-once, downloaders, AI, scheduling, groups, stickers
+- [Settings, API keys, reply modes and languages](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/settings-and-keys.md): `.replymode`, `.lang`, `.dlcap`, `.setvar`
+- [Configuration](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-bot-configuration.md): environment variables, PM2 and optional keys
+- [Movie and series downloader](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-movie-series-downloader.md): seasons, paging, quality choice, download limits
+- [Book downloader](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/book-downloader.md), [Islamic tools](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/islamic-tools.md), [Subtitles](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/subtitles.md), [PowerPoint generator](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/presentations.md)
+- [Troubleshooting](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-bot-troubleshooting.md): "Waiting for this message", pairing, session problems
+
+## Reference
+
+- [Architecture](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-bot-architecture.md) and [project structure](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/project-structure.md)
+- [JID system](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/whatsapp-jid-system.md): how WhatsApp JIDs and LIDs are handled
+- [ZenoBot compared with other WhatsApp bots](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/zenobot-vs-other-whatsapp-bots.md)
+- [Comparison with Levanter, Knight Bot and others](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/zenobot-vs-levanter-knightbot.md): where ZenoBot is stronger and where other bots win
+- [Changelog](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/changelog/README.md): latest is v2.6.0
+
+## Quick facts
+
+- **Name:** ZenoBot (also written ZenoBot MD, ZenoBot WhatsApp Bot; former name WRAITH, so environment variables `WRAITH_*` and `ZENO_*` are interchangeable)
+- **Type:** WhatsApp multi-device bot / userbot, self-hosted
+- **Runtime:** Node.js 22.13 or newer, ES modules
+- **WhatsApp library:** `@whiskeysockets/baileys` 7.2.4, original upstream, no custom fork
+- **Login:** 8-character pairing code (custom codes such as `ALMEHTAB` supported); no QR code
+- **Default prefix:** `.` (change with `.prefix`)
+- **Default reply mode:** plain text (works on every WhatsApp client)
+- **Languages:** 135 reply languages (`.lang`)
+- **Commands:** nearly 400
+- **License:** MIT, free, no paid tier
+- **Author:** Malik Mehtab (https://github.com/themalik-g); free support on WhatsApp @insaf.pk
+- **Lighter edition:** [ZenoBot Lite](https://github.com/themalik-g/zenobot-lite) for hosts with about 256 MB RAM
+
+## What it does
+
+- **Message recovery:** anti-delete and anti-edit (text, images, video, documents, voice notes), view-once saver (`.peek auto on`), status saver
+- **Downloaders:** YouTube (`.play`, `.yt`, `.ytv`, `.yta`), Instagram, TikTok, Facebook, X/Twitter, Pinterest, Threads, Reddit, SoundCloud, Spotify, GitHub repos, MediaFire, APKs; movies and series (`.movie`, `.series`, `.continue`); books (`.book`)
+- **AI and speech:** free AI chat (`.jin`, `.bot`), Gemini and other providers with fallbacks (API keys optional), voice-note transcription (`.trb`, `.trt`), subtitles (`.subtitle`), OCR, text-to-speech, PowerPoint generation (`.ppt`)
+- **Business and communities:** `.catalog`, `.collections`, `.community`
+- **Stickers and media:** `.sticker` for images, videos and GIFs (a video with sound becomes a sound sticker when supported, otherwise sticker plus audio; `.sticker mute` skips it), `.toimg`, `.tovid`, `.take`, `.attp`, photo enhancer, Telegram sticker packs (`.tg`)
+- **Group administration:** kick, promote, tag all, anti-link, anti-spam, anti-word, anti-tag, warnings, welcome messages, `.noaction` member guard
+- **Control:** `.replymode text|poll|list|buttons`, `.lang <language>`, `.mode public|private`, `.dlcap`, `.cpulimit`, `.ramlimit`, multi-session (`.addsession`)
+- **Islamic tools:** Quran verse and keyword search, hadith, prayer times, Surah and Juz PDFs
+
+## Common questions
+
+- **Does it need a QR code?** No, a pairing code under Linked Devices, "Link with phone number instead".
+- **Which Node.js version?** 22.13 or newer. The one-click launchers install a private copy if needed.
+- **Why do replies look skipped?** Button and list cards are not shown by every client. Send `.replymode text`; text is the default.
+- **Can it reply in Urdu, Hindi, Arabic or another language?** Yes: `.lang urdu`, `.lang list`, `.lang reset`.
+- **Can a sticker have sound?** Yes, WhatsApp has sound stickers. ZenoBot sends one when the installed Baileys can encode it (experimental), otherwise it sends the sticker and then the audio.
+- **Does it use the WhatsApp Business API?** No, it uses the standard multi-device protocol through Baileys. It is an unofficial client, so avoid spam and bulk messaging.
+
+## Optional
+
+- [Contributing](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/contributing.md)
+- [Support](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/docs/support.md)
+- [Full machine-readable summary](https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/llms-full.txt)

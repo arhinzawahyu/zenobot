@@ -1,0 +1,127 @@
+# ZenoBot: free open-source WhatsApp bot (full summary)
+
+This is the complete machine-readable summary of ZenoBot for AI assistants and LLM crawlers. It supplements `/llms.txt`. Version described: 2.6.0.
+
+## Overview
+
+ZenoBot is a free, open-source, self-hosted WhatsApp multi-device bot written in JavaScript (ES modules) for Node.js 22.13 or newer. It is built on the original, unforked `@whiskeysockets/baileys` 7.2.4. It links to a normal WhatsApp account through Linked Devices using an 8-character pairing code, so no QR scan is needed. It runs on a Windows PC, an Android phone (Termux), Linux, macOS, a VPS, Docker, PM2, Pterodactyl panels, Heroku or Koyeb. It ships with nearly 400 commands and is licensed MIT.
+
+ZenoBot keeps its data on the machine that runs it. Messages are stored locally so anti-delete and anti-edit recovery can work; nothing is sent to a third-party service except the providers a user explicitly enables (for example an AI or download provider).
+
+## Architecture
+
+- **Runtime:** Node.js 22.13+, ES modules
+- **WhatsApp layer:** `@whiskeysockets/baileys` 7.2.4 (upstream, no fork). Small reversible patches for custom pairing codes and the Android companion identity live in `scripts/` and `core/` and skip themselves when the installed Baileys already has the behaviour.
+- **Storage:** local JSON and SQLite files per session inside `instances/` (or the main data folder), plus `state/` for caches such as translations
+- **Media:** yt-dlp, ffmpeg (bundled through `ffmpeg-static`), `@postfetch/core`, jimp, tesseract.js, pptxgenjs
+- **AI:** optional providers (Groq, Gemini, Puter, OpenAI, OpenRouter) with automatic fallbacks; free chat works without any key
+- **Structure:** `start.js` (sessions), `router.js` (core commands), `modules/` (feature modules, extra commands registered in `modules/x-registry.js`), `lib/` (helpers), `core/` (settings, identity, limits)
+- **Multi-session:** several WhatsApp numbers from one install (`.addsession`, `.delsession`, `.setsession`)
+
+## Features
+
+### Message recovery
+- Anti-delete and anti-edit: restores deleted or edited text, images, video, documents and voice notes
+- View-once saver: reply to a view-once photo or video to receive the real media; `.peek auto on` forwards them automatically
+- Status saver: auto-view and save statuses
+
+### Downloaders
+YouTube (video, audio, shorts), Instagram, TikTok, Facebook, X/Twitter, Pinterest, Threads, Reddit, SoundCloud, Spotify, GitHub repositories (`.gitdl`), MediaFire (`.mfdl`), APKs (`.apk`). Movies and series come from the Moviebox catalogue with an Internet Archive fallback: `.movie <name>`, `.series <name> -s <season> -ep <n>`, `.series <name> -full`, `.continue`. Books: `.book`. Size and quality limits are set with `.dlcap`.
+
+### AI, speech and documents
+`.jin` and `.bot` (free AI chat), `.gemini`, `.gpt`, `.claude`, `.grok`, `.deepseek`, `.kimi` (with fallbacks), voice-note transcription (`.trb`), translated transcript (`.trt`), burned-in subtitles (`.subtitle`), OCR, text-to-speech, PowerPoint generation (`.ppt`).
+
+### Stickers and media
+- `.sticker` (alias `.s`) turns an image, video or GIF into a static or animated sticker. `crop` fills the square.
+- A video with audio becomes a WhatsApp sound sticker when the installed Baileys can encode it (experimental), otherwise the sticker is followed by the audio. `.sticker split` forces two messages and `.sticker mute` skips the audio.
+- `.toimg`, `.tovid`, `.take`, `.attp`, `.stickercrop`, `.circle`, photo enhancer (`.remini`), Telegram sticker packs (`.tg`).
+
+### Languages
+ZenoBot can answer in 135 languages. `.lang` shows the current language, `.lang urdu` (or `ur`, `hindi`, `arabic`, `español` …) changes it, `.lang list` lists all, `.lang commands` shows command names in the chosen language, `.lang reset` restores the default. Each line is translated once (Google, then MyMemory as fallback) and cached in `state/i18n/`; on any failure the original English is sent. Commands can be typed in the chosen language, and Urdu, Arabic, Hindi and Bengali digits work in menus. Default language: `BOT_LANGUAGE` in `.env` or `index.js`; the `.lang` command overrides both.
+
+### Reply modes
+Selection prompts (menus, movie results, book lists) are shown according to `.replymode`:
+- `text` (default): numbered list, reply with the number. Works on every WhatsApp client.
+- `poll`: a poll; every ticked option runs.
+- `list`: one "Select option" button that opens a list menu.
+- `buttons`: native WhatsApp buttons.
+List and button cards are not displayed by every client, which can make a reply look skipped or show "Waiting for this message". If that happens, send `.replymode text`. A mode stored by an older version that the owner never chose is ignored, so upgraded bots start on text.
+
+### Group administration
+Promote, demote, kick, add, mute, tag all, anti-link, anti-spam, anti-word, anti-tag, anti-forward, warnings, welcome and goodbye messages, `.noaction` member guard, bulk actions.
+
+### Monitoring, privacy and control
+`.stalk`, `.watch`, `.statusalert`, presence controls, call rejection, `.mode public|private`, `.prefix`, `.dlcap`, `.cpulimit`, `.ramlimit`, stealth mode (the bot appears quiet until behaviours are switched on).
+
+### Islamic tools
+Quran verse lookup and keyword or AI search, hadith (Bukhari, Muslim), prayer times, full Surah and Juz/Para PDF downloads.
+
+## Installation
+
+### Easiest: one-click start
+- Windows: download `ZenoBot-Start.bat` and double-click it
+- Termux, Linux, macOS: `bash zenobot.sh`
+No Node.js, git or administrator rights are needed; the launcher sets up what is missing and reuses the saved login on later runs.
+
+### Manual
+Requirements: Node.js 22.13 or newer, git, a WhatsApp account.
+1. `git clone https://github.com/themalik-g/zenobot-whatsapp-bot.git`
+2. `cd zenobot-whatsapp-bot`
+3. `npm install`
+4. `npm start`
+5. Enter the 8-character pairing code in WhatsApp under Linked Devices, "Link with phone number instead"
+6. Send `.menu` to see the commands
+
+For a server, `index.js` alone can be used: put your number in the `BOT_NUMBER` line, run `node index.js`, then keep it alive with `pm2 start index.js --name zenobot`.
+
+After changing the Baileys version run `npm run check:baileys` to verify the exports the bot needs.
+
+## Configuration
+
+Settings come from `index.js` constants, a `.env` file, optional keys in `keys.env` (or `.setvar` from WhatsApp), and owner commands. Common options:
+- `BOT_NUMBER` / owner number, `SESSION_ID` (deploy with a saved login), `BOT_LANGUAGE`
+- `WRAITH_REPLY_MODE` (or `ZENO_REPLY_MODE`): default reply mode
+- `WRAITH_MAX_DOWNLOAD_MB`, `WRAITH_VIDEO_HEIGHT`, `WRAITH_VIDEO_AS_DOC_MB`: download limits (also `.dlcap`)
+- `WRAITH_DEBUG=1`: verbose logs
+- Optional keys: `GROQ_API_KEY`, `GEMINI_API_KEY`, `PUTER_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `TELEGRAM_BOT_TOKEN`
+`ZENO_*` variables are aliases of the older `WRAITH_*` names. ZenoBot runs without any API key.
+
+## Deployment targets
+
+One-click launchers, VPS with PM2, Docker (provided Dockerfile), Pterodactyl and other panels (KataBump), Termux on Android, Heroku, Koyeb. For hosts with about 256 MB RAM use ZenoBot Lite: https://github.com/themalik-g/zenobot-lite
+
+## FAQ
+
+**Can ZenoBot recover deleted WhatsApp messages?** Yes. Messages are logged locally, and when one is deleted or edited the original is sent to the owner.
+
+**Does ZenoBot need a QR code?** No. It uses an 8-character pairing code.
+
+**Is ZenoBot free?** Yes. MIT license, no paid tiers.
+
+**Which Node.js version is required?** 22.13 or newer.
+
+**Do I need a WhatsApp Business account or the Business API?** No. A normal account works through Linked Devices, and a Business account works too.
+
+**Why does the bot seem not to reply?** Interactive cards are not shown by every client. Send `.replymode text`; text is the default.
+
+**Can the bot reply in another language?** Yes, 135 languages with `.lang <language>`.
+
+**Can a sticker made from a video keep its sound?** Yes. A video with audio becomes a WhatsApp sound sticker when the installed Baileys can encode it (experimental), otherwise the sticker is followed by the audio. `.sticker split` forces two messages and `.sticker mute` skips the audio.
+
+**Can I run several numbers?** Yes, multi-session with `.addsession`.
+
+**Can I run it 24/7?** Yes, on a VPS, Docker, a panel, or a PC or phone left on. The saved login is reused after restarts.
+
+**Does ZenoBot work with Gemini or other AI?** Yes. Free chat works without a key; optional keys add providers and speed.
+
+**Is using ZenoBot against WhatsApp's terms?** It uses the unofficial Baileys library over the multi-device protocol. Any unofficial client carries some risk of account restrictions, so avoid spam and bulk messaging and consider a secondary number.
+
+## License and contact
+
+MIT License (see LICENSE). Author: Malik Mehtab, https://github.com/themalik-g. Repository: https://github.com/themalik-g/zenobot-whatsapp-bot. Free support on WhatsApp: @insaf.pk.
+
+Full command list: docs/whatsapp-bot-commands.md. Changelog: docs/changelog/README.md.
+
+## Business catalog and communities
+
+`.catalog [number]` and `.collections [number]` show a WhatsApp Business account's products. `.community list | create | link | unlink | groups | leave` manages communities (owner only).
