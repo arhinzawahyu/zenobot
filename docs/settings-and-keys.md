@@ -42,7 +42,7 @@ Commands that ask you to choose something (movie results, book lists, menus) can
 - `.replymode list` — one "Select option" button that opens a list menu (some clients cannot display it)
 - `.replymode buttons` — native WhatsApp buttons (some clients show "Waiting for this message")
 
-**Replies missing?** Cards (list and buttons) are not rendered by every WhatsApp client, so the answer can look skipped. Text is the default for that reason. A mode you set with `.replymode` is kept; a mode stored by an older version that was never set by you is ignored, so upgraded bots start on text. Set the environment variable `WRAITH_REPLY_MODE` (or `ZENO_REPLY_MODE`) to choose another default.
+**Replies missing?** Cards (list and buttons) are not rendered by every WhatsApp client, so the answer can look skipped. Text is the default for that reason. A mode you set with `.replymode` is kept; a mode stored by an older version that was never set by you is ignored, so upgraded bots start on text. Set the environment variable `ZENO_REPLY_MODE` (or `ZENO_REPLY_MODE`) to choose another default.
 
 A few messages whose whole point is a one-tap button (copy code, open link) are still sent as real buttons in every mode.
 

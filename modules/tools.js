@@ -17,7 +17,7 @@ import { getVar } from '../core/vars.js';
 const ocrQueue = new PQueue({ concurrency: 2 });
 
 const TMP_DIR = () => {
-  const dir = path.resolve(process.env.WRAITH_DATA_DIR || process.cwd(), 'data', 'tmp');
+  const dir = path.resolve(process.env.ZENO_DATA_DIR || process.cwd(), 'data', 'tmp');
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 };

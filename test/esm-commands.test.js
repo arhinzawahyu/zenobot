@@ -2,7 +2,7 @@
 import assert from 'node:assert';
 import { test } from 'node:test';
 import { getEsmApiKey, fetchEsmApi } from '../lib/esm.js';
-import { jindlCommand, jinvideoCommand, jinytsearchCommand, jinimageCommand, jinaiCommand, jinapkCommand } from '../modules/esm-commands.js';
+import { esmCommand, esmvideoCommand, esmsearchCommand, esmimageCommand, esmaiCommand, esmapkCommand } from '../modules/esm-commands.js';
 
 test('ESM API helper module', async () => {
   const key = getEsmApiKey();
@@ -11,12 +11,12 @@ test('ESM API helper module', async () => {
 });
 
 test('ESM commands module exports', () => {
-  assert.strictEqual(typeof jindlCommand, 'function');
-  assert.strictEqual(typeof jinvideoCommand, 'function');
-  assert.strictEqual(typeof jinytsearchCommand, 'function');
-  assert.strictEqual(typeof jinimageCommand, 'function');
-  assert.strictEqual(typeof jinaiCommand, 'function');
-  assert.strictEqual(typeof jinapkCommand, 'function');
+  assert.strictEqual(typeof esmCommand, 'function');
+  assert.strictEqual(typeof esmvideoCommand, 'function');
+  assert.strictEqual(typeof esmsearchCommand, 'function');
+  assert.strictEqual(typeof esmimageCommand, 'function');
+  assert.strictEqual(typeof esmaiCommand, 'function');
+  assert.strictEqual(typeof esmapkCommand, 'function');
 });
 
 test('ESM commands usage responses without args', async () => {
@@ -29,23 +29,23 @@ test('ESM commands usage responses without args', async () => {
   };
   const msg = { key: { remoteJid: '12345@s.whatsapp.net' } };
 
-  await jindlCommand(mockSock, '12345@s.whatsapp.net', msg, []);
-  assert.ok(sent[0].content.text.includes('Usage: `.jindl'));
+  await esmCommand(mockSock, '12345@s.whatsapp.net', msg, []);
+  assert.ok(sent[0].content.text.includes('Usage: `.esm'));
 
-  await jinvideoCommand(mockSock, '12345@s.whatsapp.net', msg, []);
-  assert.ok(sent[1].content.text.includes('Usage: `.jinvideo'));
+  await esmvideoCommand(mockSock, '12345@s.whatsapp.net', msg, []);
+  assert.ok(sent[1].content.text.includes('Usage: `.esmvideo'));
 
-  await jinytsearchCommand(mockSock, '12345@s.whatsapp.net', msg, []);
-  assert.ok(sent[2].content.text.includes('Usage: `.jinytsearch'));
+  await esmsearchCommand(mockSock, '12345@s.whatsapp.net', msg, []);
+  assert.ok(sent[2].content.text.includes('Usage: `.esmsearch'));
 
-  await jinimageCommand(mockSock, '12345@s.whatsapp.net', msg, []);
-  assert.ok(sent[3].content.text.includes('Usage: `.jinimage'));
+  await esmimageCommand(mockSock, '12345@s.whatsapp.net', msg, []);
+  assert.ok(sent[3].content.text.includes('Usage: `.esmimage'));
 
-  await jinaiCommand(mockSock, '12345@s.whatsapp.net', msg, []);
-  assert.ok(sent[4].content.text.includes('Usage: `.jinai'));
+  await esmaiCommand(mockSock, '12345@s.whatsapp.net', msg, []);
+  assert.ok(sent[4].content.text.includes('Usage: `.esmai'));
 
-  await jinapkCommand(mockSock, '12345@s.whatsapp.net', msg, []);
-  assert.ok(sent[5].content.text.includes('Usage: `.jinapk'));
+  await esmapkCommand(mockSock, '12345@s.whatsapp.net', msg, []);
+  assert.ok(sent[5].content.text.includes('Usage: `.esmapk'));
 });
 
 test('tovid command exports and router routing', async () => {

@@ -85,13 +85,13 @@ function loadEnvFile(file) {
 loadEnvFile(path.join(__dirname, '.env'));
 process.env.BOT_LANGUAGE_DEFAULT = BOT_LANGUAGE;
 
-// ZenoBot: ZENO_* variables are aliases for the legacy WRAITH_* names.
+// ZenoBot: legacy WRAITH_* variables are still accepted as aliases for ZENO_* names.
 for (const k of Object.keys(process.env)) {
-  if (k.startsWith('ZENO_')) {
-    const legacy = 'WRAITH_' + k.slice(7);
+  if (k.startsWith('WRAITH_')) {
+    const modern = 'ZENO_' + k.slice(7);
 
-    if (process.env[legacy] === undefined) {
-      process.env[legacy] = process.env[k];
+    if (process.env[modern] === undefined) {
+      process.env[modern] = process.env[k];
     }
   }
 }
@@ -107,10 +107,10 @@ if (!process.env.UV_THREADPOOL_SIZE) {
 // 3. Constants
 // ─────────────────────────────────────────────
 const SOURCE =
-  'https://github.com/themalik-g/zenobot-whatsapp-bot.git';
+  'https://github.com/arhinzawahyu/zenobot.git';
 
 const BRANCH =
-  process.env.WRAITH_BRANCH || 'main';
+  process.env.ZENO_BRANCH || 'master';
 
 // BOT_NUMBER above is now the primary manual number.
 const HARDCODED_BOT_NUMBER = BOT_NUMBER;
@@ -127,7 +127,7 @@ const ADD_MODE =
 const PROMPT_TIMEOUT_MS = (() => {
   const n = Number(
     String(
-      process.env.WRAITH_PROMPT_TIMEOUT_MS ?? ''
+      process.env.ZENO_PROMPT_TIMEOUT_MS ?? ''
     ).trim()
   );
 
@@ -169,7 +169,7 @@ const veil = () => {
     violet(' · · · · · · · · · · ·')
   );
   console.log(
-    violet(' a l - j i n')
+    violet(' z e n o b o t')
   );
   console.log(
     violet(' · · · · · · · · · · ·')
@@ -186,7 +186,7 @@ const veil = () => {
 //   3. null
 //
 // IMPORTANT:
-// WRAITH_PHONE / WRAITH_NUMBER are NOT checked.
+// ZENO_PHONE / ZENO_NUMBER are NOT checked.
 // ─────────────────────────────────────────────
 const PHONE_RE = /^\d{10,15}$/;
 
@@ -256,7 +256,7 @@ function repoRoot() {
   const dir =
     path.join(
       __dirname,
-      'wraith'
+      'zenobot'
     );
 
   if (
@@ -785,7 +785,7 @@ const workerBacklog = [];
 const hosted = new Map();            // sessionId → number (re-sent to a respawned worker)
 
 // Heap limit follows the memory the container really has (cgroup aware):
-// 512 MB → 256 MB heap · 1 GB → 512 MB · 2 GB+ → 1 GB. WRAITH_MAX_OLD_SPACE_SIZE overrides.
+// 512 MB → 256 MB heap · 1 GB → 512 MB · 2 GB+ → 1 GB. ZENO_MAX_OLD_SPACE_SIZE overrides.
 function defaultHeapMb() {
   let total = os.totalmem();
   for (const f of ['/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory/memory.limit_in_bytes']) {
@@ -802,7 +802,7 @@ function defaultHeapMb() {
 
 // Young-generation size: V8's default (16 MB semi-space ≈ 48 MB young gen) is wasteful on small boxes.
 function defaultSemiSpaceMb() {
-  const env = Number(process.env.WRAITH_SEMI_SPACE_MB);
+  const env = Number(process.env.ZENO_SEMI_SPACE_MB);
   if (Number.isFinite(env) && env > 0) return Math.round(env);
   let total = os.totalmem();
   for (const f of ['/sys/fs/cgroup/memory.max', '/sys/fs/cgroup/memory/memory.limit_in_bytes']) {
@@ -817,14 +817,14 @@ function defaultSemiSpaceMb() {
 function ensureWorker(root) {
   if (worker) return worker;
 
-  const maxOldSpace = process.env.WRAITH_MAX_OLD_SPACE_SIZE || String(defaultHeapMb());
+  const maxOldSpace = process.env.ZENO_MAX_OLD_SPACE_SIZE || String(defaultHeapMb());
   const args = [
     `--max-old-space-size=${maxOldSpace}`,
     `--max-semi-space-size=${defaultSemiSpaceMb()}`,
     '--expose-gc',
     '--disable-warning=ExperimentalWarning',   // node:sqlite prints this once on Node 22
   ];
-  if (process.env.WRAITH_V8_POOL_SIZE) args.push(`--v8-pool-size=${process.env.WRAITH_V8_POOL_SIZE}`);
+  if (process.env.ZENO_V8_POOL_SIZE) args.push(`--v8-pool-size=${process.env.ZENO_V8_POOL_SIZE}`);
   args.push(path.join(root, 'start.js'));
 
   const env = {
@@ -834,9 +834,9 @@ function ensureWorker(root) {
     // Two arenas + an early trim keeps the runtime AND its ffmpeg / yt-dlp children small.
     MALLOC_ARENA_MAX: process.env.MALLOC_ARENA_MAX || '2',
     MALLOC_TRIM_THRESHOLD_: process.env.MALLOC_TRIM_THRESHOLD_ || '131072',
-    WRAITH_REPO_ROOT: root,
-    WRAITH_SESSION_ID: 'main',
-    WRAITH_DATA_DIR: instDir(root, 'main'),
+    ZENO_REPO_ROOT: root,
+    ZENO_SESSION_ID: 'main',
+    ZENO_DATA_DIR: instDir(root, 'main'),
   };
 
   say(cyan(`starting ZenoBot runtime (heap ${maxOldSpace} MB)`));
@@ -853,7 +853,7 @@ function ensureWorker(root) {
   route(proc.stderr, process.stderr);
 
   proc.on('message', m => {
-    if (m?.type === 'wraith:linked' && m.sessionId) {
+    if (m?.type === 'zenobot:linked' && m.sessionId) {
       try { children.get(m.sessionId)?.resolveLinked?.(true); } catch {}
     }
     if (m?.type === 'host:started' && m.sessionId) {
@@ -1222,11 +1222,11 @@ process.on(
 function sessionIdConfig() {
   const cli = process.argv.find(a => a.startsWith('--session-id='));
   const id = String(
-    (cli ? cli.slice(13) : '') || process.env.SESSION_ID || process.env.JIN_SESSION_ID || SESSION_ID || ''
+    (cli ? cli.slice(13) : '') || process.env.SESSION_ID || SESSION_ID || ''
   ).trim();
   if (!id) return null;
   const api = String(
-    process.env.SESSION_API || process.env.JIN_SESSION_API || SESSION_API || ''
+    process.env.SESSION_API || SESSION_API || ''
   ).trim().replace(/\/+$/, '');
   return { id, api };
 }
@@ -1357,7 +1357,7 @@ async function restoreFromSessionId(root) {
 
       say(
         grey(
-          '  → set SESSION_ID (from the Jin pairing site), or BOT_NUMBER at the top of index.js, or use --phone=923001234567'
+          '  → set SESSION_ID (from the ZenoBot session site), or BOT_NUMBER at the top of index.js, or use --phone=923001234567'
         )
       );
 

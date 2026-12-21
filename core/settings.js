@@ -68,7 +68,7 @@ export function getReplyMode() {
   // default; a saved mode is honoured only when the owner chose it with .replymode (replyModeSet flag),
   // so an old stored "list" from the previous default does not keep hiding replies.
   const st = load();
-  const m = (st.replyModeSet ? st.replyMode : null) || process.env.WRAITH_REPLY_MODE;
+  const m = (st.replyModeSet ? st.replyMode : null) || process.env.ZENO_REPLY_MODE;
   if (m === 'poll') return 'poll';
   if (m === 'buttons') return 'buttons';
   if (m === 'list') return 'list';

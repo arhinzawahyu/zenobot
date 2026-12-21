@@ -9,7 +9,7 @@
 #  - Node.js is NOT required. Prefer the default launcher (zenobot.sh) if anything misbehaves.
 # ─────────────────────────────────────────────
 cd "$(dirname "$0")" || exit 1
-RAW="https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js"
+RAW="https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/index.js"
 say() { printf '\n\033[1;35m[ZenoBot·Bun]\033[0m %s\n' "$*"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 fetch() { # fetch URL OUTFILE
@@ -63,8 +63,8 @@ if [ ! -f index.js ]; then
 fi
 
 # 4) number (asked once) ─────────────────────
-# A linked session lives in instances/ (bot next to index.js) or wraith/instances/ (bot downloaded by the launcher).
-linked() { [ -n "$(ls -A instances 2>/dev/null)" ] || [ -n "$(ls -A wraith/instances 2>/dev/null)" ]; }
+# A linked session lives in instances/ (bot next to index.js) or zenobot/instances/ (bot downloaded by the launcher).
+linked() { [ -n "$(ls -A instances 2>/dev/null)" ] || [ -n "$(ls -A zenobot/instances 2>/dev/null)" ]; }
 NUMFILE=".zenobot-number"
 if [ ! -s "$NUMFILE" ] && ! linked; then
   if [ -t 0 ]; then
@@ -92,7 +92,7 @@ while :; do
   [ "$code" -eq 0 ] && { say "Stopped."; break; }
   if [ $(( $(date +%s) - START )) -lt 40 ]; then FAILS=$((FAILS+1)); else FAILS=0; fi
   if [ "$FAILS" -ge 3 ]; then
-    say "Stopped: the bot failed 3 times in a row. Read the error above. Fall back to the default launcher with: bash zenobot.sh. Need help? WhatsApp @insaf.pk (docs/support.md)"
+    say "Stopped: the bot failed 3 times in a row. Read the error above. Fall back to the default launcher with: bash zenobot.sh. Need help? Open an issue: https://github.com/arhinzawahyu/zenobot/issues"
     exit 1
   fi
   say "Bot exited (code $code) — restarting in 5 s…"; sleep 5

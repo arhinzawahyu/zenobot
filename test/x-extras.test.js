@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-process.env.WRAITH_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'zenobot-x-'));
+process.env.ZENO_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'zenobot-x-'));
 
 const { evaluate } = await import('../modules/x-tools.js');
 const { textToPdf, jpegInfo, toLatin1 } = await import('../lib/pdf.js');

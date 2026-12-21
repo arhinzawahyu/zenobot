@@ -75,7 +75,7 @@ Every group participant has paired fields:
 {
   id: "278713363128439@lid",
   lid: "278713363128439@lid",
-  phoneNumber: "923257853673@s.whatsapp.net"
+  phoneNumber: "6281234567890@s.whatsapp.net"
 }
 ```
 
@@ -155,12 +155,12 @@ You **can** send to a LID directly, but only if the bot has an established Signa
 
 ## Debugging JID Resolution
 
-Set `WRAITH_DEBUG=1` (or `ZENO_DEBUG=1`) to trace:
+Set `ZENO_DEBUG=1` (or `ZENO_DEBUG=1`) to trace:
 
 ```
 [jid-resolver] getPNForLID failed: ...
 [jid-resolver] newsletterMetadata failed: ...
-[admin] kick → 923257853673@s.whatsapp.net
+[admin] kick → 6281234567890@s.whatsapp.net
 ```
 
 Every resolution path logs its source:

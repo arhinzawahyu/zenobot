@@ -74,9 +74,9 @@ export async function bookCommand(sock, chat, msg, args) {
       const safeName = (book.title || 'book')
         .replace(/[^\w\s-]/g, '').trim().slice(0, 60) || 'book';
 
-      const tmpBookDir = path.resolve(process.env.WRAITH_DATA_DIR || process.cwd(), 'data', 'tmp');
+      const tmpBookDir = path.resolve(process.env.ZENO_DATA_DIR || process.cwd(), 'data', 'tmp');
       fs.mkdirSync(tmpBookDir, { recursive: true });
-      const dest = path.join(tmpBookDir, `wraith-book-${Date.now()}${ext}`);
+      const dest = path.join(tmpBookDir, `zenobot-book-${Date.now()}${ext}`);
 
       try {
         await downloadToFile(
@@ -342,9 +342,10 @@ export async function lyricsCommand(sock, chat, msg, args) {
 }
 
 // ─────────────────────────────────────────────
-// .couplepp — random couple profile pics from repository
+// .couplepp — random couple profile pics
 // ─────────────────────────────────────────────
-const RAW_REPO = 'https://raw.githubusercontent.com/themalik-g/Couple-PP/main';
+const MALE_PICS = 'https://randomuser.me/api/portraits/men';
+const FEMALE_PICS = 'https://randomuser.me/api/portraits/women';
 
 export async function coupleppCommand(sock, chat, msg, args) {
   try {
@@ -358,13 +359,13 @@ export async function coupleppCommand(sock, chat, msg, args) {
     const pairs = [
       {
         num: n1,
-        male: `${RAW_REPO}/male/m${n1}.jpg`,
-        female: `${RAW_REPO}/female/f${n1}.jpg`,
+        male: `${MALE_PICS}/${n1}.jpg`,
+        female: `${FEMALE_PICS}/${n1}.jpg`,
       },
       {
         num: n2,
-        male: `${RAW_REPO}/male/m${n2}.jpg`,
-        female: `${RAW_REPO}/female/f${n2}.jpg`,
+        male: `${MALE_PICS}/${n2}.jpg`,
+        female: `${FEMALE_PICS}/${n2}.jpg`,
       },
     ];
 

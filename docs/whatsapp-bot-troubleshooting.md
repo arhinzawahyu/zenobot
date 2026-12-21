@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> **Still stuck?** Message **@insaf.pk** on WhatsApp with a screenshot of the error. See [Support](./support.md).
+> **Still stuck?** Open an [issue](https://github.com/arhinzawahyu/zenobot/issues) with a screenshot of the error and the console output. See also the [FAQ](./faq.md).
 
 ## Sound sticker does not play
 
@@ -22,7 +22,7 @@ It is renamed to `session.bak-<time>` next to the old session folder (the newest
 - Retry counter cache extended to 10 min with `maxMsgRetryCount: 5`
 - Group metadata cache so sender keys reach every participant
 - `react`, `delete`, `edit`, `forward`, `poll` no longer get a newsletter `contextInfo`
-- Default reply mode is plain text (the code now matches this; an old stored `list` that was never chosen with `.replymode` is ignored). Enable cards with `.replymode list` or `.replymode buttons`, or `WRAITH_REPLY_MODE=buttons`
+- Default reply mode is plain text (the code now matches this; an old stored `list` that was never chosen with `.replymode` is ignored). Enable cards with `.replymode list` or `.replymode buttons`, or `ZENO_REPLY_MODE=buttons`
 - If replies seem skipped, the client is not displaying list or button cards: send `.replymode text`
 
 **If it still happens (stale encryption sessions):**
@@ -30,7 +30,7 @@ It is renamed to `session.bak-<time>` next to the old session folder (the newest
 2. Delete only `instances/<id>/session/session-*.json` and `sender-key-*.json` (keep `creds.json`)
 3. Start the bot, then send one message from the recipient's side to rebuild the session
 
-Tunables: `WRAITH_MSG_STORE_MAX` (default 3000), `WRAITH_MSG_STORE_TTL_H` (default 24).
+Tunables: `ZENO_MSG_STORE_MAX` (default 3000), `ZENO_MSG_STORE_TTL_H` (default 24).
 
 ---
 
@@ -119,10 +119,10 @@ If the code still fails:
 **Cause:** The host or container limits the maximum number of processes/threads (`NPROC` or CGroup `pids.max`). When running multiple sessions, V8 and libuv background thread allocation exceeds the container thread ceiling.
 
 **Fix:**
-ZenoBot defaults `--v8-pool-size=2` and `UV_THREADPOOL_SIZE=2` for spawned session processes. If running many concurrent sessions on tight host limits, set `UV_THREADPOOL_SIZE` and `WRAITH_V8_POOL_SIZE` in your environment or `.env`:
+ZenoBot defaults `--v8-pool-size=2` and `UV_THREADPOOL_SIZE=2` for spawned session processes. If running many concurrent sessions on tight host limits, set `UV_THREADPOOL_SIZE` and `ZENO_V8_POOL_SIZE` in your environment or `.env`:
 ```bash
 UV_THREADPOOL_SIZE=2
-WRAITH_V8_POOL_SIZE=2
+ZENO_V8_POOL_SIZE=2
 ```
 
 ---

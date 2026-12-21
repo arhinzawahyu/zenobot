@@ -8,16 +8,16 @@
 try {
   await import('dotenv/config');
 } catch (err) {
-  if (process.env.WRAITH_DEBUG) {
+  if (process.env.ZENO_DEBUG) {
     console.warn('[zenobot] dotenv not loaded:', err?.code || err?.message || err);
   }
 }
 
-// ZenoBot: ZENO_* variables are aliases for the legacy WRAITH_* names.
+// ZenoBot: legacy WRAITH_* variables are still accepted as aliases for ZENO_* names.
 for (const k of Object.keys(process.env)) {
-  if (k.startsWith('ZENO_')) {
-    const legacy = 'WRAITH_' + k.slice(7);
-    if (process.env[legacy] === undefined) process.env[legacy] = process.env[k];
+  if (k.startsWith('WRAITH_')) {
+    const modern = 'ZENO_' + k.slice(7);
+    if (process.env[modern] === undefined) process.env[modern] = process.env[k];
   }
 }
 
@@ -85,15 +85,15 @@ const argVal = (name) => {
   return i !== -1 && argv[i + 1] ? argv[i + 1] : null;
 };
 
-// QR mode: `--qr` atau WRAITH_LINK_MODE=qr. QR memakai endpoint berbeda dari pairing code,
+// QR mode: `--qr` atau ZENO_LINK_MODE=qr. QR memakai endpoint berbeda dari pairing code,
 // jadi tetap bisa dipakai saat pairing code kena `rate-overlimit`.
-const QR_MODE = argv.includes('--qr') || /^qr$/i.test(String(process.env.WRAITH_LINK_MODE || '').trim());
+const QR_MODE = argv.includes('--qr') || /^qr$/i.test(String(process.env.ZENO_LINK_MODE || '').trim());
 
 const SESSION_ID_RE = /^[A-Za-z0-9_-]{1,32}$/;
-const MAIN_DATA_DIR = path.resolve(process.env.WRAITH_DATA_DIR || process.cwd());
+const MAIN_DATA_DIR = path.resolve(process.env.ZENO_DATA_DIR || process.cwd());
 
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'];
-const log = pino({ level: LOG_LEVELS.includes(process.env.WRAITH_LOG_LEVEL) ? process.env.WRAITH_LOG_LEVEL : 'silent' });
+const log = pino({ level: LOG_LEVELS.includes(process.env.ZENO_LOG_LEVEL) ? process.env.ZENO_LOG_LEVEL : 'silent' });
 
 const dye    = (c, s) => `\x1b[${c}m${s}\x1b[0m`;
 const grey   = s => dye(90, s);
@@ -104,9 +104,9 @@ const red    = s => dye(31, s);
 const violet = s => dye(35, s);
 const bold   = s => dye(1, s);
 
-const MESSAGE_STORE_MAX = Number(process.env.WRAITH_MSG_STORE_MAX || 1200);
-const MESSAGE_STORE_TTL_MS = Number(process.env.WRAITH_MSG_STORE_TTL_H || 12) * 60 * 60 * 1000;
-const VIEW_ONCE_CACHE_MAX = Number(process.env.WRAITH_VIEW_ONCE_CACHE_MAX || 50);
+const MESSAGE_STORE_MAX = Number(process.env.ZENO_MSG_STORE_MAX || 1200);
+const MESSAGE_STORE_TTL_MS = Number(process.env.ZENO_MSG_STORE_TTL_H || 12) * 60 * 60 * 1000;
+const VIEW_ONCE_CACHE_MAX = Number(process.env.ZENO_VIEW_ONCE_CACHE_MAX || 50);
 
 let versionPromise = null;
 function baileysVersion() {
@@ -318,7 +318,7 @@ async function requestPairingCode(rt, sock, number, attempt = 0) {
 }
 
 function notifyLinked(rt) {
-  try { process.send?.({ type: 'wraith:linked', sessionId: rt.id }); } catch (e) {
+  try { process.send?.({ type: 'zenobot:linked', sessionId: rt.id }); } catch (e) {
     try { console.error('[notifyLinked]', e?.message); } catch {}
   }
 }
@@ -533,7 +533,7 @@ async function ignite(rt) {
         try { reportOwnerBinding(rt, sock); }     catch (e) { try { console.error('[ignite:owner]', e?.message); } catch {} }
         // Minimal mode: scheduler, native extras, presence heartbeat, PPS sync, love ticker,
         // startup tasks (auto join/follow/contact card) all disabled.
-        const forceOwn = !rt.ownWarmedOnce || process.env.WRAITH_FORCE_OWN_SESSIONS === '1';
+        const forceOwn = !rt.ownWarmedOnce || process.env.ZENO_FORCE_OWN_SESSIONS === '1';
         rt.ownWarmedOnce = true;
         warmOwnIdentity(sock, { force: forceOwn, log: (m) => console.log(tag, grey(m)) })
           .then((r) => { if (r.devices) console.log(tag, grey(`own devices ready (${r.devices}${r.forced ? ', rebuilt' : ''})`)); })

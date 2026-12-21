@@ -13,7 +13,7 @@ import { perSession, forEachSession } from '../core/context.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const STATE = path.join(here, '..', 'state', 'lurk.json');
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 // ─────────────────────────────────────────────
 //  State

@@ -15,7 +15,7 @@ import { inState } from '../core/paths.js';
 import { sessionLocal } from '../core/context.js';
 
 const STATE = () => inState('presence.json');
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 const DEFAULTS = {
     alwaysOnline: false,

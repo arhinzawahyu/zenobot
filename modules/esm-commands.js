@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────
 // ZenoBot · modules/esm-commands.js
-// ESM API commands: .jindl .jinvideo .jinytsearch .jinimage .jinai .jinapk
+// ESM API commands: .esm .esmvideo .esmsearch .esmimage .esmai .esmapk
 // Endpoint names / parameters follow the live list on esm.apiis.dpdns.org
 // (AI endpoints take ?text= or ?prompt=, everything else takes ?url=).
 //
@@ -70,23 +70,23 @@ async function sendVideo(sock, chat, msg, file, caption) {
   await sock.sendMessage(chat, { video: { url: file }, mimetype: 'video/mp4', caption }, { quoted: msg });
 }
 
-// ── .jindl ───────────────────────────────────
-export async function jindlCommand(sock, chat, msg, args) {
+// ── .esm ───────────────────────────────────
+export async function esmCommand(sock, chat, msg, args) {
   const url = (args || []).join(' ').trim();
-  if (!url) return sock.sendMessage(chat, { text: '📥 Usage: `.jindl <media-url>`' }, { quoted: msg });
+  if (!url) return sock.sendMessage(chat, { text: '📥 Usage: `.esm <media-url>`' }, { quoted: msg });
   let st; let dest;
   try {
-    st = await sock.sendMessage(chat, { text: '📥 *Jindl:* fetching media via ESM API…' }, { quoted: msg });
+    st = await sock.sendMessage(chat, { text: '📥 *ESM:* fetching media via ESM API…' }, { quoted: msg });
 
     if (isYoutubeUrl(url)) {
-      dest = path.join(getTmpDir(), `jindl_${Date.now()}.mp4`);
+      dest = path.join(getTmpDir(), `esm_${Date.now()}.mp4`);
       const info = await esmYoutubeDownload(url, dest, { type: 'video', maxBytes: maxVideo(), budgetMs: getDownloadTimeoutMs() });
       await sendVideo(sock, chat, msg, dest, `${info.title ? `🎬 *${info.title}*\n\n` : ''}${BRAND}`);
     } else if (isInstagramUrl(url)) {
       const media = (await fetchEsmInstagram(url)).slice(0, MAX_IG_ITEMS);
       let sent = 0; let lastErr = null;
       for (const item of media) {
-        const file = path.join(getTmpDir(), `jindl_ig_${Date.now()}_${sent}.${item.isVideo ? 'mp4' : 'jpg'}`);
+        const file = path.join(getTmpDir(), `esm_ig_${Date.now()}_${sent}.${item.isVideo ? 'mp4' : 'jpg'}`);
         try {
           await downloadToFile(item.url, file, maxVideo(), 5, instagramDownloadHeaders());
           const content = item.isVideo
@@ -109,7 +109,7 @@ export async function jindlCommand(sock, chat, msg, args) {
       const items = await fetchEsmMedia(family, url);
       let sent = false; let lastErr = null;
       for (const item of items.slice(0, 3)) {
-        const file = path.join(getTmpDir(), `jindl_${Date.now()}.${item.isVideo ? 'mp4' : 'jpg'}`);
+        const file = path.join(getTmpDir(), `esm_${Date.now()}.${item.isVideo ? 'mp4' : 'jpg'}`);
         try {
           await downloadToFile(item.url, file, maxVideo());
           if (item.isVideo && isErrorPage(file)) throw new Error('download was an error page, not media');
@@ -125,7 +125,7 @@ export async function jindlCommand(sock, chat, msg, args) {
       }
       if (!sent) throw lastErr || new Error('No downloadable URL found in response.');
     }
-    await edit(sock, chat, st, '✅ *Jindl:* complete');
+    await edit(sock, chat, st, '✅ *ESM:* complete');
     await react(sock, msg, '☑');
   } catch (e) {
     // Fallback → built-in downloader (yt-dlp / social extractors)
@@ -134,7 +134,7 @@ export async function jindlCommand(sock, chat, msg, args) {
       const { ytdlCommand } = await import('./download.js');
       return await ytdlCommand(sock, chat, msg, [...(args || []), '--direct']);
     } catch (e2) {
-      await edit(sock, chat, st, `❌ *Jindl failed:* ${e.message}\nFallback: ${e2.message}`);
+      await edit(sock, chat, st, `❌ *ESM failed:* ${e.message}\nFallback: ${e2.message}`);
       await react(sock, msg, '❌');
     }
   } finally {
@@ -142,13 +142,13 @@ export async function jindlCommand(sock, chat, msg, args) {
   }
 }
 
-// ── .jinvideo ────────────────────────────────
-export async function jinvideoCommand(sock, chat, msg, args) {
+// ── .esmvideo ────────────────────────────────
+export async function esmvideoCommand(sock, chat, msg, args) {
   const query = (args || []).join(' ').trim();
-  if (!query) return sock.sendMessage(chat, { text: '🎬 Usage: `.jinvideo <YouTube url or search query>`' }, { quoted: msg });
+  if (!query) return sock.sendMessage(chat, { text: '🎬 Usage: `.esmvideo <YouTube url or search query>`' }, { quoted: msg });
   let st; let dest;
   try {
-    st = await sock.sendMessage(chat, { text: '🎬 *Jinvideo:* fetching video via ESM API…' }, { quoted: msg });
+    st = await sock.sendMessage(chat, { text: '🎬 *ESM Video:* fetching video via ESM API…' }, { quoted: msg });
 
     let target = query; let title = null;
     if (!isUrl(query)) {
@@ -160,13 +160,13 @@ export async function jinvideoCommand(sock, chat, msg, args) {
       throw new Error('ESM video download supports YouTube links only.');
     }
 
-    dest = path.join(getTmpDir(), `jinvideo_${Date.now()}.mp4`);
+    dest = path.join(getTmpDir(), `esmvideo_${Date.now()}.mp4`);
     const info = await esmYoutubeDownload(target, dest, { type: 'video', maxBytes: maxVideo(), budgetMs: getDownloadTimeoutMs() });
     const lines = [`🎬 *${info.title || title || 'YouTube Video'}*`];
     if (info.author) lines.push(`👤 ${info.author}`);
     if (info.duration) lines.push(`⏱ ${info.duration}`);
     await sendVideo(sock, chat, msg, dest, `${lines.join('\n')}\n\n${BRAND}`);
-    await edit(sock, chat, st, '✅ *Jinvideo:* complete');
+    await edit(sock, chat, st, '✅ *ESM Video:* complete');
     await react(sock, msg, '☑');
   } catch (e) {
     // Fallback → built-in yt-dlp video command
@@ -175,7 +175,7 @@ export async function jinvideoCommand(sock, chat, msg, args) {
       const { ytvCommand } = await import('./ytdlp-commands.js');
       return await ytvCommand(sock, chat, msg, args);
     } catch (e2) {
-      await edit(sock, chat, st, `❌ *Jinvideo failed:* ${e.message}\nFallback: ${e2.message}`);
+      await edit(sock, chat, st, `❌ *ESM Video failed:* ${e.message}\nFallback: ${e2.message}`);
       await react(sock, msg, '❌');
     }
   } finally {
@@ -183,13 +183,13 @@ export async function jinvideoCommand(sock, chat, msg, args) {
   }
 }
 
-// ── .jinytsearch ─────────────────────────────
-export async function jinytsearchCommand(sock, chat, msg, args) {
+// ── .esmsearch ─────────────────────────────
+export async function esmsearchCommand(sock, chat, msg, args) {
   const query = (args || []).join(' ').trim();
-  if (!query) return sock.sendMessage(chat, { text: '🔍 Usage: `.jinytsearch <query>`' }, { quoted: msg });
+  if (!query) return sock.sendMessage(chat, { text: '🔍 Usage: `.esmsearch <query>`' }, { quoted: msg });
   let st;
   try {
-    st = await sock.sendMessage(chat, { text: '🔍 *Jinytsearch:* searching YouTube…' }, { quoted: msg });
+    st = await sock.sendMessage(chat, { text: '🔍 *ESM Search:* searching YouTube…' }, { quoted: msg });
     const items = await ytSearch(query, 5);
     const lines = [`🔍 *YouTube results for "${query}"*`, ''];
     items.forEach((it, i) => {
@@ -200,22 +200,22 @@ export async function jinytsearchCommand(sock, chat, msg, args) {
     });
     lines.push(BRAND);
     await sock.sendMessage(chat, { text: lines.join('\n') }, { quoted: msg });
-    await edit(sock, chat, st, '✅ *Jinytsearch:* done');
+    await edit(sock, chat, st, '✅ *ESM Search:* done');
     await react(sock, msg, '☑');
   } catch (e) {
-    await edit(sock, chat, st, `❌ *Jinytsearch failed:* ${e.message}`);
+    await edit(sock, chat, st, `❌ *ESM Search failed:* ${e.message}`);
     await react(sock, msg, '❌');
   }
 }
 
-// ── .jinimage ────────────────────────────────
-export async function jinimageCommand(sock, chat, msg, args) {
+// ── .esmimage ────────────────────────────────
+export async function esmimageCommand(sock, chat, msg, args) {
   const prompt = (args || []).join(' ').trim();
-  if (!prompt) return sock.sendMessage(chat, { text: '🎨 Usage: `.jinimage <prompt>`' }, { quoted: msg });
+  if (!prompt) return sock.sendMessage(chat, { text: '🎨 Usage: `.esmimage <prompt>`' }, { quoted: msg });
   let st; let dest;
   try {
-    st = await sock.sendMessage(chat, { text: '🎨 *Jinimage:* generating image…' }, { quoted: msg });
-    dest = path.join(getTmpDir(), `jinimg_${Date.now()}.jpg`);
+    st = await sock.sendMessage(chat, { text: '🎨 *ESM Image:* generating image…' }, { quoted: msg });
+    dest = path.join(getTmpDir(), `esmimg_${Date.now()}.jpg`);
     let backup = false;
     try {
       const res = await fetchEsmApi('/ai/image', { prompt });
@@ -236,23 +236,23 @@ export async function jinimageCommand(sock, chat, msg, args) {
       await downloadToFile(url, dest, MAX_IMAGE);
     }
     await sock.sendMessage(chat, { image: { url: dest }, caption: `🎨 *${prompt}*\n\n${BRAND}${backup ? ' · backup engine' : ''}` }, { quoted: msg });
-    await edit(sock, chat, st, '✅ *Jinimage:* complete');
+    await edit(sock, chat, st, '✅ *ESM Image:* complete');
     await react(sock, msg, '☑');
   } catch (e) {
-    await edit(sock, chat, st, `❌ *Jinimage failed:* ${e.message}`);
+    await edit(sock, chat, st, `❌ *ESM Image failed:* ${e.message}`);
     await react(sock, msg, '❌');
   } finally {
     safeUnlink(dest);
   }
 }
 
-// ── .jinai ───────────────────────────────────
-export async function jinaiCommand(sock, chat, msg, args) {
+// ── .esmai ───────────────────────────────────
+export async function esmaiCommand(sock, chat, msg, args) {
   const prompt = (args || []).join(' ').trim();
-  if (!prompt) return sock.sendMessage(chat, { text: '🤖 Usage: `.jinai <prompt>`' }, { quoted: msg });
+  if (!prompt) return sock.sendMessage(chat, { text: '🤖 Usage: `.esmai <prompt>`' }, { quoted: msg });
   let st;
   try {
-    st = await sock.sendMessage(chat, { text: '🤖 *Jinai:* thinking…' }, { quoted: msg });
+    st = await sock.sendMessage(chat, { text: '🤖 *ESM AI:* thinking…' }, { quoted: msg });
     let reply = null; let lastErr = null;
 
     // Blackbox endpoints take ?text=
@@ -281,22 +281,22 @@ export async function jinaiCommand(sock, chat, msg, args) {
     }
     if (!reply) throw lastErr || new Error('Empty response from AI.');
 
-    await sock.sendMessage(chat, { text: `🤖 *Jin AI Response:*\n\n${reply}\n\n${BRAND}` }, { quoted: msg });
-    await edit(sock, chat, st, '✅ *Jinai:* complete');
+    await sock.sendMessage(chat, { text: `🤖 *AI Response:*\n\n${reply}\n\n${BRAND}` }, { quoted: msg });
+    await edit(sock, chat, st, '✅ *ESM AI:* complete');
     await react(sock, msg, '☑');
   } catch (e) {
-    await edit(sock, chat, st, `❌ *Jinai failed:* ${e.message}`);
+    await edit(sock, chat, st, `❌ *ESM AI failed:* ${e.message}`);
     await react(sock, msg, '❌');
   }
 }
 
-// ── .jinapk ──────────────────────────────────
-export async function jinapkCommand(sock, chat, msg, args) {
+// ── .esmapk ──────────────────────────────────
+export async function esmapkCommand(sock, chat, msg, args) {
   const query = (args || []).join(' ').trim();
-  if (!query) return sock.sendMessage(chat, { text: '📲 Usage: `.jinapk <app name>`' }, { quoted: msg });
+  if (!query) return sock.sendMessage(chat, { text: '📲 Usage: `.esmapk <app name>`' }, { quoted: msg });
   let st; let dest;
   try {
-    st = await sock.sendMessage(chat, { text: '📲 *Jinapk:* searching APK…' }, { quoted: msg });
+    st = await sock.sendMessage(chat, { text: '📲 *ESM APK:* searching APK…' }, { quoted: msg });
     // The ESM site lists both APK endpoints with a single ?url= parameter.
     const search = await esmJson('/apksearch', { url: query, q: query, query });
     const items = esmFindArray(search) || [];
@@ -321,7 +321,7 @@ export async function jinapkCommand(sock, chat, msg, args) {
     }
     if (!apkUrl) throw lastDl || new Error('No APK download link returned.');
 
-    dest = path.join(getTmpDir(), `jinapk_${Date.now()}.apk`);
+    dest = path.join(getTmpDir(), `esmapk_${Date.now()}.apk`);
     await downloadToFile(apkUrl, dest, maxApk());
     await sock.sendMessage(chat, {
       document: { url: dest },
@@ -329,7 +329,7 @@ export async function jinapkCommand(sock, chat, msg, args) {
       fileName: `${appName.replace(/[^a-zA-Z0-9_-]/g, '_')}.apk`,
       caption: `📲 *${appName}*\n\n${BRAND}`,
     }, { quoted: msg });
-    await edit(sock, chat, st, '✅ *Jinapk:* complete');
+    await edit(sock, chat, st, '✅ *ESM APK:* complete');
     await react(sock, msg, '☑');
   } catch (e) {
     // Fallback → built-in Aptoide / F-Droid command
@@ -338,7 +338,7 @@ export async function jinapkCommand(sock, chat, msg, args) {
       const { apkCommand } = await import('./apk.js');
       return await apkCommand(sock, chat, msg, args);
     } catch (e2) {
-      await edit(sock, chat, st, `❌ *Jinapk failed:* ${e.message}\nFallback: ${e2.message}`);
+      await edit(sock, chat, st, `❌ *ESM APK failed:* ${e.message}\nFallback: ${e2.message}`);
       await react(sock, msg, '❌');
     }
   } finally {

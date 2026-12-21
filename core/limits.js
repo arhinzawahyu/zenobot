@@ -2,7 +2,7 @@
 //  ZenoBot · core/limits.js
 //  One place for download-size rules, adjustable live with  .dlcap
 //
-//  Order of precedence:  .dlcap setting  >  WRAITH_MAX_DOWNLOAD_MB  >  500 MB
+//  Order of precedence:  .dlcap setting  >  ZENO_MAX_DOWNLOAD_MB  >  500 MB
 //  Hard ceiling 2000 MB — WhatsApp itself refuses files above ~2 GB.
 // ─────────────────────────────────────────────
 import { getSetting, setSetting } from './settings.js';
@@ -19,7 +19,7 @@ const num = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n
 export function getMaxDownloadMB() {
   const fromSetting = num(getSetting('maxDownloadMB'));
   if (fromSetting) return clampMB(fromSetting);
-  const fromEnv = num(process.env.WRAITH_MAX_DOWNLOAD_MB);
+  const fromEnv = num(process.env.ZENO_MAX_DOWNLOAD_MB);
   if (fromEnv) return clampMB(fromEnv);
   return DEFAULT_MAX_MB;
 }
@@ -34,13 +34,13 @@ export function setMaxDownloadMB(mb) {
 
 /** Files above this size go out as a document (WhatsApp plays/streams large videos unreliably). */
 export function getDocThresholdBytes() {
-  const mb = num(getSetting('videoAsDocMB')) || num(process.env.WRAITH_VIDEO_AS_DOC_MB) || DEFAULT_VIDEO_AS_DOC_MB;
+  const mb = num(getSetting('videoAsDocMB')) || num(process.env.ZENO_VIDEO_AS_DOC_MB) || DEFAULT_VIDEO_AS_DOC_MB;
   return mb * 1024 * 1024;
 }
 
 /** Highest video height yt-dlp may pick (144–2160). */
 export function getVideoHeight() {
-  const h = num(getSetting('videoHeight')) || num(process.env.WRAITH_VIDEO_HEIGHT);
+  const h = num(getSetting('videoHeight')) || num(process.env.ZENO_VIDEO_HEIGHT);
   return h >= 144 && h <= 2160 ? Math.round(h) : DEFAULT_VIDEO_HEIGHT;
 }
 export function setVideoHeight(h) {

@@ -12,8 +12,8 @@ All WhatsApp sessions run inside **one** Node.js process (`start.js`), started b
 ## Memory
 
 * The heap limit follows the container's memory (cgroup aware): 512 MB → 256 MB, 1 GB → 512 MB, 2 GB+ → 1 GB.
-  Override with `WRAITH_MAX_OLD_SPACE_SIZE`.
-* Retry store per session: 1200 messages / 12 h (`WRAITH_MSG_STORE_MAX`, `WRAITH_MSG_STORE_TTL_H`).
+  Override with `ZENO_MAX_OLD_SPACE_SIZE`.
+* Retry store per session: 1200 messages / 12 h (`ZENO_MSG_STORE_MAX`, `ZENO_MSG_STORE_TTL_H`).
 * Sessions start one after another (about 2.5 s apart) to avoid a RAM spike at boot.
 
 ## Commands

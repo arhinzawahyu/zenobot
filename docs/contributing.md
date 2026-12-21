@@ -8,7 +8,7 @@
 4. Push: `git push origin feature/your-feature`
 5. Open a Pull Request
 
-Test files live in `test/`. Report bugs or request features in [GitHub issues](https://github.com/themalik-g/zenobot-whatsapp-bot/issues). For security problems, use a private security advisory instead of a public issue.
+Test files live in `test/`. Report bugs or request features in [GitHub issues](https://github.com/arhinzawahyu/zenobot/issues). For security problems, use a private security advisory instead of a public issue.
 
 Released under the [MIT License](../LICENSE).
 

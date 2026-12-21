@@ -300,8 +300,8 @@ The bot must be a group admin to delete messages and remove members.
 
 | Command | Description |
 |---|---|
-| `.jin <question>` | Free AI chat with automatic fallback between several free providers. `.jin2`, `.jin3` … use the next free models |
-| `.jin create <prompt>` | Generate an image (`.jincreate2` uses image model #2) |
+| `.ai <question>` | Free AI chat with automatic fallback between several free providers. `.ai2`, `.ai3` … use the next free models |
+| `.ai image <prompt>` | Generate an image (alias `.ai create`; `.aiimage2` uses image model #2) |
 | `.bot <question>` (`.chatbot`) | Fast AI chat with a short memory per chat. `.bot reset` forgets the conversation |
 | `.gpt` `.claude` `.grok` `.deepseek` `.kimi` `<question>` | Chat through Puter (needs `PUTER_TOKEN`). `.gpt models` lists models; `.gpt use <id>` picks one (owner) |
 | `.gemini <prompt>` | Ask Gemini |
@@ -316,12 +316,12 @@ Downloaders and AI helpers backed by a free API, each with a built-in fallback s
 
 | Command | Description |
 |---|---|
-| `.jindl <url>` | Download from a link |
-| `.jinvideo <url or query>` | Download a video |
-| `.jinytsearch <query>` | Search YouTube |
-| `.jinimage <prompt>` | Generate an image |
-| `.jinai <prompt>` | AI answer |
-| `.jinapk <app>` | Download an APK |
+| `.esm <url>` | Download from a link |
+| `.esmvideo <url or query>` | Download a video |
+| `.esmsearch <query>` | Search YouTube |
+| `.esmimage <prompt>` | Generate an image |
+| `.esmai <prompt>` | AI answer |
+| `.esmapk <app>` | Download an APK |
 
 ---
 
@@ -355,7 +355,7 @@ These use a spare Instagram account's session: `.setvar IG_SESSIONID <cookie>`.
 |---|---|
 | `.trb` (`.transcribe`) | Reply to a voice note, audio or video → the speech as text |
 | `.trt <language>` | Reply to audio/video → transcript plus translation; replying to a text message translates it |
-| `.subtitle` (`.st`, `.subs`) | Reply to a video → speech is transcribed and burned in as subtitles. See [SUBTITLES.md](../SUBTITLES.md) |
+| `.subtitle` (`.st`, `.subs`) | Reply to a video → speech is transcribed and burned in as subtitles. See [Subtitles](./subtitles.md) |
 
 Speech-to-text tries Groq, Gemini, Deepgram and OpenAI in turn; keys are optional but make it faster.
 
@@ -494,5 +494,3 @@ Admin commands need the bot to be a group admin to delete or remove. Admins and 
 | `.reactall` | Owner: `on\|off`, `scope pm\|group\|all`, `skip` / `only <number\|here>`, `emoji ...`, `status` |
 | `.anim` | Owner: `.anim`, `.anim <name>`, `.anim stop`. Names: moon, tmoon, stupid, fire, hypno, ding, solarsystem, fleaveme, snake, quickheal, macoc, hand, theart, hart, loading, jio |
 | `.tdl` | Owner: `.tdl <t.me link>`, `.tdl <words>`, `.tdl dd 1,2`, `.tdl export`, `.tdl login`, `.tdl update` |
-
-Details: [v2.3.0 notes](./changelog/v2.3.0.md).

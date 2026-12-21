@@ -25,7 +25,7 @@ import {
 } from '../core/jid-resolver.js';
 import { sessionLocal, perSession, registerFlusher } from '../core/context.js';
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 const STORE_FILE = () => inState('stalk.json');
 
 const MAX_EVENTS = 2000;            // events kept per contact (tiny arrays)

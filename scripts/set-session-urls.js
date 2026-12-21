@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage:  node scripts/set-session-urls.js <PAIRING_SITE_URL> <WORKER_URL>
-// e.g.    node scripts/set-session-urls.js https://jin-session.me.workers.dev https://jin-session.me.workers.dev
+// e.g.    node scripts/set-session-urls.js https://your-session-site.example https://your-session-site.example
 // Puts your addresses where they belong, so users only need a SESSION_ID:
 //   README.md            → the "Get pairing code" button link
 //   index.js             → const SESSION_API   (address of the session store)

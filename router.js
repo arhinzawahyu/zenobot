@@ -72,7 +72,6 @@ const settingsCommand   = lazy('./modules/settings-cmd.js', 'settingsCommand');
 const forwardCommand    = lazy('./modules/forward.js', 'forwardCommand');
 const ytcookiesCommand  = lazy('./modules/ytcookies.js', 'ytcookiesCommand');
 const fetchCommand      = lazy('./modules/fetch.js', 'fetchCommand');
-const kbstartCommand    = lazy('./modules/katabump.js', 'kbstartCommand');
 const dpFromMessage     = lazy('./dp.mjs', 'dpFromMessage');
 
 const exifwipeCommand    = lazy('./modules/media-tools.js', 'exifwipeCommand');
@@ -247,20 +246,20 @@ const igzipCommand     = lazy('./modules/igplus.js', 'igzipCommand');
 const igstoryCommand   = lazy('./modules/igplus.js', 'igstoryCommand');
 const igsearchCommand  = lazy('./modules/igplus.js', 'igsearchCommand');
 const igprofileCommand = lazy('./modules/igplus.js', 'igprofileCommand');
-const jinCommand       = lazy('./modules/jin.js', 'jinCommand');
-const jinCreateCommand = lazy('./modules/jin.js', 'jinCreateCommand');
-const gptCommand       = lazy('./modules/jin.js', 'gptCommand');
-const claudeCommand    = lazy('./modules/jin.js', 'claudeCommand');
-const grokCommand      = lazy('./modules/jin.js', 'grokCommand');
-const deepseekCommand  = lazy('./modules/jin.js', 'deepseekCommand');
-const kimiCommand      = lazy('./modules/jin.js', 'kimiCommand');
+const aiCommand       = lazy('./modules/ai-chat.js', 'aiCommand');
+const aiImageCommand = lazy('./modules/ai-chat.js', 'aiImageCommand');
+const gptCommand       = lazy('./modules/ai-chat.js', 'gptCommand');
+const claudeCommand    = lazy('./modules/ai-chat.js', 'claudeCommand');
+const grokCommand      = lazy('./modules/ai-chat.js', 'grokCommand');
+const deepseekCommand  = lazy('./modules/ai-chat.js', 'deepseekCommand');
+const kimiCommand      = lazy('./modules/ai-chat.js', 'kimiCommand');
 
-const jindlCommand       = lazy('./modules/esm-commands.js', 'jindlCommand');
-const jinvideoCommand    = lazy('./modules/esm-commands.js', 'jinvideoCommand');
-const jinytsearchCommand = lazy('./modules/esm-commands.js', 'jinytsearchCommand');
-const jinimageCommand    = lazy('./modules/esm-commands.js', 'jinimageCommand');
-const jinaiCommand       = lazy('./modules/esm-commands.js', 'jinaiCommand');
-const jinapkCommand      = lazy('./modules/esm-commands.js', 'jinapkCommand');
+const esmCommand       = lazy('./modules/esm-commands.js', 'esmCommand');
+const esmvideoCommand    = lazy('./modules/esm-commands.js', 'esmvideoCommand');
+const esmsearchCommand = lazy('./modules/esm-commands.js', 'esmsearchCommand');
+const esmimageCommand    = lazy('./modules/esm-commands.js', 'esmimageCommand');
+const esmaiCommand       = lazy('./modules/esm-commands.js', 'esmaiCommand');
+const esmapkCommand      = lazy('./modules/esm-commands.js', 'esmapkCommand');
 
 const prayertimesCommand = lazy('./modules/islamic.js', 'prayertimesCommand');
 const quranCommand       = lazy('./modules/islamic.js', 'quranCommand');
@@ -577,10 +576,9 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'antipromote', 'antidemote', 'purge', 'antibot', 'warn', 'warns', 'resetwarns', 'privacy', 'stealfull',
         'hddp', 'fulldp', 'vv', 'viewonce',
         'tagallnoadmin', 'hidetagnoadmin', 'apk', 'betaapk', 'mobileinfo', 'laptopinfo',
-        'igzip', 'igstory', 'igsearch', 'igprofile', 'jin', 'jincreate', 'nschedule', 'stickerpack', 'sp', 'username',
+        'igzip', 'igstory', 'igsearch', 'igprofile', 'ai', 'aiimage', 'nschedule', 'stickerpack', 'sp', 'username',
         'gpt', 'claude', 'grok', 'deepseek', 'kimi',
-        'kb', 'kbstart',
-        'jindl', 'jinvideo', 'jinytsearch', 'jinimage', 'jinai', 'jinapk',
+        'esm', 'esmvideo', 'esmsearch', 'esmimage', 'esmai', 'esmapk',
       ]);
 
       await reactMsg(sock, chat, msg.key, EMOJIS.INITIAL);
@@ -602,18 +600,18 @@ export async function dispatch(sock, update, sessionId = 'main') {
         continue;
       }
 
-      if (/^jin\d+$/i.test(verb)) {
+      if (/^ai\d+$/i.test(verb)) {
         try {
-          await jinCommand(csock, chat, msg, rest, Number(verb.slice(3)));
+          await aiCommand(csock, chat, msg, rest, Number(verb.slice(2)));
           await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);
         } catch (e) {
           await reactMsg(sock, chat, msg.key, EMOJIS.FAILED);
         }
         continue;
       }
-      if (/^jincreate\d*$/i.test(verb)) {
+      if (/^aiimage\d*$/i.test(verb)) {
         try {
-          await jinCreateCommand(csock, chat, msg, rest, Number(verb.slice(9)) || 1);
+          await aiImageCommand(csock, chat, msg, rest, Number(verb.slice(7)) || 1);
           await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);
         } catch (e) {
           await reactMsg(sock, chat, msg.key, EMOJIS.FAILED);
@@ -658,19 +656,19 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'igstory': await igstoryCommand(csock, chat, msg, rest); break;
           case 'igsearch': await igsearchCommand(csock, chat, msg, rest); break;
           case 'igprofile': await igprofileCommand(csock, chat, msg, rest); break;
-          case 'jin': await jinCommand(csock, chat, msg, rest, 1); break;
-          case 'jincreate': await jinCreateCommand(csock, chat, msg, rest, 1); break;
+          case 'ai': await aiCommand(csock, chat, msg, rest, 1); break;
+          case 'aiimage': await aiImageCommand(csock, chat, msg, rest, 1); break;
           case 'gpt': await gptCommand(csock, chat, msg, rest); break;
           case 'claude': await claudeCommand(csock, chat, msg, rest); break;
           case 'grok': await grokCommand(csock, chat, msg, rest); break;
           case 'deepseek': await deepseekCommand(csock, chat, msg, rest); break;
           case 'kimi': await kimiCommand(csock, chat, msg, rest); break;
-          case 'jindl': await jindlCommand(csock, chat, msg, rest); break;
-          case 'jinvideo': await jinvideoCommand(csock, chat, msg, rest); break;
-          case 'jinytsearch': await jinytsearchCommand(csock, chat, msg, rest); break;
-          case 'jinimage': await jinimageCommand(csock, chat, msg, rest); break;
-          case 'jinai': await jinaiCommand(csock, chat, msg, rest); break;
-          case 'jinapk': await jinapkCommand(csock, chat, msg, rest); break;
+          case 'esm': await esmCommand(csock, chat, msg, rest); break;
+          case 'esmvideo': await esmvideoCommand(csock, chat, msg, rest); break;
+          case 'esmsearch': await esmsearchCommand(csock, chat, msg, rest); break;
+          case 'esmimage': await esmimageCommand(csock, chat, msg, rest); break;
+          case 'esmai': await esmaiCommand(csock, chat, msg, rest); break;
+          case 'esmapk': await esmapkCommand(csock, chat, msg, rest); break;
           case 'ghost': await ghostCommand(csock, chat, msg, rest); break;
           case 'peek': await peekCommand(csock, chat, msg, rest); break;
           case 'lurk': await lurkCommand(csock, chat, msg, rest); break;
@@ -881,7 +879,6 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'presence': await presenceCommand(csock, chat, msg, rest); break;
           case 'activity': await activityCommand(csock, chat, msg, rest); break;
           case 'update': await updateCommand(csock, chat, msg, rest); break;
-          case 'kb': case 'kbstart': await kbstartCommand(csock, chat, msg, rest); break;
           case 'currency': await currencyCommand(csock, chat, msg, rest); break;
           case 'qr': await qrCommand(csock, chat, msg, rest); break;
           case 'define': await defineCommand(csock, chat, msg, rest); break;

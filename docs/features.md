@@ -1,6 +1,6 @@
 # Features in detail
 
-Everything the main README summarises, with commands. Send `.menu` in WhatsApp for the live list, or `.usermanual` for the PDF guide.
+Everything the main README summarises, with commands. Send `.menu` in WhatsApp for the live list, or `.usermanual` for the manual link (or your own hosted PDF when `ZENO_MANUAL_URL` is set).
 
 [← Back to the README](../README.md) · [All docs](./README.md) · [Full command reference](./whatsapp-bot-commands.md)
 
@@ -69,7 +69,7 @@ Several extraction engines are integrated (yt-dlp and `@postfetch/core` among th
 
 ## AI, speech and documents
 
-- **Free AI chat**: `.jin`, `.bot`, plus `.gemini`, `.scholar` and `.gpt` `.claude` `.grok` `.deepseek` `.kimi` with optional keys
+- **Free AI chat**: `.ai`, `.bot`, plus `.gemini`, `.scholar` and `.gpt` `.claude` `.grok` `.deepseek` `.kimi` with optional keys
 - **Speech and subtitles**: `.subtitle` (`.st`), `.trb`, `.trt` using Whisper large-v3
 - **Documents**: `.ppt` (PowerPoint maker), `.pdf`, `.ocr`, `.tts`, `.qr`, `.barcode`
 - **AI images**: `.photo`, `.imagine`

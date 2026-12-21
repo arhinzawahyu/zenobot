@@ -16,7 +16,7 @@ import { getMaxDownloadMB, getMaxDownloadBytes, getDocThresholdBytes, fmtMB } fr
 
 const queue = new PQueue({ concurrency: 1 });
 const MB = fmtMB;
-const TMP = path.resolve(process.env.WRAITH_DATA_DIR || process.cwd(), 'data', 'tmp', 'wraith-gdrive');
+const TMP = path.resolve(process.env.ZENO_DATA_DIR || process.cwd(), 'data', 'tmp', 'zenobot-gdrive');
 const IMAGE_LIMIT = 15 * 1024 * 1024;           // bigger pictures go as documents (WhatsApp's image limit)
 const VIDEO_OK = /^(mp4|mov|3gp|m4v)$/i;        // other containers (mkv / avi / webm) are safer as documents
 const FORMAT_RE = /^(pdf|docx?|txt|odt|rtf|html|epub|xlsx?|csv|tsv|ods|pptx?|png|jpe?g|svg)$/i;

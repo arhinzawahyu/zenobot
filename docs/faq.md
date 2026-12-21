@@ -36,7 +36,7 @@ Yes. `-s <season>` selects a season, `-ep <number>` an episode, and `-full` send
 `.trb`, `.trt` and `.subtitle` use Groq `whisper-large-v3` (the most accurate free Whisper model), fall back to `whisper-large-v3-turbo` when rate-limited, and then to other providers. Change it with `.setvar GROQ_STT_MODEL <model>`.
 
 **Does it have a free AI chatbot?**
-Yes. `.jin` and `.bot` use free models with automatic fallbacks; API keys are optional.
+Yes. `.ai` and `.bot` use free models with automatic fallbacks; API keys are optional.
 
 **Can it make stickers from videos and GIFs?**
 Yes. `.sticker` handles images, videos and GIFs; `.toimg` and `.tovid` convert stickers back. A video with audio becomes a WhatsApp sound sticker when the installed Baileys can encode it (experimental), otherwise the sticker is followed by the audio. `.sticker split` forces two messages and `.sticker mute` skips the audio.
@@ -68,8 +68,8 @@ Node.js 22.13 or newer (`node -v` to check). The one-click launchers do not need
 **The pairing code does not work. What now?**
 Use digits only with the country code, and enter the code under Linked Devices > Link with phone number within about five minutes. If it still fails, stop the bot, remove the old session folder inside `instances/`, and start again for a fresh code. More: [Troubleshooting](./whatsapp-bot-troubleshooting.md).
 
-**I only have 256 MB of RAM. Is there a smaller version?**
-Yes: [ZenoBot Lite](./lite-and-hosting.md).
+**I only have 256 MB of RAM. Can it still run?**
+Yes, with sensible limits: use a lightweight host, lower `.ramlimit`, `.cpulimit` and `.dlcap`, and keep one session per process. See [Configuration](./whatsapp-bot-configuration.md) for the resource settings.
 
 **Does it need the WhatsApp Business API?**
 No. ZenoBot uses the standard WhatsApp multi-device protocol.

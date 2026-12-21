@@ -19,7 +19,7 @@ import { reactMsg, editStatus, EMOJIS } from '../lib/reaction-helper.js';
 import { getMaxDownloadMB, getMaxDownloadBytes, fmtMB } from '../core/limits.js';
 
 const queue = new PQueue({ concurrency: 1 });
-const TMP = path.resolve(process.env.WRAITH_DATA_DIR || process.cwd(), 'data', 'tmp', 'wraith-upload');
+const TMP = path.resolve(process.env.ZENO_DATA_DIR || process.cwd(), 'data', 'tmp', 'zenobot-upload');
 const MB = fmtMB;
 
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/3gpp': '3gp', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'audio/ogg': 'ogg', 'audio/ogg; codecs=opus': 'ogg', 'application/pdf': 'pdf', 'application/zip': 'zip' };

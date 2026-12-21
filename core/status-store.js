@@ -21,7 +21,7 @@ import { perSession, sessionLocal, forEachSession } from './context.js';
 const STATE_FILE = () => inState('status-store.json');
 const STATUS_TTL_MS = 24 * 60 * 60 * 1000; // 24 Hours
 const MAX_MEDIA_BYTES = 30 * 1024 * 1024;  // skip stories bigger than 30 MB
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 const statusStore = perSession(() => new Map()); // id -> statusObj (one per session)
 const SS = sessionLocal(() => ({ saveTimer: null, loaded: false }));

@@ -17,7 +17,7 @@ import { findViewOnceMedia, isViewOnceStub, VO_WRAPPERS } from '../lib/viewonce.
 
 const STATE = () => inState('peek.json');
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 // ─────────────────────────────────────────────
 //  State file bootstrap

@@ -1,7 +1,7 @@
 {
-  "name": "zenobot-whatsapp-bot",
+  "name": "zenobot",
   "version": "2.6.0",
-  "description": "ZenoBot — free open-source WhatsApp multi-device bot (Baileys v7): anti-delete, view-once reveal, status saver, YouTube downloader, Gemini AI, group admin.",
+  "description": "ZenoBot - personal WhatsApp multi-device bot (Baileys v7): anti-delete, view-once reveal, status saver, YouTube downloader, AI, group admin.",
   "keywords": [
     "zenobot",
     "zenobot-md",
@@ -22,15 +22,15 @@
     "pairing-code",
     "group-management"
   ],
-  "homepage": "https://github.com/themalik-g/zenobot-whatsapp-bot#readme",
+  "homepage": "https://github.com/arhinzawahyu/zenobot#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/themalik-g/zenobot-whatsapp-bot.git"
+    "url": "git+https://github.com/arhinzawahyu/zenobot.git"
   },
   "bugs": {
-    "url": "https://github.com/themalik-g/zenobot-whatsapp-bot/issues"
+    "url": "https://github.com/arhinzawahyu/zenobot/issues"
   },
-  "author": "Malik Mehtab (https://github.com/themalik-g)",
+  "author": "arhinzawahyu (https://github.com/arhinzawahyu)",
   "license": "MIT",
   "type": "module",
   "main": "start.js",

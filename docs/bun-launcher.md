@@ -21,7 +21,7 @@ Exactly like on Node.js:
 Linux, macOS and VPS servers:
 
 ```bash
-curl -fsSL -o zenobot-bun.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot-bun.sh && bash zenobot-bun.sh
+curl -fsSL -o zenobot-bun.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot-bun.sh && bash zenobot-bun.sh
 ```
 
 1. If Bun is missing, the script installs it for you (official installer, no sudo, into `~/.bun`; `unzip` and `curl` must exist).
@@ -37,4 +37,4 @@ The launcher is for machines without Bun. Plain `index.js` on Bun needs none of 
 
 ## Status
 
-Experimental. The default launchers (Node.js) remain the recommended and fully tested path. If the Bun launcher fails three times in a row it stops and tells you to use `bash zenobot.sh`. Please report problems to **@insaf.pk** on WhatsApp ([support](./support.md)) or in GitHub issues.
+Experimental. The default launchers (Node.js) remain the recommended and fully tested path. If the Bun launcher fails three times in a row it stops and tells you to use `bash zenobot.sh`. Please report problems in [GitHub issues](https://github.com/arhinzawahyu/zenobot/issues).

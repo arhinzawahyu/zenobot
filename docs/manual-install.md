@@ -13,7 +13,7 @@ Most people should use [One-Click Start](./one-click-deploy.md). Use this sectio
 **Requirements:** Node.js 22.13+ (22 LTS recommended), `git`, a WhatsApp account to link, and optionally PM2 for 24/7 uptime.
 
 ```bash
-git clone https://github.com/themalik-g/zenobot-whatsapp-bot.git
+git clone https://github.com/arhinzawahyu/zenobot.git
 cd zenobot-whatsapp-bot
 npm install
 npm start

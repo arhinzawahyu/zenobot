@@ -32,9 +32,9 @@ const MIN_UPTIME_S = 600;           // never restart sooner than this after a st
 const MAX_POSTPONE = 6;             // ticks (≈ 2 min) a restart may wait for running downloads / conversions
 const TICK_MS = 20_000;
 
-const DATA_ROOT = process.env.WRAITH_DATA_DIR || process.cwd();
+const DATA_ROOT = process.env.ZENO_DATA_DIR || process.cwd();
 const NOTE_FILE = path.resolve(DATA_ROOT, 'data', 'autoheal.json');
-const TMP_DIR = path.resolve(DATA_ROOT, 'data', 'tmp', 'wraith-ytdlp');
+const TMP_DIR = path.resolve(DATA_ROOT, 'data', 'tmp', 'zenobot-ytdlp');
 
 const mb = (b) => `${Math.round(b / 1048576)} MB`;
 

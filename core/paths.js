@@ -15,7 +15,7 @@ export function dataDir() {
     fs.mkdirSync(VOID, { recursive: true });
     return VOID;
   }
-  const d = path.resolve(s.dataDir || process.env.WRAITH_DATA_DIR || process.cwd());
+  const d = path.resolve(s.dataDir || process.env.ZENO_DATA_DIR || process.cwd());
   fs.mkdirSync(d, { recursive: true });
   return d;
 }
@@ -38,4 +38,4 @@ export const inData  = (...n) => path.join(storePath(), ...n);
 
 /** Folder that holds ALL sessions (instances/). Shared code lives outside it. */
 export const instancesRoot = () =>
-  path.join(process.env.WRAITH_REPO_ROOT || process.cwd(), 'instances');
+  path.join(process.env.ZENO_REPO_ROOT || process.cwd(), 'instances');

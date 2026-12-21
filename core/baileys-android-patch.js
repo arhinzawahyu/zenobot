@@ -3,7 +3,7 @@
 // Makes WhatsApp treat the bot as an ANDROID companion after pairing, so it fans out REAL view-once
 // media instead of an empty "view_once_unavailable" stub. Pure runtime code: nothing is written into
 // node_modules and no npm install script is needed, so it behaves the same on a VPS, a panel
-// (Pterodactyl / KataBump / Heroku), Docker, Termux or Windows.
+// (Pterodactyl and other hosting panels), Docker, Termux or Windows.
 //
 // Credit: Qadeer Bhai (@qadeer-xtech/stablebail) — his working setup is the reference for this.
 //

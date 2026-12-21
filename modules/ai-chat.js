@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/jin.js
-//   .jin <q>            → free AI (Kilo, with automatic fallback to Pollinations / Gemini / Groq / OpenRouter / Puter)
-//                         .jin2 / .jin3 … → next free Kilo models
-//   .jin create <q>     → image (Pollinations flux)   .jincreate2 → image model #2
+// ZenoBot · modules/ai-chat.js
+//   .ai <q>            → free AI (Kilo, with automatic fallback to Pollinations / Gemini / Groq / OpenRouter / Puter)
+//                         .ai2 / .ai3 … → next free Kilo models
+//   .ai image <q>      → image (Pollinations flux)   .aiimage2 → image model #2  (.ai create is an alias)
 //   .gpt .claude .grok .deepseek .kimi <q> → Puter (OpenAI-compatible, needs PUTER_TOKEN)
 //   .<ai> models | .<ai> use <model-id>   (owner)
 // Dependency-free, no local server: lowest possible RAM.
@@ -45,15 +45,16 @@ function cooling(msg) {
 const send = (sock, chat, msg, text) => sock.sendMessage(chat, { text: text.slice(0, MAX_OUT) }, { quoted: msg });
 const react = (sock, chat, msg, e) => sock.sendMessage(chat, { react: { text: e, key: msg.key } }).catch(() => {});
 
-// ── .jin / .jinN ────────────────────────────────────────────────────────
-export async function jinCommand(sock, chat, msg, rest, n = 1) {
-  if ((rest[0] || '').toLowerCase() === 'create') return jinCreateCommand(sock, chat, msg, rest.slice(1), n);
-  if ((rest[0] || '').toLowerCase() === 'models') {
+// ── .ai / .aiN ────────────────────────────────────────────────────────
+export async function aiCommand(sock, chat, msg, rest, n = 1) {
+  const sub = (rest[0] || '').toLowerCase();
+  if (sub === 'image' || sub === 'create') return aiImageCommand(sock, chat, msg, rest.slice(1), n);
+  if (sub === 'models') {
     const ids = await kiloFreeModels();
-    return send(sock, chat, msg, `🧞 *Jin text models*\n\n${ids.slice(0, 8).map((id, i) => `• .jin${i ? i + 1 : ''} → ${id}`).join('\n')}`);
+    return send(sock, chat, msg, `🧞 *AI text models*\n\n${ids.slice(0, 8).map((id, i) => `• .ai${i ? i + 1 : ''} → ${id}`).join('\n')}`);
   }
   const prompt = buildPrompt(msg, rest);
-  if (!prompt) return send(sock, chat, msg, '🧞 Usage: `.jin <question>`\n`.jin2 <q>` other model · `.jin create <prompt>` image · `.jin models`');
+  if (!prompt) return send(sock, chat, msg, '🧞 Usage: `.ai <question>`\n`.ai2 <q>` other model · `.ai image <prompt>` image · `.ai models`');
   if (cooling(msg)) return;
   await react(sock, chat, msg, '🧞');
   try {
@@ -62,7 +63,7 @@ export async function jinCommand(sock, chat, msg, rest, n = 1) {
     await send(sock, chat, msg, `${text}\n\n_🧞 ${model.replace(':free', '')}_`);
     await react(sock, chat, msg, '☑');
   } catch (e) {
-    await send(sock, chat, msg, `⚠️ jin failed: ${e.message}`);
+    await send(sock, chat, msg, `⚠️ AI failed: ${e.message}`);
     await react(sock, chat, msg, '❌');
   }
 }
@@ -76,15 +77,15 @@ function pollinationsUrl(prompt, model, seed) {
   return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?model=${model}&width=1024&height=1024&nologo=true&seed=${seed}`;
 }
 
-export async function jinCreateCommand(sock, chat, msg, rest, n = 1) {
+export async function aiImageCommand(sock, chat, msg, rest, n = 1) {
   const prompt = buildPrompt(msg, rest);
-  if (!prompt) return send(sock, chat, msg, `🎨 Usage: \`.jin create <prompt>\` (or \`.jincreate2 <prompt>\` for the ${IMAGE_MODELS[1]} model)`);
+  if (!prompt) return send(sock, chat, msg, `🎨 Usage: \`.ai image <prompt>\` (or \`.aiimage2 <prompt>\` for the ${IMAGE_MODELS[1]} model)`);
   if (cooling(msg)) return;
   const model = IMAGE_MODELS[Math.min(n, IMAGE_MODELS.length) - 1];
   await react(sock, chat, msg, '🎨');
 
   const job = imgGate.then(async () => {
-    const dest = path.join(getTmpDir(), `jin_${Date.now()}.jpg`);
+    const dest = path.join(getTmpDir(), `ai_${Date.now()}.jpg`);
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {

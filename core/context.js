@@ -37,8 +37,8 @@ export function allSessions() { return [...registry.values()]; }
 function ambient() {
   if (!ambientSession) {
     ambientSession = createSession(
-      process.env.WRAITH_SESSION_ID || 'main',
-      process.env.WRAITH_DATA_DIR || process.cwd(),
+      process.env.ZENO_SESSION_ID || 'main',
+      process.env.ZENO_DATA_DIR || process.cwd(),
     );
   }
   return ambientSession;

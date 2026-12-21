@@ -16,7 +16,7 @@ import {
     jidType
 } from '../core/jid-resolver.js';
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 function formatResult(res, inputLabel) {
     const lines = [];

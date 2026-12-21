@@ -318,7 +318,7 @@ export async function ownerCommand(sock, chat, msg, args) {
 // ── .script / .repo ─────────────────────────────────────────────────────────
 export async function scriptCommand(sock, chat, msg) {
   try {
-    const url = CONFIG.repoUrl || 'https://github.com/themalik-g/zenobot-whatsapp-bot';
+    const url = CONFIG.repoUrl || 'https://github.com/arhinzawahyu/zenobot';
     await sendInteractive(
       sock,
       chat,

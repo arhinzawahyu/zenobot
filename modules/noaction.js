@@ -24,7 +24,7 @@ import { getBestUserJid, digitsOf, resolvePnToLid, stripDevice } from '../core/j
 import { getTarget, ownerOnly, notifyOwner } from '../lib/targets.js';
 import { perSession, sessionLocal } from '../core/context.js';
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 const FILE = () => inState('noaction.json');
 const ACT_DELAY_MS = 0;
 const WINDOW_MS = 5 * 60_000;

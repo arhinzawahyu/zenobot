@@ -12,19 +12,26 @@ import { CONFIG } from '../config.js';
 import { ramSummary, uptimeText, platformParts, botVersion } from '../lib/sysinfo.js';
 import { inState } from '../core/paths.js';
 
-const MENU_IMAGE = process.env.WRAITH_MENU_IMAGE || 'https://i.picrd.com/images/YZUezOztDow.jpg';
+const MENU_IMAGE = String(process.env.ZENO_MENU_IMAGE || '').trim();
 // .imenu on      (default) → ONE message: banner image, whole menu as its caption
 // .imenu off               → ONE plain text message
 // .imenu preview           → ONE text message with the banner as a large preview card
 // Never split into two messages. If the image can't be used, the same text goes out alone.
-const CHANNEL_LINK = 'https://whatsapp.com/channel/0029VbDSqdOFy72BrpK1I40c';
+const REPO_URL = 'https://github.com/arhinzawahyu/zenobot';
+const channelLink = () => String(process.env.ZENO_CHANNEL_LINK || getSetting('channelLink') || REPO_URL).trim();
+const channelCard = () => {
+  const custom = String(process.env.ZENO_CHANNEL_LINK || getSetting('channelLink') || '').trim();
+  return custom
+    ? { url: custom, title: 'ZENOBOT', description: 'ZenoBot on WhatsApp' }
+    : { url: REPO_URL, title: 'ZenoBot', description: 'Source code and documentation' };
+};
 
 // .imenu card → small link card (title + "Modules: N | Mode: X" + url). Tap opens the url set with `.imenu card <url>`.
 // Built-in 128x128 JPEG (link icon) used as the card thumbnail
 const CARD_THUMB_B64 = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCACAAIADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxmiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKns7C91GYw2NpPdSKu4pBGXYDpnA7cj86AIKK6j/hWni/8A6BH/AJMxf/FUf8K08X/9Aj/yZi/+KoA5eiuo/wCFaeL/APoEf+TMX/xVYepaNqWjzeVqNjPasWZVMiEK5XrtPRhyORkcigCnRU9nYXuozGGxtJ7qRV3FIIy7AdM4HbkfnXQ/8K08X/8AQI/8mYv/AIqgDl6K6j/hWni//oEf+TMX/wAVR/wrTxf/ANAj/wAmYv8A4qgDl6Kualo2paPN5Wo2M9qxZlUyIQrleu09GHI5GRyKp0AFFFFABRRRQBs+F/C994p1MWloNkSYM9wwysS/1J5wO/sASPeNJ0nTfDGjC1tQtvbQKXklkYAscfM7t68cnoAOwAFc38KNNjs/B63g2tJfSvIzBMMApKBSe4G0n/gR/Hlviv4nuptVbw9BI0dpbqjTqBjzXIDDJzyoBXjjnPXAw9hHcy/EbwlDM8TawpZGKkpDIy5HoQpBHuOKZ/wsvwh/0F//ACWl/wDia8FoouFj3r/hZfhD/oL/APktL/8AE1uSx6b4g0p4mMF9Y3KlSUcOjgHsR3BHUcgj1FeTeGvhh/wkWgW2q/2x9n+0b/3X2bft2uV67xnpnpXo/g7wv/wieky2H2z7X5k5m3+VsxlVGMZP939aYi7pOk6b4Y0YWtqFt7aBS8ksjAFjj5ndvXjk9AB2AArLl+I3hKGZ4m1hSyMVJSGRlyPQhSCPccVo+JdF/wCEi0C50r7R9n+0bP3uzft2uG6ZGemOtecap8I/7N0m8v8A+3PN+ywPNs+yY3bVJxnfx0oA7P8A4WX4Q/6C/wD5LS//ABNH/Cy/CH/QX/8AJaX/AOJrwWilcdj6Wlj03xBpTxMYL6xuVKko4dHAPYjuCOo5BHqK8P8AGngu68KXu5S0+nTNiCcjkH+4/o36EcjuBa+HHie60bxBb6eZGexv5RG8WM7Xb5VccjBzgH1HYkDHqXjzTY9U8GalG+0NBEbhHZNxUp83HoSAVz6MfpRuGx8+0UUUhhRRRQB7l8LLyO68D28KKwa0lkicsOCS2/j2w4/HNcP8V9DurPxK2r7Ge0vlQCQL8qOqhdhOeuFB5xnJx0NZHgrxfN4S1NpDH51nc7VuYwBuwM4ZT6jJ46HJHoR7j/xK/E2if8sr3T7yP8GH8wQR7EEdiKe4tj5ror2iX4QeHJJndbjUIlZiRGkqbVHoMqTge5Jpv/CnfD3/AD+an/39j/8AiKLBcxfCHxJ0bQPDFppd3bXzzQb9zRRoVOXZhjLA9CO1egeGvEtl4p06S+sYp4445TEROoDZAB7E8fMK5n/hTvh7/n81P/v7H/8AEV12n6ZpfhzTGgsoYrO0i3SOS3A7lmZjnoOpPQDsKYg1zWLfQNHn1S7SV4YNu5YgCxywUYyQOpHeuE1n4q6FqOh39jDaagslzbSRIXjQKCykDOH6c13f/Er8TaJ/yyvdPvI/wYfzBBHsQR2Irk5fhB4ckmd1uNQiVmJEaSptUegypOB7kmgDxeivZv8AhTvh7/n81P8A7+x//EUf8Kd8Pf8AP5qf/f2P/wCIpWHc8/8Ah/od1rHiuzkhRhBZSpcTyhcqgU7lB5HLEY9epwcGvYfGt5HY+DNWmlVirWzRAKOcv8g/DLDPtV3T9M0vw5pjQWUMVnaRbpHJbgdyzMxz0HUnoB2FePfEDxx/wk1wtjYjbptvJuRmXDTOARv55AwTge+T6A2Dc4yiiikMKKKKACtTR/E2taBuGl6hLbo+d0fDIScc7WBGeBzjNZdFAHe/8Li8Q/8APnpn/fqT/wCLo/4XF4h/589M/wC/Un/xdcFRRcLHe/8AC4vEP/Pnpn/fqT/4uue1zxlr3iBWiv79vs7MT9niASPBIIBA+8BgY3ZIxWHRQBqaP4m1rQNw0vUJbdHzuj4ZCTjnawIzwOcZrqf+FxeIf+fPTP8Av1J/8XXBUUAd7/wuLxD/AM+emf8AfqT/AOLo/wCFxeIf+fPTP+/Un/xdcFRRcLG5rnjLXvECtFf37fZ2Yn7PEAkeCQQCB94DAxuyRisOiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==';
 
 export function imenuCardUrl() {
-  return getSetting('imenuCardUrl') || CHANNEL_LINK;
+  return getSetting('imenuCardUrl') || channelLink();
 }
 
 export function imenuMode() {
@@ -60,6 +67,7 @@ function jpegSize(buf) {
 let _thumb = null;
 async function menuThumb() {
   if (_thumb) return _thumb;
+  if (!MENU_IMAGE) return null;
   try {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 8000);
@@ -151,14 +159,15 @@ async function sendMenu(sock, chat, text, msg, mentions = []) {
     try {
       const thumbBuf = await menuThumb();
       if (thumbBuf) {
+        const card = channelCard();
         const sent = await sendLinkCard(sock, chat, {
           text, mentions, quoted, thumbBuf,
-          url: CHANNEL_LINK, title: 'ZENOBOT', description: 'ZenoBot Official Channel',
+          url: card.url, title: card.title, description: card.description,
         });
         if (sent) return sent;
       }
     } catch (e) { try { console.error('[menu:on]', e?.message); } catch {} }
-    if (text.length <= 1000) {
+    if (text.length <= 1000 && MENU_IMAGE) {
       try {
         return await sock.sendMessage(chat, { image: { url: MENU_IMAGE }, caption: text, mentions, contextInfo: ctx() }, { quoted });
       } catch (e) { try { console.error('[menu:image]', e?.message); } catch {} }
@@ -184,9 +193,10 @@ async function sendMenu(sock, chat, text, msg, mentions = []) {
     try {
       const thumbBuf = await menuThumb();
       if (thumbBuf) {
+        const card = channelCard();
         const sent = await sendLinkCard(sock, chat, {
           text, mentions, quoted, thumbBuf,
-          url: CHANNEL_LINK, title: 'ZENOBOT', description: 'ZenoBot Official Channel',
+          url: card.url, title: card.title, description: card.description,
         });
         if (sent) return sent;
       }
@@ -247,12 +257,12 @@ export const REGISTRY = [
   {
     id: 'ai2',
     icon: '🧞',
-    title: 'JIN AI & ESM',
+    title: 'AI & ESM',
     commands: [
-      c('.jin <q>'), c('.jin2 <q>'), c('.jin create <prompt>'), c('.jincreate2 <prompt>'),
+      c('.ai <q>'), c('.ai2 <q>'), c('.ai image <prompt>'), c('.aiimage2 <prompt>'),
       c('.gpt <q>'), c('.claude <q>'), c('.grok <q>'), c('.deepseek <q>'), c('.kimi <q>'),
-      c('.jindl <url>'), c('.jinvideo <url/query>'), c('.jinytsearch <query>'),
-      c('.jinimage <prompt>'), c('.jinai <prompt>'), c('.jinapk <app>'),
+      c('.esm <url>'), c('.esmvideo <url/query>'), c('.esmsearch <query>'),
+      c('.esmimage <prompt>'), c('.esmai <prompt>'), c('.esmapk <app>'),
       c('.gpt models'), c('.gpt use <id>', true),
     ],
   },
@@ -854,8 +864,9 @@ async function sendListMenu(sock, chat, msg, prefix, isOwnerUser, senderJid = ''
   if (rows.length < 2) return null;
   const quoted = menuQuoteOn() ? businessStatusQuote() : msg;
   const body = `${renderHeaderBox(prefix, isOwnerUser, senderJid)}\n\n👇 Tap *Select menu* and pick a category.`;
+  const card = channelCard();
   const buttons = [
-    createCtaUrl('📢 Channel', CHANNEL_LINK),
+    createCtaUrl(card.url === REPO_URL ? '📢 GitHub' : '📢 Channel', card.url),
     createSingleSelect('Select menu', [{ title: 'Menu', rows }]),
   ];
   let image;

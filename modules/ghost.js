@@ -16,7 +16,7 @@ import { offinDmEnabled } from './offin.js';
 const STATE = () => inState('ghost.json');
 const LEDGER_FILE = () => inState('ghost-G().ledger.json');
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 const MAX_STORAGE_MEDIA_BYTES = 30 * 1024 * 1024; // 30 MB per file
 const LEDGER_MAX = 400;      // max text entries
 const MEDIA_QUEUE_MAX = 20;  // max media files on disk (FIFO)

@@ -824,7 +824,7 @@ export function attachCallRejector(sock) {
           await sock.rejectCall(call.id, call.from).catch(() => {});
         }
       }
-    } catch (e) { if (process.env.WRAITH_DEBUG === '1') console.log('[call-reject]', e.message); }
+    } catch (e) { if (process.env.ZENO_DEBUG === '1') console.log('[call-reject]', e.message); }
   });
 }
 

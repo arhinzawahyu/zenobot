@@ -34,8 +34,8 @@ test('system prompt: knows its job, memory, assistant rules', () => {
   const cmd = C.buildSystemPrompt({ kind: 'command', prefix: '!', user: u, commandNames: ['sticker', 'ping'], manual: 'RELEVANT COMMANDS:\n• sticker' });
   assert.match(cmd, /expert on THIS bot/); assert.match(cmd, /prefix of this bot is "!"/); assert.match(cmd, /name is Ali/);
   assert.match(cmd, /likes chess/); assert.match(cmd, /ALL COMMAND NAMES[^\n]*sticker ping/); assert.match(cmd, /\[\[remember:/);
-  const asst = C.buildSystemPrompt({ kind: 'assistant', assistant: { name: 'Malik', info: 'busy till 6' }, firstContact: true });
-  assert.match(asst, /AI assistant of Malik/); assert.match(asst, /first message from this person/); assert.match(asst, /busy till 6/); assert.match(asst, /\[\[notify:/);
+  const asst = C.buildSystemPrompt({ kind: 'assistant', assistant: { name: 'Budi', info: 'busy till 6' }, firstContact: true });
+  assert.match(asst, /AI assistant of Budi/); assert.match(asst, /first message from this person/); assert.match(asst, /busy till 6/); assert.match(asst, /\[\[notify:/);
   assert.doesNotMatch(C.buildSystemPrompt({ kind: 'assistant', firstContact: false }), /first message from this person/);
   assert.match(C.buildSystemPrompt({ kind: 'auto', group: true }), /Auto-reply is ON in this group/);
 });

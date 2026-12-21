@@ -59,7 +59,7 @@ async function createSessionFromId(sock, chat, msg, rawId, numberArg) {
             return say('❌ Could not read the phone number from this Session ID. Send it again with the number: `.setsession <Session ID> <number>`');
         }
 
-        const repoRoot = process.env.WRAITH_REPO_ROOT || process.cwd();
+        const repoRoot = process.env.ZENO_REPO_ROOT || process.cwd();
         const instancesDir = path.join(repoRoot, 'instances');
 
         // never run the same WhatsApp account twice (it would keep logging the other copy out)
@@ -112,7 +112,7 @@ export async function addsessionCommand(sock, chat, msg, args) {
         return sendWithCta(sock, chat, '❌ Usage: `.addsession <phone_number>` or `.addsession <Session ID>`\nExample: `.addsession 923001234567`', { quoted: msg });
     }
 
-    const repoRoot = process.env.WRAITH_REPO_ROOT || process.cwd();
+    const repoRoot = process.env.ZENO_REPO_ROOT || process.cwd();
     const instancesDir = path.join(repoRoot, 'instances');
 
     let maxN = 1;
@@ -170,7 +170,7 @@ export async function delsessionCommand(sock, chat, msg, args) {
         return sock.sendMessage(chat, { text: '❌ Cannot delete the main session.' }, { quoted: msg });
     }
 
-    const repoRoot = process.env.WRAITH_REPO_ROOT || process.cwd();
+    const repoRoot = process.env.ZENO_REPO_ROOT || process.cwd();
     const targetDir = path.join(repoRoot, 'instances', targetId);
 
     if (!fs.existsSync(targetDir) && !host()?.hasSession?.(targetId)) {
@@ -730,7 +730,7 @@ export async function setsessionCommand(sock, chat, msg, args) {
         const validatedNumber = (pn.number?.e164 || (typeof pn.getNumber === 'function' ? pn.getNumber('e164') : null) || `+${rawNumber}`).replace('+', '');
 
         // Check root path
-        const repoRoot = process.env.WRAITH_REPO_ROOT || process.cwd();
+        const repoRoot = process.env.ZENO_REPO_ROOT || process.cwd();
         const instancesDir = path.join(repoRoot, 'instances');
 
         // Determine next session ID

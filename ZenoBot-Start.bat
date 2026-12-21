@@ -27,7 +27,7 @@ if not defined NODE_OK call :get_node || (echo.& pause & exit /b 1)
 
 if not exist index.js (
   echo [ZenoBot] Downloading the launcher...
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js' -OutFile index.js" || (echo Download failed - check your internet. & pause & exit /b 1)
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/index.js' -OutFile index.js" || (echo Download failed - check your internet. & pause & exit /b 1)
   if not exist package.json echo {"type":"module"}>package.json
 )
 
@@ -54,7 +54,7 @@ if errorlevel 1 (
     echo.
     echo [ZenoBot] Stopped: the bot failed 3 times in a row. Read the error above, fix it, then run this file again.
     echo          If it says npm or download failed, check your internet and try again.
-    echo          Need help? WhatsApp @insaf.pk
+    echo          Need help? Open an issue: https://github.com/arhinzawahyu/zenobot/issues
     pause
     exit /b 1
   )
@@ -85,8 +85,8 @@ where node >nul 2>nul || (echo [ZenoBot] Node.js setup failed.& exit /b 1)
 echo [ZenoBot] Node.js ready.
 exit /b 0
 
-rem A linked session lives in instances\ (bot next to index.js) or wraith\instances\ (bot downloaded by the launcher).
+rem A linked session lives in instances\ (bot next to index.js) or zenobot\instances\ (bot downloaded by the launcher).
 :linked
 dir /b instances 2>nul | findstr "." >nul && exit /b 0
-dir /b wraith\instances 2>nul | findstr "." >nul && exit /b 0
+dir /b zenobot\instances 2>nul | findstr "." >nul && exit /b 0
 exit /b 1

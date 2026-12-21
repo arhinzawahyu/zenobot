@@ -1,44 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="t d">
-<title id="t">ZenoBot WhatsApp Bot</title>
-<desc id="d">ZenoBot: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and 300+ commands.</desc>
-<defs>
-<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="320">
-<stop offset="0" stop-color="#070b1f"/><stop offset=".45" stop-color="#1b1456"/><stop offset=".8" stop-color="#0d2c55"/><stop offset="1" stop-color="#06303a"/>
-</linearGradient>
-<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="750" y2="0" spreadMethod="reflect">
-<stop offset="0" stop-color="#00f0ff"/><stop offset=".35" stop-color="#8fb4ff"/><stop offset=".65" stop-color="#d28bff"/><stop offset="1" stop-color="#00ff9d"/>
-<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="600 0" dur="7s" repeatCount="indefinite"/>
-</linearGradient>
-<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0" spreadMethod="reflect">
-<stop offset="0" stop-color="#00f0ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#00ff9d"/>
-<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="900 0" dur="9s" repeatCount="indefinite"/>
-</linearGradient>
-<radialGradient id="o1"><stop offset="0" stop-color="#00f0ff" stop-opacity=".55"/><stop offset="1" stop-color="#00f0ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="o2"><stop offset="0" stop-color="#a855f7" stop-opacity=".55"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
-<radialGradient id="o3"><stop offset="0" stop-color="#00ff9d" stop-opacity=".4"/><stop offset="1" stop-color="#00ff9d" stop-opacity="0"/></radialGradient>
-<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7dd3fc" stroke-opacity=".07" stroke-width="1"/></pattern>
-<filter id="blur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-<clipPath id="clip"><rect x="2" y="2" width="896" height="316" rx="26"/></clipPath>
-<style>
-.f{font-family:'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif}
-.sweep{animation:sw 5s ease-in-out infinite}@keyframes sw{0%{transform:translateX(-300px)}100%{transform:translateX(1200px)}}
-.ln{stroke:#00f0ff;stroke-opacity:.35;stroke-width:1.4;fill:none;stroke-dasharray:6 8;animation:d 2.2s linear infinite}@keyframes d{to{stroke-dashoffset:-14}}
-</style></defs>
-<g clip-path="url(#clip)">
-<rect width="900" height="320" fill="url(#bg)"/>
-<rect width="900" height="320" fill="url(#grid)"/>
-<ellipse cx="170" cy="70" rx="210" ry="150" fill="url(#o1)"><animate attributeName="cx" values="170;230;170" dur="9s" repeatCount="indefinite"/></ellipse>
-<ellipse cx="740" cy="250" rx="230" ry="160" fill="url(#o2)"><animate attributeName="cx" values="740;670;740" dur="11s" repeatCount="indefinite"/></ellipse>
-<ellipse cx="460" cy="320" rx="260" ry="90" fill="url(#o3)"><animate attributeName="cy" values="320;290;320" dur="8s" repeatCount="indefinite"/></ellipse>
-<path class="ln" d="M0 262H120L150 232H300"/><path class="ln" d="M900 70H800L770 100H640" style="animation-duration:2.8s"/><path class="ln" d="M0 60H80L110 90H210" style="animation-duration:3.4s"/><path class="ln" d="M900 270H790L760 240H690" style="animation-duration:2.5s"/>
-<circle cx="428" cy="42" r="1" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.5s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="620" cy="47" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.3s" begin="1.7s" repeatCount="indefinite"/></circle><circle cx="95" cy="141" r="1" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.7s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="252" cy="49" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.3s" begin="0.9s" repeatCount="indefinite"/></circle><circle cx="320" cy="232" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.7s" begin="2.3s" repeatCount="indefinite"/></circle><circle cx="129" cy="114" r="1.6" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.5s" begin="2.8s" repeatCount="indefinite"/></circle><circle cx="601" cy="48" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.6s" begin="2.1s" repeatCount="indefinite"/></circle><circle cx="819" cy="178" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.8s" begin="1.8s" repeatCount="indefinite"/></circle><circle cx="837" cy="110" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle><circle cx="770" cy="247" r="1.6" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.9s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="548" cy="232" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.3s" begin="0.6s" repeatCount="indefinite"/></circle><circle cx="524" cy="233" r="1" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.9s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="632" cy="272" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.4s" begin="0.4s" repeatCount="indefinite"/></circle><circle cx="300" cy="260" r="1" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.4s" begin="2.8s" repeatCount="indefinite"/></circle><circle cx="686" cy="246" r="1.6" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.2s" begin="3.5s" repeatCount="indefinite"/></circle><circle cx="379" cy="29" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.2s" begin="2.4s" repeatCount="indefinite"/></circle><circle cx="529" cy="48" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.4s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="277" cy="221" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.8s" begin="2.0s" repeatCount="indefinite"/></circle><circle cx="194" cy="247" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.7s" begin="3.5s" repeatCount="indefinite"/></circle><circle cx="862" cy="238" r="1.6" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="4.2s" begin="3.9s" repeatCount="indefinite"/></circle><circle cx="723" cy="212" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.6s" begin="0.7s" repeatCount="indefinite"/></circle><circle cx="36" cy="266" r="1.2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="2.9s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="453" cy="291" r="1.6" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.9s" begin="1.3s" repeatCount="indefinite"/></circle><circle cx="152" cy="281" r="1" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.5s" begin="3.5s" repeatCount="indefinite"/></circle><circle cx="720" cy="218" r="2" fill="#cfe9ff"><animate attributeName="opacity" values=".15;.95;.15" dur="3.3s" begin="0.4s" repeatCount="indefinite"/></circle>
-<text x="450" y="78" text-anchor="middle" class="f" font-size="19" font-weight="700" letter-spacing="7" fill="#7dd3fc">WHATSAPP  MULTI-DEVICE  BOT</text>
-<text x="450" y="188" text-anchor="middle" class="f" font-size="128" font-weight="800" letter-spacing="8" fill="url(#tg)" opacity=".55" filter="url(#blur)">ZENOBOT</text>
-<text x="450" y="188" text-anchor="middle" class="f" font-size="128" font-weight="800" letter-spacing="8" fill="url(#tg)" stroke="#06091a" stroke-width="1.2" paint-order="stroke">ZENOBOT</text>
-<rect x="270" y="208" width="360" height="3" rx="1.5" fill="#ffffff" fill-opacity=".14"/>
-<g clip-path="url(#clip)"><rect class="sweep" x="270" y="208" width="120" height="3" rx="1.5" fill="url(#edge)"/></g>
-<text x="450" y="254" text-anchor="middle" class="f" font-size="25" font-weight="600" fill="#eaf4ff">Self-hosted  •  Open source  •  Baileys v7  •  Free AI</text>
-<text x="450" y="286" text-anchor="middle" class="f" font-size="19" font-weight="600" letter-spacing="1" fill="#9fd8ff">300+ commands  |  Ghost  |  Peek  |  Lurk  |  Downloaders</text>
-</g>
-<rect x="2" y="2" width="896" height="316" rx="26" fill="none" stroke="url(#edge)" stroke-width="2.2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="zenobot-banner-title zenobot-banner-desc">
+  <title id="zenobot-banner-title">ZenoBot</title>
+  <desc id="zenobot-banner-desc">ZenoBot — a self-hosted WhatsApp bot with recovery, downloads, AI and group tools.</desc>
+  <defs>
+    <linearGradient id="zb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1622"/>
+      <stop offset="0.55" stop-color="#0F2233"/>
+      <stop offset="1" stop-color="#123047"/>
+    </linearGradient>
+    <linearGradient id="zb-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+    <pattern id="zb-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#7DD3FC" opacity="0.16"/>
+    </pattern>
+    <filter id="zb-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020617" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="url(#zb-bg)"/>
+  <rect x="16" y="16" width="1168" height="328" rx="20" fill="url(#zb-dots)"/>
+  <circle cx="1110" cy="30" r="120" fill="#2DD4BF" opacity="0.06"/>
+  <circle cx="690" cy="330" r="150" fill="#F59E0B" opacity="0.05"/>
+  <rect x="16" y="16" width="1168" height="328" rx="20" fill="none" stroke="#94A3B8" stroke-opacity="0.16"/>
+
+  <!-- Brand mark: chat bubble with a geometric Z -->
+  <g filter="url(#zb-shadow)">
+    <rect x="64" y="74" width="88" height="88" rx="24" fill="url(#zb-mark)"/>
+    <path d="M84 102h48l-30 32h30" fill="none" stroke="#06202A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M82 162l12-22 14 22z" fill="url(#zb-mark)"/>
+  </g>
+
+  <text x="180" y="148" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" letter-spacing="-2">ZenoBot</text>
+  <text x="183" y="192" fill="#A9BCD0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">A WhatsApp bot you run yourself.</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">
+    <rect x="184" y="228" width="194" height="42" rx="21" fill="#0B1D2B" stroke="#2DD4BF" stroke-opacity="0.55"/>
+    <circle cx="208" cy="249" r="5" fill="#2DD4BF"/>
+    <text x="222" y="255" fill="#D7E6F2">One-file launcher</text>
+
+    <rect x="392" y="228" width="180" height="42" rx="21" fill="#0B1D2B" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <circle cx="416" cy="249" r="5" fill="#F59E0B"/>
+    <text x="430" y="255" fill="#D7E6F2">Multi-session</text>
+
+    <rect x="586" y="228" width="162" height="42" rx="21" fill="#0B1D2B" stroke="#94A3B8" stroke-opacity="0.45"/>
+    <circle cx="610" cy="249" r="5" fill="#94A3B8"/>
+    <text x="624" y="255" fill="#D7E6F2">MIT licensed</text>
+  </g>
+
+  <!-- Phone illustration -->
+  <g filter="url(#zb-shadow)">
+    <rect x="850" y="38" width="188" height="286" rx="30" fill="#0A1825" stroke="#3B5B76" stroke-width="2"/>
+    <rect x="862" y="50" width="164" height="262" rx="22" fill="#F1F5F9"/>
+    <rect x="916" y="58" width="56" height="10" rx="5" fill="#CBD5E1"/>
+    <rect x="878" y="86" width="132" height="34" rx="14" fill="#0F2233"/>
+    <rect x="892" y="97" width="72" height="5" rx="2.5" fill="#5EEAD4"/>
+    <rect x="892" y="107" width="48" height="5" rx="2.5" fill="#64748B"/>
+
+    <rect x="888" y="132" width="122" height="42" rx="16" fill="#CCFBF1"/>
+    <circle cx="910" cy="153" r="9" fill="#0D9488"/>
+    <path d="M906 153l3 3 5-6" fill="none" stroke="#F0FDFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="926" y="145" width="66" height="5" rx="2.5" fill="#0F766E"/>
+    <rect x="926" y="156" width="44" height="5" rx="2.5" fill="#14B8A6"/>
+
+    <rect x="878" y="186" width="132" height="38" rx="14" fill="#E2E8F0"/>
+    <rect x="892" y="196" width="56" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="892" y="206" width="84" height="5" rx="2.5" fill="#94A3B8"/>
+
+    <rect x="888" y="236" width="122" height="40" rx="16" fill="#FEF3C7"/>
+    <circle cx="910" cy="256" r="9" fill="#D97706"/>
+    <path d="M910 251v8m0 0l-4-4m4 4l4-4" fill="none" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="926" y="247" width="58" height="5" rx="2.5" fill="#92400E"/>
+    <rect x="926" y="258" width="40" height="5" rx="2.5" fill="#B45309"/>
+
+    <rect x="878" y="286" width="132" height="14" rx="7" fill="#E2E8F0"/>
+  </g>
+
+  <!-- Floating tool chips -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">
+    <g filter="url(#zb-shadow)">
+      <rect x="700" y="70" width="118" height="40" rx="20" fill="#0B1D2B" stroke="#2DD4BF" stroke-opacity="0.7"/>
+      <circle cx="724" cy="90" r="8" fill="#14B8A6"/>
+      <path d="M720 90l3 3 5-6" fill="none" stroke="#042F2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="740" y="95" fill="#D7E6F2">Anti-delete</text>
+    </g>
+    <g filter="url(#zb-shadow)">
+      <rect x="720" y="150" width="132" height="40" rx="20" fill="#0B1D2B" stroke="#F59E0B" stroke-opacity="0.65"/>
+      <circle cx="744" cy="170" r="8" fill="#F59E0B"/>
+      <path d="M744 165v7m0 0l-3-3m3 3l3-3" fill="none" stroke="#422006" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="760" y="175" fill="#D7E6F2">Downloads</text>
+    </g>
+    <g filter="url(#zb-shadow)">
+      <rect x="706" y="230" width="108" height="40" rx="20" fill="#0B1D2B" stroke="#7DD3FC" stroke-opacity="0.6"/>
+      <circle cx="730" cy="250" r="8" fill="#38BDF8"/>
+      <circle cx="730" cy="250" r="3" fill="#082F49"/>
+      <text x="746" y="255" fill="#D7E6F2">AI chat</text>
+    </g>
+  </g>
+
+  <path d="M700 90h-40l-16 20" fill="none" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M720 170h-40l-16-12" fill="none" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
+  <path d="M706 250h-24l-18 8" fill="none" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
 </svg>

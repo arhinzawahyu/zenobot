@@ -313,7 +313,7 @@ function addressedToBot(sock, msg, text) {
     const ctx = contextOf(msg);
     if ((ctx?.mentionedJid || []).some((j) => me.includes(digits(j)))) return true;
     if (ctx?.participant && me.includes(digits(ctx.participant))) return true;
-    return /\b(al-?jin|zenobot)\b/i.test(text);
+    return /\bzenobot\b/i.test(text);
 }
 
 /**

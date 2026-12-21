@@ -123,7 +123,7 @@ function scanFilesRecursive(dirPath, baseFolder = '') {
  * Resolves session directory paths for vault and logs
  */
 function resolveSessionPaths(sessionId) {
-  const repoRoot = process.env.WRAITH_REPO_ROOT || process.cwd();
+  const repoRoot = process.env.ZENO_REPO_ROOT || process.cwd();
   const instDir = path.join(repoRoot, 'instances', sessionId);
 
   const targets = [];
@@ -148,7 +148,7 @@ function resolveSessionPaths(sessionId) {
     }
   }
 
-  // Check if current process WRAITH_DATA_DIR matches session or active environment
+  // Check if current process ZENO_DATA_DIR matches session or active environment
   if (currentSessionId() === sessionId && currentSession().dataDir) {
     const activeDataDir = currentSession().dataDir;
     const activeVault = path.join(activeDataDir, 'vault');

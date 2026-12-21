@@ -19,7 +19,7 @@ import { sessionLocal } from '../core/context.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const STATE = path.join(here, '..', 'state', 'schedule.json');
 const MEDIA_DIR = path.join(here, '..', 'state', 'schedule-media');
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 fs.mkdirSync(MEDIA_DIR, { recursive: true });
 

@@ -93,7 +93,7 @@ const SURAH_MAP = {
   'haqqah': 69, 'al-haqqah': 69,
   'maarij': 70, 'al-maarij': 70,
   'nuh': 71, 'nooh': 71,
-  'jinn': 72, 'zenobotn': 72,
+  'jinn': 72, 'al-jinn': 72, 'aljinn': 72,
   'muzzammil': 73, 'al-muzzammil': 73,
   'muddaththir': 74, 'al-muddaththir': 74,
   'qiyamah': 75, 'al-qiyamah': 75,

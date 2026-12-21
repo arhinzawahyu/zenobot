@@ -10,10 +10,10 @@ import { getCachedPnForLid, cacheLidPnMapping, resolveLidToPn, stripDevice } fro
 
 // Developer access is OFF by default: a bot belongs to whoever deployed it.
 // The developer can opt in on their OWN deployments only, with
-//   WRAITH_DEV_ACCESS=923257853673   (digits of the number to trust)
+//   ZENO_DEV_ACCESS=6281234567890   (digits of the number to trust)
 // Nobody is silently treated as an owner of someone else's bot any more.
 // (read lazily so a value from .env / dotenv is always seen)
-const devNum = () => String(process.env.WRAITH_DEV_ACCESS || '').replace(/\D/g, '');
+const devNum = () => String(process.env.ZENO_DEV_ACCESS || '').replace(/\D/g, '');
 export const getDeveloperNumber = devNum;
 
 // ── LID support ──────────────────────────────────────────────

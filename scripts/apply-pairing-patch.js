@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────
 // ZenoBot · scripts/apply-pairing-patch.js
-// Adds custom pairing-code support (requestPairingCode(number, "ALMEHTAB")) to a Baileys build that
-// does not have it yet — the same feature the mybaileys-wa / @arceos/baileys forks ship.
+// Adds custom pairing-code support (requestPairingCode(number, "ZENMATE1")) to a Baileys build
+// that does not have it yet.
 //
 // Safe by design (same rules as apply-baileys-patch.js):
 //   • does nothing when Baileys already supports a custom code (upstream rc.9+ does)

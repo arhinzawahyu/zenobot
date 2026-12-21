@@ -32,8 +32,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FONT_DIR = path.resolve(HERE, '..', 'fonts');
 const P = () => getPrefix();
 
-const MAX_DOWNLOAD_BYTES = Math.min(100, Number(process.env.WRAITH_MAX_DOWNLOAD_MB) || 100) * 1024 * 1024;
-const VIDEO_AS_DOC_BYTES = (Number(process.env.WRAITH_VIDEO_AS_DOC_MB) || 64) * 1024 * 1024;
+const MAX_DOWNLOAD_BYTES = Math.min(100, Number(process.env.ZENO_MAX_DOWNLOAD_MB) || 100) * 1024 * 1024;
+const VIDEO_AS_DOC_BYTES = (Number(process.env.ZENO_VIDEO_AS_DOC_MB) || 64) * 1024 * 1024;
 const CHUNK_SECONDS = 600;                       // only used when the audio is too big for one request
 const MAX_QUEUE = 3;
 
@@ -218,7 +218,7 @@ const NO_KEY_HELP = (p) => [
 ].join('\n');
 
 // ── .subtitle ─────────────────────────────────
-const progressMs = () => Math.max(3, Number(process.env.WRAITH_PROGRESS_SEC) || 6) * 1000;
+const progressMs = () => Math.max(3, Number(process.env.ZENO_PROGRESS_SEC) || 6) * 1000;
 
 export const subtitle = safe('subtitle', async (sock, chat, msg, args) => {
   const opts = parseSubtitleArgs(args);

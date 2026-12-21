@@ -29,7 +29,7 @@ VOLUME ["/app/instances"]
 ENV MALLOC_ARENA_MAX=2
 ENV MALLOC_TRIM_THRESHOLD_=131072
 
-# Optional: connect with a Session ID from the Jin pairing site instead of pairing again
+# Optional: connect with a Session ID from your ZenoBot session site instead of pairing again
 ENV SESSION_ID=""
 ENV SESSION_API=""
 

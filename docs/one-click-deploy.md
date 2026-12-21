@@ -4,9 +4,9 @@
 
 | Where you run it | The file | How to start it |
 |---|---|---|
-| Windows laptop or PC | [`ZenoBot-Start.bat`](https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/ZenoBot-Start.bat) | double-click |
-| Android phone (Termux) | [`zenobot.sh`](https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh) | paste one line (below) |
-| Linux, macOS | [`zenobot.sh`](https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh) | `bash zenobot.sh` |
+| Windows laptop or PC | [`ZenoBot-Start.bat`](https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/ZenoBot-Start.bat) | double-click |
+| Android phone (Termux) | [`zenobot.sh`](https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh) | paste one line (below) |
+| Linux, macOS | [`zenobot.sh`](https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh) | `bash zenobot.sh` |
 
 You need: an internet connection, WhatsApp on your phone, and about 1 GB of free space. **You do not need to install Node.js, npm or git first**, and you do not need administrator rights.
 
@@ -15,7 +15,7 @@ You need: an internet connection, WhatsApp on your phone, and about 1 GB of free
 ## Windows (step by step)
 
 1. **Make a folder** for the bot, for example `ZenoBot-Bot` on your Desktop. (Recommended: the bot's files and your WhatsApp login will live next to the file you download.)
-2. **Download `ZenoBot-Start.bat`** into that folder: open [this link](https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/ZenoBot-Start.bat), right-click the page → **Save as…** (or right-click the link above → *Save link as*). Check the name is exactly `ZenoBot-Start.bat` and not `ZenoBot-Start.bat.txt`.
+2. **Download `ZenoBot-Start.bat`** into that folder: open [this link](https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/ZenoBot-Start.bat), right-click the page → **Save as…** (or right-click the link above → *Save link as*). Check the name is exactly `ZenoBot-Start.bat` and not `ZenoBot-Start.bat.txt`.
 3. **If your browser says the file "can't be downloaded safely"**, that is only because it is a script file. Open the browser's download list and click **Keep** (in Edge: `…` → **Keep** → **Keep anyway**).
 4. **Double-click the file.**
    - If a blue box says **"Windows protected your PC"**, click **More info → Run anyway**.
@@ -47,7 +47,7 @@ Also set Windows **Settings → System → Power → Screen and sleep** to **Nev
 2. Open Termux, paste this **one line**, press Enter:
 
 ```bash
-apt update && apt full-upgrade -y && apt install -y --reinstall openssl libcurl curl ffmpeg && export npm_config_platform=linux npm_config_arch=arm64 && rm -rf ~/ZenoBot/wraith/node_modules ~/ZenoBot/wraith/package-lock.json && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh && (cd ~/ZenoBot/wraith && npm install --ignore-scripts 2>/dev/null; cat > node_modules/ffprobe-static/index.js <<'EOF'
+apt update && apt full-upgrade -y && apt install -y --reinstall openssl libcurl curl ffmpeg && export npm_config_platform=linux npm_config_arch=arm64 && rm -rf ~/ZenoBot/zenobot/node_modules ~/ZenoBot/zenobot/package-lock.json && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh && (cd ~/ZenoBot/zenobot && npm install --ignore-scripts 2>/dev/null; cat > node_modules/ffprobe-static/index.js <<'EOF'
 module.exports = { path: '/data/data/com.termux/files/usr/bin/ffprobe', version: 'termux-system' };
 EOF
 ln -sf $PREFIX/bin/ffmpeg node_modules/ffmpeg-static/ffmpeg 2>/dev/null) ; cd ~ && bash zenobot.sh
@@ -79,7 +79,7 @@ chmod +x ~/.termux/boot/zenobot
 ## Linux and macOS
 
 ```bash
-curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh
+curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh
 bash zenobot.sh
 ```
 
@@ -105,8 +105,8 @@ If Node.js 22.13 or newer is missing, a private copy is downloaded into a `runti
 |---|---|
 | `ZenoBot/` | Created next to the script when it was saved alone. Everything below lives inside it. |
 | `runtime/` | The private Node.js copy (only if your computer had none). Safe to delete; it comes back by itself. |
-| `wraith/` | The bot itself. |
-| `instances/` or `wraith/instances/` | **Your WhatsApp login.** Back it up and never share it. Deleting it logs the bot out. |
+| `zenobot/` | The bot itself. |
+| `instances/` or `zenobot/instances/` | **Your WhatsApp login.** Back it up and never share it. Deleting it logs the bot out. |
 | `.zenobot-number` | Your number, so you are asked only once. |
 
 If you move the script to another folder, move the `ZenoBot` folder with it, or the bot starts from scratch and asks for a new code.
@@ -133,5 +133,5 @@ If you move the script to another folder, move the `ZenoBot` folder with it, or 
 | Termux: `pkg install` fails or is very slow | Run `termux-change-repo`, pick a different mirror, then paste the one-line command again. |
 | Termux: `Unsupported CPU` or Node errors on Linux | Alpine and very old systems cannot use the downloaded Node. Install Node.js 22.13+ with your package manager and run `bash zenobot.sh` again. |
 | Asked for a code on every start | The `instances` folder is not being kept. Start it from the same folder every time and do not delete the folder. |
-| Wrong number saved | Delete `.zenobot-number` and the `instances` (or `wraith/instances`) folder, then start again. |
+| Wrong number saved | Delete `.zenobot-number` and the `instances` (or `zenobot/instances`) folder, then start again. |
 | Anything else | [Troubleshooting](./whatsapp-bot-troubleshooting.md) and [Deployment troubleshooting](./whatsapp-bot-deployment.md#12-deployment-troubleshooting). |

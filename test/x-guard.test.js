@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-process.env.WRAITH_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'zenobot-guard-'));
+process.env.ZENO_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), 'zenobot-guard-'));
 
 const core = await import('../lib/guard-core.js');
 const { EFFECTS, EFFECT_NAMES } = await import('../lib/audio-effects.js');

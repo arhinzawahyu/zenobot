@@ -23,8 +23,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 let _busy = false;
 
 function repoRoot() {
-    if (process.env.WRAITH_REPO_ROOT && fs.existsSync(process.env.WRAITH_REPO_ROOT)) {
-        return process.env.WRAITH_REPO_ROOT;
+    if (process.env.ZENO_REPO_ROOT && fs.existsSync(process.env.ZENO_REPO_ROOT)) {
+        return process.env.ZENO_REPO_ROOT;
     }
     return path.resolve(here, '..');
 }
@@ -118,7 +118,7 @@ export async function updateCommand(sock, chat, msg) {
         let stashed = false;
         if (await isDirty()) {
             await send('📦 local changes detected — stashing…');
-            const s = await tryRun('git', ['stash', 'push', '-u', '-m', `wraith-auto-${Date.now()}`]);
+            const s = await tryRun('git', ['stash', 'push', '-u', '-m', `zenobot-auto-${Date.now()}`]);
             if (s.ok && !/No local changes/i.test(s.stdout)) stashed = true;
         }
 

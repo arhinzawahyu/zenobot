@@ -10,7 +10,7 @@ import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 import { ffmpegPath } from '../lib/ffmpeg-resolver.js';
 
 const TMP_DIR = () => {
-  const dir = path.resolve(process.env.WRAITH_DATA_DIR || process.cwd(), 'data', 'tmp');
+  const dir = path.resolve(process.env.ZENO_DATA_DIR || process.cwd(), 'data', 'tmp');
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 };

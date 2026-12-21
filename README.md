@@ -2,564 +2,323 @@
 
 <div align="center">
 
-<img src="assets/genie.svg" width="100%" alt="ZenoBot WhatsApp Bot: free, open-source, self-hosted WhatsApp Multi-Device bot on original Baileys v7 with nearly 400 commands"/>
+<img src="assets/banner.svg" width="100%" alt="ZenoBot — a self-hosted WhatsApp bot with recovery, downloads, AI and group tools"/>
 
-# ZenoBot: Free Open-Source WhatsApp Bot (Baileys v7, Pairing Code, Native Buttons)
+# ZenoBot
 
-<p align="center">
-  <a href="https://zenobot.freesrv.com/"><img src="assets/get-session-id.svg" alt="Get pairing code" width="520"></a>
-</p>
+**A self-hosted WhatsApp bot you can actually keep running.**  
+Baileys v7.2.4 · Node.js 22.13+ · multi-session · pairing code · no custom fork required.
 
+[![Version](https://img.shields.io/badge/version-2.6.0-0D9488?style=flat-square&labelColor=0B1622)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-14B8A6?style=flat-square&labelColor=0B1622)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-22C55E?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=0B1622)](https://nodejs.org)
+[![Baileys](https://img.shields.io/badge/Baileys-7.2.4-25D366?style=flat-square&labelColor=0B1622)](https://github.com/WhiskeySockets/Baileys)
 
-**Working view-once on Baileys v7.2.4 · nearly 400 commands · deploys with a single file**
-
-Anti-delete · anti-edit detection · view-once auto-send to DM · custom pairing code · native buttons · YouTube, movie, series and book downloaders · scheduling · group management · multi-session · one-command KataBump deploy · Quran and Islamic search
-
-<br/>
-
-[![Message the developer on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20ZenoBot)
-[![Documentation](https://img.shields.io/badge/Browse-Documentation-a78bfa?style=for-the-badge&logo=gitbook&logoColor=white&labelColor=1b2140)](docs/README.md)
-[![Light version](https://img.shields.io/badge/Low_RAM-Al--Jin_Lite-00f0ff?style=for-the-badge&logo=github&logoColor=white&labelColor=1b2140)](https://github.com/themalik-g/zenobot-lite)
-
-[![Version](https://img.shields.io/badge/version-2.6.0-00f0ff?style=flat-square&labelColor=1b2140)](https://github.com/themalik-g/zenobot-whatsapp-bot/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-00ff88?style=flat-square&labelColor=1b2140)](LICENSE)
-[![Node.js](https://img.shields.io/badge/node-22.13%2B-3c873a?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=1b2140)](https://nodejs.org)
-[![Baileys](https://img.shields.io/badge/Baileys-7.2.4-25d366?style=flat-square&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://github.com/WhiskeySockets/Baileys)
-[![Stars](https://img.shields.io/github/stars/themalik-g/zenobot-whatsapp-bot?style=flat-square&logo=github&labelColor=1b2140&color=ffd700)](https://github.com/themalik-g/zenobot-whatsapp-bot/stargazers)
-[![Forks](https://img.shields.io/github/forks/themalik-g/zenobot-whatsapp-bot?style=flat-square&logo=github&labelColor=1b2140&color=00f0ff)](https://github.com/themalik-g/zenobot-whatsapp-bot/network/members)
-[![Issues](https://img.shields.io/github/issues/themalik-g/zenobot-whatsapp-bot?style=flat-square&labelColor=1b2140&color=ff6b6b)](https://github.com/themalik-g/zenobot-whatsapp-bot/issues)
-
-<br/>
-
-**[Deployment](#deployment)** &nbsp;•&nbsp;
-**[Built-in features](#built-in-features-no-custom-fork-needed)** &nbsp;•&nbsp;
-**[Features](#features-at-a-glance)** &nbsp;•&nbsp;
-**[Documentation](#documentation)** &nbsp;•&nbsp;
-**[FAQ](#faq)** &nbsp;•&nbsp;
-**[Support](#support)**
+[Quick start](#quick-start) · [Security](#security-and-privacy) · [Features](#feature-map) · [Commands](#commands-and-configuration) · [Docs](docs/README.md) · [FAQ](#faq)
 
 </div>
 
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-<a name="-aggressive-update-policy"></a>
-## ⚡ Aggressive Update Policy
-
-I don't have a release calendar. I have a **fix-on-discovery** policy.
-
-| Event | My response | Typical turnaround |
-|---|---|---|
-| A user reports a broken feature | I reproduce it, patch it, ship it | **Same day** |
-| Baileys releases a new version | I test it against ZenoBot, ship the upgrade | **Same day** |
-| WhatsApp changes a protocol detail | I patch the affected module and push | **Same day** |
-| Someone asks for a new feature | I build it if it's possible with Baileys | **Hours to days**, depending on scope |
-| A developer is stuck fixing their own bot | I help them, publicly or privately | **When I see the message** |
-
-**I reply.** Not through a form, not through an AI. Through WhatsApp (`@insaf.pk`), through GitHub issues, through the group. If you have a bug, I want to see it. If you have an idea, I want to hear it. If you have a fork and you're stuck on something I've already solved, I will send you the exact code.
-
-**I am not here to compete.** There is room in this community for dozens of working bots. I would rather see a hundred bots that work than one that "owns the market". If another developer wants to use my view-once patch, or my buttons patch, or my pairing patch, take it. MIT license. It is already yours.
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-## 🤝 Contributions and Help
-
-Contributions are always welcome. Open a PR, open an issue, send me a message on WhatsApp. If you have an improvement, I will review it and merge it if it makes ZenoBot better for everyone. Not a single feature in this bot was built in isolation; every piece was either contributed by someone in the community, or debugged with someone in the community.
-
-Are you a developer stuck on something? I can help. Not "might help if I have time", I will help, because I have been on the other side of the "why doesn't this work, everyone says it works, why doesn't it work" question long enough to know that the answer is almost always a one-line difference that nobody documented. If you have a view-once problem, a buttons problem, a pairing problem, a session persistence problem, or anything else, message me. If you are building a different bot and you want to port my patch, I will help you port it. If you are building a Baileys fork yourself and want to understand the identity path, I will walk you through it.
-
-No hate. Only love. I have never and will never say a bad word about another bot, another developer, or another fork. Everyone building in this space is doing something hard, with no documentation, against a company that does not want them to exist. We are all in the same fight. Let us be kind to each other.
-
-Free support, always. Not "free tier". Not "premium support plan". Free. Message me, I answer.
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+---
 
 ## Overview
 
-**ZenoBot** is a free, open-source **WhatsApp bot** for Node.js 22.13+, built on the **original [Baileys](https://github.com/WhiskeySockets/Baileys) `v7.2.4`**, with no custom fork. It links to your account through **Linked Devices** with an 8-character pairing code (no QR scan) and runs on your own VPS, PC, phone or hosting panel. It ships with nearly 400 commands: media downloaders, message recovery, scheduling, group moderation, free AI chat, stickers, movies, books and Islamic tools.
+ZenoBot connects to WhatsApp through **Linked Devices** and runs on your own VPS, PC, phone or panel. It is designed to be quiet by default, easy to update, and useful for real daily work: recovering deleted or edited messages, revealing view-once media, downloading media, searching Islamic references, moderating groups and scheduling messages.
 
-Its main strength is how easy it is to deploy: **one file, one command, one pairing code**, on every platform.
+Most selection prompts are plain text by default so they work on every WhatsApp client. Native buttons, polls and list menus are available as opt-in reply modes.
 
 > [!IMPORTANT]
-> ZenoBot is an unofficial project and is not affiliated with or endorsed by WhatsApp or Meta. Automating a personal account can violate WhatsApp's Terms of Service and may lead to restrictions. Use accounts you can afford to risk, and only with the consent of the people you chat with.
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-## Built-in features (no custom fork needed)
-
-Many WhatsApp bots need a custom Baileys fork or extra plugins for the good parts. **ZenoBot ships them all built in, on the original upstream Baileys `v7.2.4`**, so you keep upstream security and protocol fixes:
-
-- 🔑 **Custom pairing code**: readable 8-character codes such as `ALMEHTAB` instead of random ones, with automatic fallback.
-- 🔘 **Native buttons**: real WhatsApp interactive buttons, lists, copy and URL buttons, with no button fork. Plain text is the default because it shows on every client; switch with `.replymode text|poll|list|buttons`.
-- 👁️ **View-once auto-send to DM**: `.peek auto on` forwards every view-once photo and video to your DM (or the same chat). Works on Baileys 7.2.4.
-- ✏️ **Anti-edit detection**: see the original text of edited messages, together with anti-delete for text, images, video, documents and voice notes.
-- 🚀 **One-command KataBump deploy** (open to everyone, or try it at [wa.me/insaf.pk](https://wa.me/insaf.pk)): `.kb <api>,<server id>,<number>` wipes a server, installs ZenoBot Lite, sets your number and sends you the pairing code, editing a single progress message at every step.
-- 🔀 **Multi-session**: several WhatsApp numbers from one install (`.addsession`, `.setsession`).
-- 🌐 **135 reply languages**: `.lang urdu`, `.lang hindi`, `.lang arabic` and more. Replies, menus and polls are translated and cached, and commands can be typed in the chosen language.
-- 🎞️ **Sound stickers**: `.sticker` on a video with sound makes a sticker that plays audio, with sticker plus audio as the fallback.
-- 🛍️ **Business catalog and communities**: `.catalog`, `.collections`, `.community`.
-
-<details>
-<summary><b>See the full list of what makes ZenoBot different</b></summary>
-
-<br/>
-
-| | |
-|---|---|
-| **⬇️ YouTube downloads that keep working** | Several integrated download engines. If one fails, the next is tried automatically. |
-| **🕵️ Anti-delete and anti-edit detection** | See what people deleted or edited: text, images, video, documents, voice notes. |
-| **👁️ View-once saver** | Reply to a view-once photo or video and the real media lands in the owner's DM. `.peek auto on` sends them automatically. |
-| **🖼️ Full-size profile pictures** | `.getpp` fetches the full-resolution picture of any user or group. |
-| **📚 Dedicated book engine** | `.book` finds and sends free books ([details](docs/book-downloader.md)). |
-| **🎬 Dedicated movie and series engine** | Seasons, episodes, paging and quality choice ([details](docs/whatsapp-movie-series-downloader.md)). |
-| **🕌 Quran and Islamic search** | Verse lookup, AI and keyword search, hadith, plus full **Surah** and **Juz/Para** PDF downloads ([details](docs/islamic-tools.md)). |
-| **⏰ Full scheduling** | Schedule text or media to groups, channels and private chats. |
-| **👥 Complete group management** | Moderation, anti-link, anti-spam, warnings, welcome messages, bulk tools. |
-| **🔑 Custom pairing codes** | Readable codes like `ALMEHTAB` with automatic fallback to a random code (`WRAITH_PAIR_CODES` for your own list). |
-| **🔘 Native buttons without a fork** | Interactive buttons, lists, copy and URL buttons built on plain upstream Baileys. |
-| **🚀 One-command KataBump deploy** | `.kb` installs and pairs ZenoBot Lite on a KataBump server from WhatsApp. Test bot: [wa.me/insaf.pk](https://wa.me/insaf.pk). |
-| **🔀 Flawless multi-session** | Run several WhatsApp numbers from one install. |
-| **💬 Four reply modes** | Selection prompts as text (default, shows on every client), poll, list menu or buttons: `.replymode text\|poll\|list\|buttons`. |
-| **🌐 135 languages** | The bot answers in your language: `.lang <name>`, `.lang list`, `.lang reset`. Commands can be typed in that language too. |
-| **🔒 Original Baileys v7.2.4** | No custom fork, so you stay on the upstream security and protocol fixes. |
-| **📖 Built-in manual** | Guide and details of every feature through a WhatsApp list: send `.menu`, or `.usermanual` for the PDF. |
-| **🆓 Fully open source** | MIT licence. No paid tiers, no subscriptions. |
-
-</details>
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-<a name="deployment"></a>
-## Deployment
-
-Every method ends the same way: the bot prints an **8-character pairing code**, you enter it in WhatsApp, and you are online. Your session is saved, so later restarts need no new code.
-
-### 🔑 Deploy with a Session ID (no pairing on the server)
-
-Link once on the ZenoBot session site (QR or pairing code), get a short `ZenoBot…` Session ID (for example `ZenoBotk7x2mq4p9a`), and any host can start the bot with it. No pairing code is asked again.
-
-<p align="center">
-  <a href="https://zenobot.freesrv.com/"><img src="assets/get-session-id.svg" alt="Get pairing code" width="520"></a>
-</p>
-
-Set `SESSION_ID` (and `SESSION_API`) as a panel variable, in `.env`, at the top of `index.js`, or with `node index.js --session-id=ZenoBot...`. The launchers you download from the session site already contain both. Guide: [Session ID](docs/session-id.md).
-
-### The universal method (VPS, panel, Windows, macOS, Linux; Bun also supported)
-
-Only `index.js` is needed. On first start it downloads the rest of the bot and installs the dependencies by itself. Requires Node.js 22.13 or newer, or [Bun](docs/bun-launcher.md) (the [one-click launchers](docs/one-click-deploy.md) below install what is missing). Start with `node index.js` or `bun index.js`.
+> ZenoBot is an unofficial client and is not affiliated with WhatsApp or Meta. Automating a personal account can conflict with WhatsApp's Terms of Service. Use an account you can afford to risk, respect other people's privacy, and only use recovery features where you have consent.
 
 <div align="center">
-  <img src="assets/setup-flow.svg" alt="ZenoBot first-run flow: get index.js, set number, start, copy pairing code, link device" width="420"/>
+  <img src="assets/setup-flow.svg" width="92%" alt="Four steps: pair WhatsApp, save your Session ID, run on any host, then send .menu from chat"/>
 </div>
 
-| Step | What to do |
-|:---:|---|
-| **1** | **Download [`index.js`](https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js)** and upload it to your server or folder. Make sure it is named exactly `index.js` (browsers sometimes rename it to `index (1).js`). |
-| **2** | **Number (optional on interactive terminals):** open `index.js` and put your number in `const BOT_NUMBER = '923001234567';` (digits only, with country code). If you leave it empty, the terminal asks you for it. **If your panel has no keyboard or console input (non-interactive), you must set it here**; you can also pass `--phone=923001234567`. |
-| **3** | **Start:** `node index.js` (or `bun index.js` on a Bun server) |
-| **4** | **Copy the pairing code** shown in the console. |
-| **5** | **Link it:** WhatsApp → **Settings → Linked devices → Link a device → Link with phone number instead**, then enter the code. |
-| **6** | Send **`.menu`** to the bot. |
+## Quick start
 
-Keep it running 24/7 with PM2: `pm2 start index.js --name zenobot && pm2 save && pm2 startup`.
+### Option 1 — One-click launchers
 
-<details>
-<summary><b>🧰 Other platforms: VPS, panels, Windows, macOS, Android, Bun, Docker</b></summary>
-
-<br/>
-
-<table>
-<tr>
-<td width="140"><b>🖥️ VPS / Linux server</b><br/><sub>recommended</sub></td>
-<td>
-
-```bash
-apt update && apt install -y curl git ffmpeg
-curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt install -y nodejs
-npm install -g pm2
-mkdir -p ~/zenobot && cd ~/zenobot
-curl -L -o index.js https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js
-nano index.js          # optional: set BOT_NUMBER = '923001234567'
-node index.js          # copy the pairing code, link it in WhatsApp, then Ctrl+C
-pm2 start index.js --name zenobot && pm2 save && pm2 startup
-```
-
-Or upload `index.js` with FileZilla, WinSCP or `scp` instead of `curl`. 1 vCPU and 1 GB RAM is enough. Full guide: [VPS section](docs/whatsapp-bot-deployment.md#3-vps--linux-server-recommended).
-</td>
-</tr>
-<tr>
-<td><b>🧩 Bot panels</b><br/><sub>Pterodactyl, bot-hosting, etc.</sub></td>
-<td>
-
-1. Create a **Node.js 22.13+** server (512 MB RAM minimum, 1 GB better).
-2. Upload `index.js` in the File Manager.
-3. **Edit `BOT_NUMBER` in `index.js`.** Panels are non-interactive, so this step is required.
-4. Set the startup command to `node index.js` and press **Start**.
-5. Copy the pairing code from the console and link it in WhatsApp.
-
-Details and thread-limit fixes: [Panel guide](docs/whatsapp-bot-deployment.md#5-pterodactyl--bot-hosting-panels).
-</td>
-</tr>
-<tr>
-<td><b>🪟 Windows, 🍎 macOS, 🐧 Linux</b><br/><sub>one-click</sub></td>
-<td>
-
-<a name="windows-macos-and-linux-one-click"></a>
-
-- **Windows:** download `ZenoBot-Start.bat`, double-click, type your number, enter the code.
-- **macOS:** double-click `ZenoBot-Start.command`.
-- **Linux:** `bash zenobot.sh`
-
-No Node.js, npm or git needed beforehand. Already have Node 22.13+? The universal method above works the same on Windows, macOS and Linux. To start again after a restart, open the same file; no new code is needed. Guide: [One-click start](docs/one-click-deploy.md).
-</td>
-</tr>
-<tr>
-<td><b>⚡ Bun server</b><br/><sub>panel or VPS</sub></td>
-<td>
-
-Same as Node.js: **upload `index.js` and start it.** `index.js` detects Bun and installs and runs everything with Bun itself, so Node.js and npm are not needed.
-
-1. Upload `index.js` (and set `BOT_NUMBER` in it if the panel is non-interactive).
-2. Set the startup command to `bun index.js` (or run `bun index.js` in a terminal).
-3. Copy the pairing code from the console and link it in WhatsApp.
-
-No Bun on your machine yet? One command installs it and starts the bot: `curl -fsSL -o zenobot-bun.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot-bun.sh && bash zenobot-bun.sh`. Guide: [Bun support](docs/bun-launcher.md).
-</td>
-</tr>
-<tr>
-<td><b>📱 Android</b><br/><sub>Termux</sub></td>
-<td>
-
-```bash
-pkg install -y curl && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh && bash zenobot.sh
-```
-
-Guide: [Termux](docs/one-click-deploy.md#android-phone-termux).
-</td>
-</tr>
-<tr>
-<td><b>🐳 Docker, ☁️ cloud</b></td>
-<td>Docker, Docker Compose, Koyeb, Railway, Render and Fly.io: <a href="docs/whatsapp-bot-deployment.md">Deployment guide</a>.</td>
-</tr>
-<tr>
-<td><b>🪶 Only 256 MB RAM?</b></td>
-<td>Use <a href="https://github.com/themalik-g/zenobot-lite"><b>ZenoBot Lite</b></a> on any free host (Katabump and similar). See <a href="docs/lite-and-hosting.md">Lite and hosting options</a>.</td>
-</tr>
-</table>
-
-> [!NOTE]
-> The WhatsApp session lives in the `instances/` folder. On any host that wipes its disk on restart, keep that folder on persistent storage or the bot logs out each time.
-
-</details>
-
-<details>
-<summary><b>🚀 Deploy ZenoBot Lite on KataBump from WhatsApp (.kb)</b></summary>
-
-<br/>
-
-Anyone can deploy **ZenoBot Lite** to a KataBump server straight from WhatsApp. No owner rights and no coding needed.
-
-**Quickest way:** message **[wa.me/insaf.pk](https://wa.me/insaf.pk)** on WhatsApp and send:
-
-```
-.kb <api key>,<server id>,<your whatsapp number>
-```
-
-Example: `.kb ptlc_xxxxxxxx,7ee171bf,923001234567` (`7ee171bf` = the Server ID shown after the `#` on your dashboard)
-
-(`.kbstart` works the same way.) The bot stops the server, clears old files, downloads `index.js` from [zenobot-lite](https://github.com/themalik-g/zenobot-lite), sets your number, starts the server and sends you the pairing code. It edits **one message** at every step and finishes with "Bot is live". Then open WhatsApp → Linked devices → Link with phone number and enter the code.
-
-> 🔒 Send `.kb` in a **private chat**, because the API key is a secret. You can delete the key afterwards in the panel.
-
-**How to get the two things you need from KataBump**
-
-1. **API key**: log in to the KataBump panel, open your **Account** page → **API Credentials**, create a new key and copy it right away (it starts with `ptlc_` and is shown only once).
-2. **Server ID**: open your server's **dashboard** and scroll down to the **Server Info** card (under Disk Usage). Find the **Server ID** row. The ID is the short code **after the `#`** (for example `# 7ee171bf` → the server ID is `7ee171bf`). Copy only the code, without the `#`.
-
-If the panel menus look different, any Pterodactyl-style client API key and the short server ID work.
-
-**Want to try first?** A test bot is running at **[wa.me/insaf.pk](https://wa.me/insaf.pk)**. Message it to see ZenoBot in action before you deploy your own.
-
-</details>
-
-<details>
-<summary><b>⚙️ Low RAM, small disks and adjustable limits</b></summary>
-
-<br/>
-
-RAM, disk and download limits adapt to your server. Set them live from WhatsApp as owner:
-
-`.ramlimit 512 restart` · `.cpulimit` · `.dlcap 500mb` · `.dlcap quality 480` · `.ram` · `.rom` · `.disk`
-
-Details: [Lite and hosting options](docs/lite-and-hosting.md) · [Settings and keys](docs/settings-and-keys.md).
-
-</details>
-
-### Free self-deployment support, and hosting if you need it
-
-Stuck while deploying? Message the developer on WhatsApp. Support is free and needs no premium plan. If you cannot pay for a server because of payment-method restrictions or similar, managed hosting is available from the owner on request. It is a courtesy, not a business.
-
-[![Message @insaf.pk on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20ZenoBot)
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-## Features at a glance
-
-<details>
-<summary><b>Show the feature table (downloaders, Islamic tools, scheduling, group admin, AI, stickers)</b></summary>
-
-<br/>
-
-| Area | Highlights | More |
+| Platform | File | Start |
 |---|---|---|
-| Message recovery | Ghost (anti-delete, anti-edit), Peek (view-once), Lurk (status saver) | [Features](docs/features.md) |
-| Downloaders | YouTube, Instagram, TikTok, Facebook, X, Pinterest, Threads, Reddit, GitHub, MediaFire | [Features](docs/features.md#universal-downloader) |
-| Movies, series, books | `.movie` `.series` `.continue` `.book` | [Movies](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) |
-| Islamic tools | `.quran` `.sora` `.para` `.islamsearch` `.bukhari` `.muslim` `.prayertimes` | [Islamic tools](docs/islamic-tools.md) |
-| Scheduling | `.schedule` for groups, channels and chats, including group open/close | [Features](docs/features.md#scheduling) |
-| Group admin | `.kick` `.promote` `.tagall` `.antilink` `.antispam` `.warn` `.gshield` | [Features](docs/features.md#group-management) |
-| AI and documents | `.jin` `.bot` `.gemini` `.ppt` `.ocr` `.tts` `.subtitle` | [Features](docs/features.md#ai-speech-and-documents) |
-| Stickers and media | `.sticker` (videos with sound become sound stickers) `.toimg` `.tomp3` `.textmaker` and more | [Features](docs/features.md#stickers-media-and-fun) |
-| Languages | `.lang` switches replies to any of 135 languages | [Settings](docs/settings-and-keys.md#bot-language) |
-| Stealth by default | Appears quiet until you switch behaviours on | [Stealth](docs/stealth.md) |
+| Windows | [`ZenoBot-Start.bat`](ZenoBot-Start.bat) | double-click |
+| macOS | [`ZenoBot-Start.command`](ZenoBot-Start.command) | double-click |
+| Android (Termux) | [`zenobot.sh`](zenobot.sh) | `bash zenobot.sh` |
+| Linux | [`zenobot.sh`](zenobot.sh) | `bash zenobot.sh` |
 
-The bot runs without any API key. Optional free keys (Groq, Gemini and others) only make AI and speech faster: [Settings and keys](docs/settings-and-keys.md).
+The launcher installs a private Node.js 22.13+ copy when needed, downloads the bot, asks for your number once, prints an 8-character pairing code, and restarts the bot if it stops. Enter the code in WhatsApp → **Settings → Linked devices → Link a device → Link with phone number instead**.
 
-</details>
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+Full walkthrough: [One-click start](docs/one-click-deploy.md).
 
-<a name="documentation"></a>
+### Option 2 — One file on any server or panel
+
+Only [`index.js`](index.js) is needed. On first start it downloads the rest of the project and installs dependencies.
+
+```bash
+# Node.js 22.13+
+node index.js
+
+# or Bun
+bun index.js
+```
+
+On a non-interactive panel, set `const BOT_NUMBER = '6281234567890';` near the top of `index.js` (digits only, country code included), or pass `--phone=6281234567890`. Then enter the printed pairing code in WhatsApp.
+
+### Option 3 — Session ID (no pairing on the server)
+
+Pair once, keep your `ZenoBot…` Session ID private, and let any host start with that login instead of pairing again.
+
+<p align="center">
+  <a href="docs/session-id.md"><img src="assets/get-session-id.svg" alt="Get a pairing code" width="520"></a>
+</p>
+
+Set `SESSION_ID` and `SESSION_API` (must be `https://`), or put them in `.env`, or use `node index.js --session-id=ZenoBot...`. The login is downloaded once and stored locally. Uploading refreshed credentials is **off by default**; opt in with `SESSION_SYNC=on`. Guide: [Session ID](docs/session-id.md).
+
+### Option 4 — Git, PM2 or Docker
+
+```bash
+git clone https://github.com/arhinzawahyu/zenobot.git
+cd zenobot
+npm install
+npm start
+```
+
+```bash
+# PM2
+pm2 start ecosystem.config.cjs
+pm2 save && pm2 startup
+```
+
+```bash
+# Docker
+docker build -t zenobot .
+docker run -d --name zenobot -v zenobot-data:/app/instances zenobot
+```
+
+With Docker, pass `--phone=` once, or provide `SESSION_ID` and `SESSION_API` (HTTPS). The `instances/` folder holds your WhatsApp login; keep it on persistent storage. More: [Deployment guide](docs/whatsapp-bot-deployment.md) · [Manual install](docs/manual-install.md) · [Bun launcher](docs/bun-launcher.md).
+
+Send **`.menu`** in WhatsApp after linking. The default prefix is `.` (change it with `.prefix`).
+
+---
+
+## Security and privacy
+
+ZenoBot is split into a small launcher and the bot runtime. Security defaults are conservative:
+
+- **No hidden developer owner.** Nobody is treated as an owner unless you configure that number yourself (`ZENO_DEV_ACCESS` is off by default).
+- **No bundled API credentials.** ESM/API secrets are not shipped in the source; provide `ESM_INTERNAL_SECRET`, `ESM_API_KEY` (optional) or other keys through `.env`, `keys.env` or `.setvar`.
+- **Session credentials stay local by default.** Refreshed login data is never uploaded unless you explicitly set `SESSION_SYNC=on`, and `SESSION_API` must use HTTPS.
+- **Owner-scoped controls.** Destructive actions, `.setvar`, `.offin`, sessions, limits and broadcast tools require the bot owner.
+- **No fake channel identity.** The "forwarded from channel" label is only added when you configure your own `ZENO_NEWSLETTER_JID`.
+- **Local data.** Logins, settings, caches and saved media live under `instances/`, `vault/` and state files ignored by git. Back them up privately and never share `instances/`.
+- **Secrets are ignored.** `.env`, `keys.env`, `instances/`, `session/`, `vault/` and runtime state are in `.gitignore`.
+
+Review [Settings and keys](docs/settings-and-keys.md) before exposing a bot in public mode.
+
+---
+
+## Feature map
+
+Each feature has a clear job — use this map to pick the right one. Send `.menu` for the live list or see the full [command reference](docs/whatsapp-bot-commands.md).
+
+### Recovery and privacy
+
+| Feature | What it does | Commands |
+|---|---|---|
+| **Ghost** | Recovers deleted messages and shows the original text when a message is edited. Covers text, images, video, documents, voice notes, sound stickers and poll text. | `.ghost`, `.ghost on\|off`, `.ghost edit on\|off` |
+| **Peek** | Reveals view-once photos and videos to your own chat/owner DM; can forward new ones automatically. | `.peek`, `.peek auto`, `.peek watch`, `.peek dest` |
+| **Lurk** | Watches statuses silently and saves them to the owner's chat without sending "seen" unless enabled. | `.lurk`, `.lurk react`, `.lurk download`, `.lurk emoji` |
+| **Offin** | Owner-only quiet mode for auto-saving statuses and backing up deleted DMs into the owner chat. | `.offin` |
+| **Stealth defaults** | The bot appears offline, does not send read receipts, typing indicators or status reactions until switched on. | `.presence`, `.lurk`, `.privacy` |
+
+Details: [Stealth mode](docs/stealth.md) · [Features in detail](docs/features.md).
+
+### Downloaders
+
+| Engine | Sources | Commands |
+|---|---|---|
+| **Universal downloader** | YouTube, Instagram, TikTok, Facebook, X/Twitter, Pinterest, Threads, Reddit, generic links, GitHub repos, MediaFire | `.dl`, `.play`, `.yt`, `.yta`, `.ytv`, `.video`, `.ytdl`, `.mp3`, `.ig`, `.tiktok`, `.fb`, `.twitter`, `.pinterest`, `.threads`, `.reddit`, `.pdl`, `.pdlzip`, `.gitdl`, `.mfdl` |
+| **Movies and series** | Search, seasons, episodes, paging and quality selection | `.movie`, `.series`, `.continue`, `.movieinfo` |
+| **Books** | Search free books and send the file | `.book <query>`, `.book dl <n>` |
+| **Instagram+** (owner) | Story, profile, search and post ZIP helpers | `.igzip`, `.igstory`, `.igsearch`, `.igprofile` |
+| **APK and device info** | APK download plus basic mobile/laptop info | `.apk`, `.betaapk`, `.mobileinfo`, `.laptopinfo` |
+| **ESM API** | Dedicated media/APK/AI endpoints with fallbacks to built-in downloaders | `.esm`, `.esmvideo`, `.esmsearch`, `.esmimage`, `.esmai`, `.esmapk` |
+
+Several extraction engines are tried automatically when one fails. Limits are owner-controlled with `.dlcap` and `.dlcap quality`. Guides: [Movie and series downloader](docs/whatsapp-movie-series-downloader.md) · [Book downloader](docs/book-downloader.md).
+
+### AI, speech and documents
+
+| Feature | What it does | Commands |
+|---|---|---|
+| **Free AI chat** | Built-in free models with automatic fallback providers; optional Groq, Gemini, Puter, OpenAI/OpenRouter keys make it faster. | `.ai`, `.ai2`, `.ai3`, `.bot`, `.gemini`, `.scholar`, `.gpt`, `.claude`, `.grok`, `.deepseek`, `.kimi` |
+| **AI images** | Generates images from a text prompt. | `.photo`, `.imagine`, `.ai image` |
+| **Speech and subtitles** | Transcription and translation using Whisper large-v3 via Groq. | `.subtitle` (`.st`), `.trb`, `.trt` |
+| **Documents and OCR** | PowerPoint generator, PDF tools, OCR, text-to-speech, QR and barcode tools. | `.ppt`, `.pdf`, `.ocr`, `.tts`, `.qr`, `.barcode` |
+| **Ayah/Islamic AI search** | Contextual Quran and hadith search with Gemini when configured. | `.quransearch`, `.hadeessearch`, `.islamsearch` |
+
+Guides: [AI assistant](docs/ai-assistant.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) · [Optional features](docs/optional-features.md).
+
+### Islamic tools
+
+- **Prayer times** — `.prayertimes <city>`
+- **Quran verse lookup** — `.quran <surah:ayah>` or `.quran <surah name> <ayah>`
+- **Full Surah and Juz/Para** — `.sora <surah>` and `.para <number>`
+- **Hadith** — `.bukhari <number>`, `.muslim <number>`
+- **Topic search** — `.quransearch`, `.hadeessearch`, `.islamsearch`
+
+Guide: [Islamic tools](docs/islamic-tools.md).
+
+### Groups and moderation
+
+| Area | Commands |
+|---|---|
+| **Administration** | `.open`, `.close`, `.kick`, `.add`, `.promote`, `.demote`, `.tag`, `.tagall`, `.hidetag`, `.welcome`, `.goodbye`, `.setgname`, `.setgdesc`, `.setgpp`, `.link`, `.admins`, `.leave`, `.join` |
+| **Protection** | `.antilink`, `.antispam`, `.antisticker`, `.antiword`, `.antitag`, `.antigm`, `.antifake`, `.antiforward`, `.antibot`, `.antipromote`, `.antidemote`, `.gshield`, `.muteuser`, `.mutesticker`, `.dnd`, `.warn`, `.noaction` |
+| **Tools** | `.poll`, `.vote`, `.afk`, `.msgs`, `.inactive`, `.left`, `.common`, `.kickall`, `.kickcc`, `.approveall`, `.declineall`, `.gclone`, `.revoke`, `.purge` |
+| **Monitoring** | `.stalk`, `.statusalert`, `.watch`, `.ginfo`, `.activity`, `.chatstats`, `.schedule` |
+
+### Scheduling and automation
+
+Schedule text or media to a private chat, group or channel (newsletter) using a number, `@username`, JID or LID. Reply to any message to schedule it, and use `.schedule open` / `.schedule close` to automate group hours.
+
+```text
+.schedule <message> <target> dd,mm,yy hour minute am/pm
+```
+
+### Multi-session and owner tools
+
+- **Sessions** — run several numbers from one install: `.addsession <number>`, `.setsession <Session ID>`, `.delsession`, or `node index.js --add`.
+- **Owner** — `.setpp`, `.setabout`, `.setstatus`, `.getpair`, `.addowner`, `.ban`, `.pmblocker`, `.setcmd`, `.setvar`, `.getvar`, `.fixkeys`.
+- **Presence and privacy** — `.presence`, `.privacy`, `.rejectcalls`, `.block`, `.mute`, `.archive`, `.clearchat`, `.disappearing`.
+
+Guide: [Multi-session](docs/multi-session.md).
+
+### Customization and platform
+
+- **Reply modes** — `.replymode text|poll|list|buttons`. Plain text is the default for maximum compatibility.
+- **135 reply languages** — `.lang <name>`, `.lang list`, `.lang reset`. Replies, menus and polls are translated and cached; commands can be typed in the chosen language.
+- **Custom pairing codes** — readable 8-character codes such as `ZENMATE1` (falls back to a random code). Set your own list with `ZENO_PAIR_CODES`, or disable with `ZENO_PAIR_CODES=off`.
+- **Native buttons without a fork** — real interactive buttons, lists, copy and URL buttons on stock Baileys.
+- **Resource limits** — `.ramlimit`, `.cpulimit`, `.dlcap`, `.dlcap quality`, plus live `.cpu`, `.ram`, `.rom`, `.disk` usage.
+- **Stickers and media tools** — `.sticker`, `.toimg`, `.tovid`, `.take`, `.stickercrop`, `.circle`, `.attp`, `.meme`, `.tomp3`, `.vn`, `.trim`, `.compress`, `.speed`, `.pitch`, `.reverse`, `.8d`, `.bassboost`, `.fx`.
+- **Text effects and games** — `.textmaker` (50+ effects), `.tictactoe`, `.hangman`, `.trivia`, `.rps`, `.8ball`, `.ship`, `.rate`, `.truth`, `.dare`, `.dice`, `.coin`, `.hug`, `.kiss`, `.pat`.
+- **Love and marriage** — `.date`, `.marry`, `.lover`, `.adopt`, `.love`, `.marrytop`, `.marrydaily` ([guide](docs/love-and-marriage.md)).
+- **Business and communities** — `.catalog`, `.collections` (`.catalogue`), and owner `.community` tools ([features](docs/features.md#business-catalog-and-communities)).
+- **Web utilities** — `.translate`, `.weather`, `.currency`, `.crypto`, `.wiki`, `.define`, `.urban`, `.news`, `.github`, `.npm`, `.whois`, `.shorten`, `.speedtest`, `.tempmail`, `.web2img`.
+- **Offline utilities** — `.calc`, `.color`, `.base64`, `.hash`, `.morse`, `.password`, `.uuid`, `.age`, `.bmi`, `.time`, `.budget`, `.task`.
+
+---
+
+## Commands and configuration
+
+The default prefix is `.`. In **private mode** only owners can use the bot; in **public mode** everyone can use non-owner commands. Switch with `.mode`.
+
+### Environment essentials
+
+Copy `.env.example` to `.env` or set these in your panel. Legacy `WRAITH_*` variable names are still accepted as aliases for `ZENO_*`.
+
+| Variable | Purpose |
+|---|---|
+| `ZENO_NUMBER` | Your WhatsApp number, digits with country code, for non-interactive launchers. Optional on interactive terminals. |
+| `SESSION_ID` | Optional `ZenoBot…` Session ID for login restore. |
+| `SESSION_API` | HTTPS address of your session site/store. Required for short IDs. |
+| `SESSION_SYNC` | `off` by default. Set `on` only if you want refreshed login data uploaded to `SESSION_API`. |
+| `ZENO_DEV_ACCESS` | Optional number to treat as owner on your own deployment. Off by default. |
+| `BOT_LANGUAGE` | Default reply language code/name (for example `en`, `ur`, `hi`, `ar`). |
+| `ZENO_MAX_DOWNLOAD_MB`, `ZENO_VIDEO_HEIGHT` | Download size and video height limits. |
+| `ZENO_CPU_LIMIT`, `ZENO_RAM_LIMIT_MB` | Optional CPU/RAM caps. |
+| `ZENO_MENU_IMAGE` | Optional HTTPS image URL for the menu card. |
+| `ZENO_CHANNEL_LINK`, `ZENO_NEWSLETTER_JID` | Optional links to your own channel; nothing is branded by default. |
+| `ZENO_MANUAL_URL` | Optional PDF URL used by `.usermanual`. Without it, the command shares the docs links. |
+
+Optional API keys (`GROQ_API_KEY`, `GEMINI_API_KEY`, `PUTER_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `ESM_INTERNAL_SECRET`, `ESM_API_KEY`) can be set with `.setvar <KEY> <value>` or in `keys.env`. The bot runs without any key; keys only unlock faster or extra providers.
+
+See [Configuration](docs/whatsapp-bot-configuration.md) and [Settings and keys](docs/settings-and-keys.md) for every option.
+
+---
+
 ## Documentation
-
-<details>
-<summary><b>Browse all guides (deployment, commands, troubleshooting, architecture)</b></summary>
-
-<br/>
 
 Everything beyond this page lives in [`docs/`](docs/README.md).
 
 | Topic | Guides |
 |---|---|
-| 🚀 Getting started | [One-click start](docs/one-click-deploy.md) · [Manual install](docs/manual-install.md) · [Deployment](docs/whatsapp-bot-deployment.md) · [Lite and hosting](docs/lite-and-hosting.md) · [Bun support](docs/bun-launcher.md) |
-| 🎮 Using the bot | [Features](docs/features.md) · [Commands](docs/whatsapp-bot-commands.md) · [Categories](docs/command-categories.md) · [Stealth](docs/stealth.md) · [Settings and keys](docs/settings-and-keys.md) · [Configuration](docs/whatsapp-bot-configuration.md) |
-| 🎬 Dedicated engines | [Movies and series](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) · [Islamic tools](docs/islamic-tools.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) |
-| 🔧 Help | [Troubleshooting](docs/whatsapp-bot-troubleshooting.md) · [FAQ](docs/faq.md) · [Support](docs/support.md) |
-| 🏗️ Reference | [Project structure](docs/project-structure.md) · [Architecture](docs/whatsapp-bot-architecture.md) · [JID system](docs/whatsapp-jid-system.md) · [Changelog](docs/changelog/README.md) · [ZenoBot vs Levanter, Knight Bot and more](docs/zenobot-vs-levanter-knightbot.md) · [ZenoBot vs other bots](docs/zenobot-vs-other-whatsapp-bots.md) |
-| 🤝 Project | [Contributing](docs/contributing.md) · [MIT License](LICENSE) |
+| **Getting started** | [One-click start](docs/one-click-deploy.md) · [Manual install](docs/manual-install.md) · [Deployment](docs/whatsapp-bot-deployment.md) · [Session ID](docs/session-id.md) · [Bun launcher](docs/bun-launcher.md) |
+| **Using the bot** | [Features](docs/features.md) · [Commands](docs/whatsapp-bot-commands.md) · [Categories](docs/command-categories.md) · [Stealth](docs/stealth.md) · [Settings and keys](docs/settings-and-keys.md) · [Configuration](docs/whatsapp-bot-configuration.md) |
+| **Feature guides** | [AI assistant](docs/ai-assistant.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) · [Movies and series](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) · [Islamic tools](docs/islamic-tools.md) · [Love and marriage](docs/love-and-marriage.md) · [Multi-session](docs/multi-session.md) · [Optional features](docs/optional-features.md) |
+| **Help** | [Troubleshooting](docs/whatsapp-bot-troubleshooting.md) · [FAQ](docs/faq.md) · [Contributing](docs/contributing.md) |
+| **Reference** | [Project structure](docs/project-structure.md) · [Architecture](docs/whatsapp-bot-architecture.md) · [JID system](docs/whatsapp-jid-system.md) |
 
-</details>
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
+---
 
-## Why choose ZenoBot
-
-ZenoBot is, in our assessment, almost the best open-source bot for people who want **stock Baileys, active maintenance and free support in one package**. The honest comparison, including where Levanter, Knight Bot and others are the better pick, is in [docs/zenobot-vs-levanter-knightbot.md](docs/zenobot-vs-levanter-knightbot.md).
-
-<details>
-<summary><b>Compare ZenoBot with cloud bots and other self-hosted bots</b></summary>
-
-<br/>
-
-| | ZenoBot | Typical cloud bot | Other self-hosted bots |
-|---|:---:|:---:|:---:|
-| Price | Free | Monthly fee | Free |
-| Data location | Your device | Provider's cloud | Your device |
-| Deployment | One file, one command | Sign-up and dashboard | Usually manual |
-| Baileys | Original upstream v7.2.4 from npm, no fork | n/a | Often a custom fork |
-| View-once on stock Baileys | One of the rare few | Rare even on forks | Fork required |
-| Anti-delete / anti-edit | Built in | Often paid | Varies |
-| View-once saver | Built in | Rare | Varies |
-| Downloader fallbacks | Multiple engines | Single | Varies |
-| Free AI chat | Built in | Limited | Varies |
-| Update speed | Same-day, every Baileys release | Depends on vendor | Varies |
-
-Head-to-head with Levanter, Knight Bot and others, including where they win: [ZenoBot vs Levanter, Knight Bot and more](docs/zenobot-vs-levanter-knightbot.md). Feature-by-feature table: [ZenoBot vs other WhatsApp bots](docs/zenobot-vs-other-whatsapp-bots.md).
-
-</details>
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-<a name="faq"></a>
 ## FAQ
 
 <details>
 <summary><b>Is ZenoBot free and open source?</b></summary>
 
-<br/>
-
-Yes. It is released under the MIT License with no paid tiers. Optional services you connect yourself (such as an API key) follow their own pricing.
+Yes. It is released under the MIT License with no paid tiers. Optional services you connect yourself (API keys, hosting) follow their own terms.
 
 </details>
 
 <details>
-<summary><b>How fast do you push fixes and updates?</b></summary>
+<summary><b>Does it need a custom Baileys fork or a QR code?</b></summary>
 
-<br/>
-
-Same day, in most cases. When Baileys releases a new version, ZenoBot is updated on it the same day. When a feature breaks, it is patched on the same day. See the [Aggressive Update Policy](#-aggressive-update-policy) section. If something is broken for you and hasn't been fixed, message @insaf.pk. It probably means I haven't seen it yet, not that I've stopped caring.
+No. ZenoBot runs on stock Baileys v7.2.4 and links with an 8-character pairing code. Enter it under **Linked devices → Link with phone number instead**. You can also use QR mode with `node start.js --qr`.
 
 </details>
 
 <details>
-<summary><b>Does ZenoBot support custom pairing codes?</b></summary>
+<summary><b>How do I get a Session ID?</b></summary>
 
-<br/>
-
-Yes, built in. The bot asks WhatsApp for readable codes such as `ALMEHTAB` first and falls back to a random code if one is not accepted. Set your own list with `WRAITH_PAIR_CODES`, or turn it off with `WRAITH_PAIR_CODES=off`. Codes are 8 characters from `1-9 A-H J-N P-T V-Z`.
+A Session ID comes from a ZenoBot session site (a small service you deploy yourself; see [Session ID](docs/session-id.md)). You can always link with a pairing code instead. Treat a Session ID like a password.
 
 </details>
 
 <details>
-<summary><b>Does it have native WhatsApp buttons without a custom Baileys fork?</b></summary>
+<summary><b>Why does the bot not reply, or show "Waiting for this message"?</b></summary>
 
-<br/>
-
-Yes. Native-flow buttons, lists, copy and URL buttons are built in on plain upstream Baileys. Choose how selection prompts appear with `.replymode text`, `.replymode poll` or `.replymode buttons`.
+Some WhatsApp clients do not render interactive cards, so replies can look skipped. ZenoBot defaults to plain text. Send `.replymode text` to force it; use `.replymode poll`, `list` or `buttons` only if your client shows them.
 
 </details>
 
 <details>
-<summary><b>Can it send view-once photos and videos to my DM automatically?</b></summary>
+<summary><b>Can it recover deleted or edited messages?</b></summary>
 
-<br/>
-
-Yes. `.peek auto on` forwards view-once media automatically, and `.peek dest owner|same|both` picks where it goes. You can also reply to a view-once message with `.peek`.
+Yes. Ghost covers anti-delete and anti-edit for text and media; Peek handles view-once media; Lurk watches statuses. Use these features responsibly and only with consent.
 
 </details>
 
 <details>
-<summary><b>Does it detect edited and deleted messages?</b></summary>
+<summary><b>Can I run several WhatsApp numbers from one install?</b></summary>
 
-<br/>
-
-Yes. Ghost covers anti-delete and anti-edit detection for text, images, video, documents and voice notes. Turn edit detection on with `.ghost edit on`.
+Yes. Owners add sessions with `.addsession`, `.setsession` or by starting `node index.js --add`. Each session keeps its own data in `instances/`.
 
 </details>
 
 <details>
-<summary><b>How do I host ZenoBot for free on KataBump?</b></summary>
+<summary><b>Is it safe? Can my number get restricted?</b></summary>
 
-<br/>
-
-Use [ZenoBot Lite](https://github.com/themalik-g/zenobot-lite). From a running ZenoBot, send `.kb <api key>,<server id>,<number>` and the bot deploys it, then sends you the pairing code. No bot yet? Message [wa.me/insaf.pk](https://wa.me/insaf.pk) and send the same command there.
+Your data stays on your own device and security defaults are conservative. ZenoBot is still an unofficial client: avoid spam, bulk messaging and suspicious automation, and consider a secondary number.
 
 </details>
 
 <details>
-<summary><b>How do I deploy a WhatsApp bot on a VPS?</b></summary>
+<summary><b>Does it work on a small VPS or phone?</b></summary>
 
-<br/>
-
-Download `index.js`, upload it to the server, optionally set your number in it, run `node index.js`, then enter the pairing code under Linked Devices in WhatsApp. See [Deployment](#deployment).
+Yes. A 1 vCPU / 1 GB VPS is comfortable; Termux works on Android. Lower RAM and download limits with `.ramlimit`, `.cpulimit`, `.dlcap` and `.dlcap quality`.
 
 </details>
 
-<details>
-<summary><b>Do I need a QR code?</b></summary>
+---
 
-<br/>
+## Credits and license
 
-No. ZenoBot uses an 8-character pairing code. Enter it in WhatsApp under **Linked devices → Link with phone number instead**.
+- **Maintainer:** [arhinzawahyu](https://github.com/arhinzawahyu)
+- **Runtime:** [Baileys](https://github.com/WhiskeySockets/Baileys) v7.2.4 and the Node.js ecosystem
+- **License:** [MIT](LICENSE). See `LICENSE` for the full copyright notice.
 
-</details>
-
-<details>
-<summary><b>Is it safe? Can my number get banned?</b></summary>
-
-<br/>
-
-Your data stays on your own device. However, ZenoBot is an unofficial client, and WhatsApp can restrict accounts that use automation. Avoid bulk messaging or spam, and consider a secondary number.
-
-</details>
-
-<details>
-<summary><b>Does it work with WhatsApp Business?</b></summary>
-
-<br/>
-
-Yes, through Linked Devices on both WhatsApp Messenger and WhatsApp Business.
-
-</details>
-
-<details>
-<summary><b>Can I run more than one WhatsApp number?</b></summary>
-
-<br/>
-
-Yes. Owners add sessions with `.addsession` and remove them with `.delsession`. Each session keeps its own data inside `instances/`.
-
-</details>
-
-<details>
-<summary><b>Can I run it on a very small server?</b></summary>
-
-<br/>
-
-Yes. Cap RAM and downloads with `.ramlimit` and `.dlcap`, or use [ZenoBot Lite](https://github.com/themalik-g/zenobot-lite) on hosts with 256 MB of RAM.
-
-</details>
-
-<details>
-<summary><b>Why does the bot not reply, or why do I only see "Waiting for this message"?</b></summary>
-
-<br/>
-
-Interactive cards (buttons and list menus) are not displayed by every WhatsApp client, so the reply looks skipped. ZenoBot now defaults to **plain text** replies, which work everywhere. If a stored setting from an older version still hides replies, send `.replymode text`. Use `.replymode list` or `.replymode buttons` only if your WhatsApp shows them. Details: [Settings and keys](docs/settings-and-keys.md#reply-modes-text-poll-list-buttons).
-
-</details>
-
-<details>
-<summary><b>Can ZenoBot reply in Urdu, Hindi, Arabic or another language?</b></summary>
-
-<br/>
-
-Yes. The owner sends `.lang urdu` (or any of 135 languages, see `.lang list`). Replies, menus and polls are translated once and cached on disk, and commands can be typed in the chosen language. `.lang reset` goes back to the default, which you can also set with `BOT_LANGUAGE` in `.env` or `index.js`. See [Settings and keys](docs/settings-and-keys.md#bot-language).
-
-</details>
-
-<details>
-<summary><b>Does the sticker maker keep the sound of a video?</b></summary>
-
-<br/>
-
-Yes. When the installed Baileys can encode it, `.sticker` on a video with sound sends one WhatsApp sound sticker (experimental; older WhatsApp apps may not play it). Otherwise it sends the sticker and then the audio. `.sticker split` forces two messages and `.sticker mute` skips the audio.
-
-</details>
-
-More answers: [FAQ](docs/faq.md) · [Troubleshooting](docs/whatsapp-bot-troubleshooting.md).
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-<a name="support"></a>
-## Support
-
-- **WhatsApp:** message **@insaf.pk** with a screenshot of the error. Free, no premium needed.
-- **GitHub:** [report a bug](https://github.com/themalik-g/zenobot-whatsapp-bot/issues/new?labels=bug) or [request a feature](https://github.com/themalik-g/zenobot-whatsapp-bot/issues/new?labels=enhancement).
-
-[![Message @insaf.pk on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20ZenoBot)
-
-<div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
-
-<a name="thanks-qadeer-bhai"></a>
-## 🙏 Thanks to Qadeer Bhai
-
-Big thanks to **Qadeer Bhai** (Stable Bails, `@qadeer-xtech/stablebail`): his working view-once setup was the reference that helped fix view-once in ZenoBot.
-
-## License and contributing
-
-Released under the [MIT License](LICENSE). Copyright (c) 2026 MALIK. Contributions are welcome: see [Contributing](docs/contributing.md) and the [project structure](docs/project-structure.md).
-
-<details>
-<summary>Search keywords</summary>
-
-<br/>
-
-WhatsApp bot, WhatsApp bot Node.js, WhatsApp multi-device bot, Baileys v7 bot, open source WhatsApp bot, self-hosted WhatsApp bot, WhatsApp bot pairing code, WhatsApp anti-delete bot, WhatsApp view once stock baileys, stock baileys view once working, WhatsApp view once saver, WhatsApp status saver, WhatsApp YouTube downloader bot, WhatsApp movie downloader bot, WhatsApp book downloader, WhatsApp group management bot, WhatsApp message scheduler, WhatsApp Quran bot, WhatsApp bot VPS deploy, Termux WhatsApp bot, Pterodactyl WhatsApp bot, KataBump WhatsApp bot, free WhatsApp bot hosting, WhatsApp bot custom pairing code, WhatsApp bot native buttons, WhatsApp anti-edit bot, WhatsApp view once to DM, Baileys without fork, WhatsApp bot with buttons, ZenoBot MD.
-
-</details>
+Contributions are welcome — see [Contributing](docs/contributing.md). Please open an [issue](https://github.com/arhinzawahyu/zenobot/issues) for bugs or feature requests.
 
 <div align="center">
-
-<img src="assets/footer.svg" width="100%" alt="Built with love by Malik Mehtab. Star ZenoBot if it helped you."/>
-
-**Built by [Malik Mehtab](https://github.com/themalik-g)** &nbsp;|&nbsp; [⬆ Back to top](#top)
-
+  <img src="assets/footer.svg" width="100%" alt="ZenoBot — self-hosted WhatsApp bot, MIT licensed"/>
+  <br/>
+  <a href="#top">Back to top</a>
 </div>

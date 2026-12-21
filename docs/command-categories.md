@@ -20,8 +20,8 @@ Default prefix `.` (change it with `.prefix`). For syntax and examples see the [
 | **Movies & Series** | `.movie`, `.series`, `.continue`, `.movieinfo`, `.mvm` (more results button) |
 | **Video & Social Downloaders** | `.dl`, `.play`, `.yt`, `.yta`, `.ytv`, `.video`, `.ytdl`, `.mp3`, `.ig`, `.tiktok`, `.fb`, `.twitter`, `.pinterest`, `.threads`, `.reddit`, `.pdl`, `.pdlzip`, `.gitdl`, `.mfdl` |
 | **Apps & Devices** | `.apk`, `.betaapk`, `.mobileinfo`, `.laptopinfo` |
-| **Free AI Chat** | `.jin`, `.jin2`, `.bot`, `.gpt`, `.claude`, `.grok`, `.deepseek`, `.kimi`, `.gemini`, `.scholar` |
-| **AI Images & ESM API** | `.photo`, `.imagine`, `.jin create`, `.jinimage`, `.jinai`, `.jindl`, `.jinvideo`, `.jinytsearch`, `.jinapk` |
+| **Free AI Chat** | `.ai`, `.ai2`, `.bot`, `.gpt`, `.claude`, `.grok`, `.deepseek`, `.kimi`, `.gemini`, `.scholar` |
+| **AI Images & ESM API** | `.photo`, `.imagine`, `.ai image`, `.esmimage`, `.esmai`, `.esm`, `.esmvideo`, `.esmsearch`, `.esmapk` |
 | **Speech & Subtitles** | `.subtitle` (`.st`), `.trb`, `.trt` (Whisper large-v3) |
 | **Stickers & Images** | `.sticker`, `.toimg`, `.tovid`, `.take`, `.stickercrop`, `.circle`, `.attp`, `.blur`, `.greyscale`, `.pixelate`, `.meme`, `.fancy` |
 | **Audio & Video Tools** | `.tomp3`, `.vn`, `.trim`, `.compress`, `.speed`, `.pitch`, `.reverse`, `.avm`, `.waveform`, `.8d`, `.bassboost`, voice effects (`.fx`) |

@@ -15,7 +15,7 @@ const BASE = {
   vaultDir: "vault",
   vaultMaxMB: 200,
   reconnectDelay: 3000,
-  repoUrl: "https://github.com/themalik-g/zenobot-whatsapp-bot",
+  repoUrl: "https://github.com/arhinzawahyu/zenobot",
   stalk: { maxEventsPerJid: 500 },
   weather: { stormThreshold: 50 },
   media: { maxImages: 10, maxCouplePairs: 5, maxDownloadMB: 100 },

@@ -12,7 +12,7 @@ import { getAntibotConfig } from './group.js';
 import { sessionLocal } from '../core/context.js';
 
 const STATE = () => inState('admin.json');
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 function readState() {
     try {

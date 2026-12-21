@@ -8,8 +8,8 @@
 #  - Later runs: resumes the saved session. Restarts the bot if it stops. Ctrl+C to quit.
 # ─────────────────────────────────────────────
 cd "$(dirname "$0")" || exit 1
-RAW="https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js"
-# Session ID from the Jin pairing site (leave empty to link with your number instead)
+RAW="https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/index.js"
+# Session ID from your ZenoBot session site (leave empty to link with your number instead)
 ZENO_SESSION_ID=""
 ZENO_SESSION_API=""
 [ -z "${SESSION_ID:-}" ] && SESSION_ID="$ZENO_SESSION_ID"
@@ -72,8 +72,8 @@ if [ ! -f index.js ]; then
 fi
 
 # 3) number (asked once) ─────────────────────
-# A linked session lives in instances/ (bot next to index.js) or wraith/instances/ (bot downloaded by the launcher).
-linked() { [ -n "${SESSION_ID:-}" ] || [ -n "$(ls -A instances 2>/dev/null)" ] || [ -n "$(ls -A wraith/instances 2>/dev/null)" ]; }
+# A linked session lives in instances/ (bot next to index.js) or zenobot/instances/ (bot downloaded by the launcher).
+linked() { [ -n "${SESSION_ID:-}" ] || [ -n "$(ls -A instances 2>/dev/null)" ] || [ -n "$(ls -A zenobot/instances 2>/dev/null)" ]; }
 NUMFILE=".zenobot-number"
 if [ ! -s "$NUMFILE" ] && ! linked; then
   while :; do
@@ -98,7 +98,7 @@ while :; do
   [ "$code" -eq 0 ] && { say "Stopped."; break; }
   if [ $(( $(date +%s) - START )) -lt 40 ]; then FAILS=$((FAILS+1)); else FAILS=0; fi
   if [ "$FAILS" -ge 3 ]; then
-    say "Stopped: the bot failed 3 times in a row. Read the error above, then run: bash zenobot.sh. Need help? WhatsApp @insaf.pk (docs/support.md)"
+    say "Stopped: the bot failed 3 times in a row. Read the error above, then run: bash zenobot.sh. Need help? Open an issue: https://github.com/arhinzawahyu/zenobot/issues"
     exit 1
   fi
   say "Bot exited (code $code) — restarting in 5 s…"; sleep 5

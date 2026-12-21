@@ -30,9 +30,9 @@ For a Windows PC, an Android phone, Linux or macOS, this replaces everything in 
 
 | Where | What to do |
 |---|---|
-| **Windows** | Download [`ZenoBot-Start.bat`](https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/ZenoBot-Start.bat) into a new folder, click **Keep** if the browser asks, double-click it (**More info → Run anyway** if Windows warns), type your number, enter the code in WhatsApp. |
-| **Android (Termux)** | In Termux paste: `pkg install -y curl && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh && bash zenobot.sh` |
-| **Linux / macOS** | `curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/zenobot.sh && bash zenobot.sh` |
+| **Windows** | Download [`ZenoBot-Start.bat`](https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/ZenoBot-Start.bat) into a new folder, click **Keep** if the browser asks, double-click it (**More info → Run anyway** if Windows warns), type your number, enter the code in WhatsApp. |
+| **Android (Termux)** | In Termux paste: `pkg install -y curl && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh && bash zenobot.sh` |
+| **Linux / macOS** | `curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh && bash zenobot.sh` |
 
 **To start it again** after closing the window, a reboot or a power cut: open the same file again (`ZenoBot-Start.bat`, or `bash zenobot.sh`). No new code is needed. Full steps, auto-start on boot and troubleshooting: [One-Click Start](./one-click-deploy.md).
 
@@ -71,7 +71,7 @@ Write it with the country code, digits only: no `+`, no spaces, no dashes. Examp
 
 **How `index.js` works**
 
-`index.js` is a small launcher. If it sits next to the bot's files it starts the bot. If it is alone in an empty folder, it downloads the bot into a `wraith/` folder, installs the dependencies, asks WhatsApp for a pairing code and starts the bot. After the bot is linked, it resumes the saved session by itself on every restart.
+`index.js` is a small launcher. If it sits next to the bot's files it starts the bot. If it is alone in an empty folder, it downloads the bot into a `zenobot/` folder, installs the dependencies, asks WhatsApp for a pairing code and starts the bot. After the bot is linked, it resumes the saved session by itself on every restart.
 
 At the top of `index.js` you will find this line:
 
@@ -83,7 +83,7 @@ Put your number between the quotes, for example `const BOT_NUMBER = '92300123456
 
 You can also pass the number when starting: `node index.js --phone=923001234567`.
 
-> `index.js` reads the number only from `BOT_NUMBER` or `--phone=`. It does not read environment variables such as `WRAITH_PHONE`.
+> `index.js` reads the number only from `BOT_NUMBER` or `--phone=`. It does not read environment variables such as `ZENO_PHONE`.
 
 **Link WhatsApp with the pairing code**
 
@@ -139,7 +139,7 @@ Choose **one** way.
 
 **Way A — upload the file you downloaded**
 
-1. Download `index.js` from the repository: open <https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/index.js> and use the **Download raw file** button.
+1. Download `index.js` from the repository: open <https://github.com/arhinzawahyu/zenobot/blob/main/index.js> and use the **Download raw file** button.
 2. Upload it with any SFTP tool (FileZilla, WinSCP) or with `scp`:
 
 ```bash
@@ -151,7 +151,7 @@ scp index.js root@YOUR_SERVER_IP:~/zenobot/index.js
 
 ```bash
 mkdir -p ~/zenobot && cd ~/zenobot
-curl -L -o index.js https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js
+curl -L -o index.js https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/index.js
 ```
 
 ### Step 3 — Make sure the file is named exactly `index.js`
@@ -210,14 +210,14 @@ pm2 stop zenobot          # stop
 pm2 monit                # CPU and RAM
 ```
 
-To update the bot, send `.update` from the owner number in WhatsApp (or `cd ~/zenobot/wraith && git pull`, then `pm2 restart zenobot`).
+To update the bot, send `.update` from the owner number in WhatsApp (or `cd ~/zenobot && git pull`, then `pm2 restart zenobot`).
 
 To add another WhatsApp number, send `.addsession <number>` in WhatsApp, or run `node index.js --add` in the terminal.
 
 ### Cloning the whole repository instead (alternative)
 
 ```bash
-git clone https://github.com/themalik-g/zenobot-whatsapp-bot.git
+git clone https://github.com/arhinzawahyu/zenobot.git
 cd zenobot-whatsapp-bot
 nano index.js            # set BOT_NUMBER
 node index.js            # first start and pairing
@@ -260,7 +260,7 @@ If `node -v` prints a version lower than 20, run `pkg install -y nodejs` instead
 
 ```bash
 mkdir -p ~/zenobot && cd ~/zenobot
-curl -L -o index.js https://raw.githubusercontent.com/themalik-g/zenobot-whatsapp-bot/main/index.js
+curl -L -o index.js https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/index.js
 ls
 ```
 
@@ -318,7 +318,7 @@ Works on Pterodactyl and similar Node.js panels (bot-hosting, Bisecthosting, Spa
 
 1. Create a server with a **Node.js 22.13 or newer** egg (choose 22 if offered). Give it at least 512 MB of RAM, preferably 1 GB, and a few GB of disk.
 2. Open the **File Manager** of the server.
-3. Upload `index.js` (download it from <https://github.com/themalik-g/zenobot-whatsapp-bot/blob/main/index.js> with **Download raw file**).
+3. Upload `index.js` (download it from <https://github.com/arhinzawahyu/zenobot/blob/main/index.js> with **Download raw file**).
 4. **Check the name.** If the file shows up as `index (1).js` or has a number added, rename it to exactly `index.js` and delete older copies.
 5. Open `index.js`, set `const BOT_NUMBER = '923001234567';` (your number, digits only), and save.
 6. In **Startup**, make the main file `index.js` (the startup command is `node index.js`). Leave any "auto update" and "additional packages" fields empty.
@@ -331,10 +331,10 @@ If the panel limits threads or processes and the bot crashes with `thread_create
 
 ```env
 UV_THREADPOOL_SIZE=2
-WRAITH_V8_POOL_SIZE=2
+ZENO_V8_POOL_SIZE=2
 ```
 
-Every `WRAITH_*` variable can also be written `ZENO_*`.
+Every `ZENO_*` variable can also be written `ZENO_*`.
 
 ---
 
@@ -345,7 +345,7 @@ Use this on a VPS or a home server that already has Docker. The session is store
 ### Build and run
 
 ```bash
-git clone https://github.com/themalik-g/zenobot-whatsapp-bot.git
+git clone https://github.com/arhinzawahyu/zenobot.git
 cd zenobot-whatsapp-bot
 docker build -t zenobot .
 
@@ -493,7 +493,7 @@ Then run `fly deploy` and watch `fly logs` for the pairing code. Keep one machin
 
 Everything the bot needs (login, settings, owner, history) is inside the `instances` folder:
 
-- Folder layout when you used the standalone `index.js`: `~/zenobot/wraith/instances/`
+- Folder layout when you used the standalone `index.js`: `~/zenobot/zenobot/instances/` (the launcher's `ZenoBot/zenobot/instances/` folder)
 - Folder layout when you cloned the whole repository: `./instances/`
 
 **Backup:**

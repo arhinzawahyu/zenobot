@@ -4,9 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 
 // Isolate from the real project data/ folder so a saved reply-mode setting
-// (or WRAITH_REPLY_MODE) can never change the result of this test.
-process.env.WRAITH_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'zenobot-btn-'));
-delete process.env.WRAITH_REPLY_MODE;
+// (or ZENO_REPLY_MODE) can never change the result of this test.
+process.env.ZENO_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'zenobot-btn-'));
+delete process.env.ZENO_REPLY_MODE;
 
 const {
   createQuickReply,

@@ -19,7 +19,7 @@ import { buildCues, cuesToSrt } from '../lib/subtitle-render.js';
 import { UserError, need, maxMinutes, enqueue, makeStatus, downloadToFile, probe, extractAudio, transcribeAudio } from './x-subtitle.js';
 
 const P = () => getPrefix();
-const progressMs = () => Math.max(3, Number(process.env.WRAITH_PROGRESS_SEC) || 6) * 1000;
+const progressMs = () => Math.max(3, Number(process.env.ZENO_PROGRESS_SEC) || 6) * 1000;
 const isAudioLike = (m) => m && (m.kind !== 'document' || /^(video|audio)\//.test(m.mime || ''));
 
 /** Groups segments into readable paragraphs (new paragraph on a pause or after ~450 chars). */

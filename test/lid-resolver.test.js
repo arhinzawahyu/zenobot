@@ -11,7 +11,7 @@ async function runTests() {
   console.log('Testing LID to PN resolution & caching...');
 
   const lidJid = '113383009419445@lid';
-  const pnJid = '923257853673@s.whatsapp.net';
+  const pnJid = '6281234567890@s.whatsapp.net';
 
   // 1. Check sync before caching (should return LID)
   assert.strictEqual(getBestUserJidSync(lidJid), lidJid);
@@ -29,7 +29,7 @@ async function runTests() {
 
   // 5. Test vaultMediaName with cached PN
   const vaultName = vaultMediaName(lidJid, 'ghost', 'msg123', 'jpg');
-  assert.strictEqual(vaultName, '923257853673_ghost_msg123.jpg');
+  assert.strictEqual(vaultName, '6281234567890_ghost_msg123.jpg');
 
   // 6. Test vaultMediaName with unmapped LID (falls back to LID digits)
   const unknownLid = '999999999999999@lid';

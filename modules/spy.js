@@ -17,7 +17,7 @@ import { getTarget, ownerOnly, notifyOwner } from '../lib/targets.js';
 import { sessionLocal, perSession } from '../core/context.js';
 import { startNoAction } from './noaction.js';
 
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 const FILE = () => inState('spy.json');
 const WATCH_DIR = () => inState('watch');
 const POLL_MS = 30 * 60_000;

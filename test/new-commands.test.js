@@ -35,7 +35,7 @@ test('Barcode generation test', { skip: noBwip }, async () => {
 test('Barcode QR generation test', { skip: noBwip }, async () => {
   const buf = await bwipjs.toBuffer({
     bcid: 'qrcode',
-    text: 'https://github.com/themalik-g/zenobot-whatsapp-bot',
+    text: 'https://github.com/arhinzawahyu/zenobot',
     scale: 3,
     height: 20,
     includetext: true,
@@ -77,7 +77,7 @@ test('Unroll redirect tracker test', { skip: offline }, async () => {
 });
 
 test('VCard format test', () => {
-  const digits = '923257853673';
+  const digits = '6281234567890';
   const name = `User +${digits}`;
   const vcard = [
     'BEGIN:VCARD',
@@ -88,7 +88,7 @@ test('VCard format test', () => {
   ].join('\n');
 
   assert.ok(vcard.includes('BEGIN:VCARD'));
-  assert.ok(vcard.includes('waid=923257853673'));
+  assert.ok(vcard.includes('waid=6281234567890'));
 });
 
 test('Fun commands (fancy, dice, coin) test', async () => {

@@ -16,7 +16,7 @@ import { getBestUserJidSync, getCachedPnForLid } from '../core/jid-resolver.js';
 import { sessionLocal, registerFlusher } from '../core/context.js';
 
 const STATE = () => inState('activity.json');
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 const FLUSH_MS = 5000;
 const MAX_SENDERS_PER_CHAT = 150;   // prune when above this
 const PRUNE_TO = 100;               // ...down to this many (most recent kept)

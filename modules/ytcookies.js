@@ -10,7 +10,7 @@ import { sendWithCta } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { isOwner } from '../core/identity.js';
 
-const DATA_ROOT = process.env.WRAITH_DATA_DIR || process.cwd();
+const DATA_ROOT = process.env.ZENO_DATA_DIR || process.cwd();
 const COOKIES_PATH = path.resolve(DATA_ROOT, 'data', 'youtube_cookies.txt');
 
 export function getCookiesFilePath() {

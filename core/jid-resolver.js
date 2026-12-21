@@ -10,7 +10,7 @@ import { perSession } from './context.js';
 
 // Resolved on use (not at import) so every session reads and writes its own file.
 const CACHE_FILE_PATH = () => inState('channel-cache.json');
-const DEBUG = process.env.WRAITH_DEBUG === '1';
+const DEBUG = process.env.ZENO_DEBUG === '1';
 
 // ─────────────────────────────────────────────
 //  LID ↔ PN Cache
