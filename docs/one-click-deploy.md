@@ -47,11 +47,10 @@ Also set Windows **Settings → System → Power → Screen and sleep** to **Nev
 2. Open Termux, paste this **one line**, press Enter:
 
 ```bash
-apt update && apt full-upgrade -y && apt install -y --reinstall openssl libcurl curl ffmpeg && export npm_config_platform=linux npm_config_arch=arm64 && rm -rf ~/ZenoBot/zenobot/node_modules ~/ZenoBot/zenobot/package-lock.json && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh && (cd ~/ZenoBot/zenobot && npm install --ignore-scripts 2>/dev/null; cat > node_modules/ffprobe-static/index.js <<'EOF'
-module.exports = { path: '/data/data/com.termux/files/usr/bin/ffprobe', version: 'termux-system' };
-EOF
-ln -sf $PREFIX/bin/ffmpeg node_modules/ffmpeg-static/ffmpeg 2>/dev/null) ; cd ~ && bash zenobot.sh
+pkg update -y && pkg install -y nodejs-lts ffmpeg curl tar tmux && curl -fsSL -o zenobot.sh https://raw.githubusercontent.com/arhinzawahyu/zenobot/master/zenobot.sh && bash zenobot.sh
 ```
+
+ZenoBot uses the `ffmpeg`/`ffprobe` that Termux provides. The optional desktop ffmpeg packages are skipped automatically on Android, so the install does not fail there.
 
 3. Wait while it sets up (several minutes on a phone), type your number, then enter the pairing code in WhatsApp (same steps as Windows, step 7).
 4. In Android settings turn **off battery optimisation** for Termux (**Settings → Apps → Termux → Battery → Unrestricted**; the wording differs by phone). The script already asks Android to keep Termux awake.

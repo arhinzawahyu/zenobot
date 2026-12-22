@@ -14,7 +14,7 @@ Most people should use [One-Click Start](./one-click-deploy.md). Use this sectio
 
 ```bash
 git clone https://github.com/arhinzawahyu/zenobot.git
-cd zenobot-whatsapp-bot
+cd zenobot
 npm install
 npm start
 ```
@@ -23,6 +23,6 @@ On first run ZenoBot prints an 8-character pairing code. Enter it in WhatsApp â†
 
 Short version for a server: put `index.js` in an empty folder, write your number in the `BOT_NUMBER` line, run `node index.js`, enter the pairing code, then `pm2 start index.js --name zenobot`. Full guide for VPS, Termux, Docker, Heroku and Koyeb: [Deployment Guide](./whatsapp-bot-deployment.md).
 
-To restart after a reboot (manual install): `cd zenobot-whatsapp-bot && npm start` (or `pm2 resurrect` / `pm2 restart zenobot` if you use PM2). The saved WhatsApp login is reused, so no new code is needed.
+To restart after a reboot (manual install): `cd zenobot && npm start` (or `pm2 resurrect` / `pm2 restart zenobot` if you use PM2). The saved WhatsApp login is reused, so no new code is needed.
 
 To add another number from inside WhatsApp, send `.addsession <phone_number>`.

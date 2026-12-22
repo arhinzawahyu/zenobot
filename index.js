@@ -347,17 +347,23 @@ function installDeps(dir) {
     )
   );
 
+  // Android (Termux) has no prebuilt binaries for the optional ffmpeg packages,
+  // so they are skipped there; the system ffmpeg from `pkg install ffmpeg` is used.
+  const isTermux = String(process.env.PREFIX || '').includes('com.termux');
+  const args = ['install', '--omit=dev'];
+  if (isTermux) args.push('--omit=optional');
+
   // On Windows npm is npm.cmd, which cannot be spawned without a shell
   // (plain spawnSync('npm') fails there). Use a shell command string on Windows.
   const res =
     process.platform === 'win32'
-      ? spawnSync('npm install --omit=dev', {
+      ? spawnSync(`npm ${args.join(' ')}`, {
           cwd: dir,
           stdio: 'inherit',
           timeout: INSTALL_TIMEOUT,
           shell: true,
         })
-      : spawnSync('npm', ['install', '--omit=dev'], {
+      : spawnSync('npm', args, {
           cwd: dir,
           stdio: 'inherit',
           timeout: INSTALL_TIMEOUT,

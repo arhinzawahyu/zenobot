@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
-import ffmpegPath from 'ffmpeg-static';
+import { ffmpegPath, ffprobePath } from '../lib/ffmpeg-resolver.js';
 import { probe, isPlayable, ensurePlayable } from '../lib/video-converter.js';
 
 const testDir = path.resolve('data/tmp/test-video-converter');

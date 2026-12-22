@@ -54,8 +54,6 @@
     "@whiskeysockets/baileys": "7.2.4",
     "awesome-phonenumber": "^7.8.0",
     "dotenv": "^16.4.7",
-    "ffmpeg-static": "^5.2.0",
-    "ffprobe-static": "^3.1.0",
     "file-type": "^19.6.0",
     "p-queue": "^9.0.0",
     "pino": "^9.0.0",
@@ -66,11 +64,14 @@
   "allowScripts": {
     "@whiskeysockets/baileys": true,
     "ffmpeg-static": true,
+    "ffprobe-static": true,
     "protobufjs": true,
     "tesseract.js": true,
     "ytdlp-nodejs": true
   },
   "optionalDependencies": {
-    "audio-decode": "^3.0.0"
+    "audio-decode": "^3.0.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
   }
 }

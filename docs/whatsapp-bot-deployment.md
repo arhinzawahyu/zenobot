@@ -218,7 +218,7 @@ To add another WhatsApp number, send `.addsession <number>` in WhatsApp, or run 
 
 ```bash
 git clone https://github.com/arhinzawahyu/zenobot.git
-cd zenobot-whatsapp-bot
+cd zenobot
 nano index.js            # set BOT_NUMBER
 node index.js            # first start and pairing
 pm2 start ecosystem.config.cjs
@@ -308,7 +308,7 @@ The bot is still linked, so it starts without asking for a code.
 - The bot uses the `ffmpeg` you installed with `pkg`. Stickers, subtitles and audio tools need it.
 - The movie downloader needs the `ffmpeg` you installed with `pkg`: the copy that npm downloads cannot run on Android. Keep a few hundred MB of free storage for the film being sent (check with `.disk`).
 - Commands that download YouTube or other video sites use a `yt-dlp` program. On some phones the program that npm downloads cannot run under Termux. If those commands fail, run `pkg install python yt-dlp` and ask in the issues section; every other feature is unaffected. This guide has not been tested on every phone and architecture.
-- If `npm install` stops with an error about `ffmpeg-static`, go into the downloaded folder and run `npm install --ignore-scripts`, then `node scripts/apply-baileys-patch.js`, then start the bot again with `node ~/zenobot/index.js`.
+- `ffmpeg-static` and `ffprobe-static` are optional packages. They have no Android build, so npm skips them here and the bot falls back to the system `ffmpeg`. A warning about them is harmless; `npm install` still finishes.
 
 ---
 
@@ -346,7 +346,7 @@ Use this on a VPS or a home server that already has Docker. The session is store
 
 ```bash
 git clone https://github.com/arhinzawahyu/zenobot.git
-cd zenobot-whatsapp-bot
+cd zenobot
 docker build -t zenobot .
 
 # first run: give your number so the pairing code is printed in the logs
