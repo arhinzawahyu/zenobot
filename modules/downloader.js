@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/downloader.js
+// Zenobyza · modules/downloader.js
 // Phase 4: Git downloader, MediaFire downloader
 // ─────────────────────────────────────────────
 import fs from 'node:fs';

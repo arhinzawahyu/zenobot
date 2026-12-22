@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-web.js     (free public APIs · no keys · uses lib/net.js)
+//  Zenobyza · modules/x-web.js     (free public APIs · no keys · uses lib/net.js)
 //  translate · trivia · quote · whois · github · crypto · pokedex
 //  anime · character
 // ─────────────────────────────────────────────

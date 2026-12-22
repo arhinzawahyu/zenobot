@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/ai-chat.js
+// Zenobyza · modules/ai-chat.js
 //   .ai <q>            → free AI (Kilo, with automatic fallback to Pollinations / Gemini / Groq / OpenRouter / Puter)
 //                         .ai2 / .ai3 … → next free Kilo models
 //   .ai image <q>      → image (Pollinations flux)   .aiimage2 → image model #2  (.ai create is an alias)
@@ -16,7 +16,7 @@ import { isOwner } from '../core/identity.js';
 import { setSetting } from '../core/settings.js';
 import { perSession } from '../core/context.js';
 
-const SYSTEM = 'You are ZenoBot, a concise, friendly WhatsApp assistant. Keep answers short and plain text (light *bold* is fine, no markdown headers or tables).';
+const SYSTEM = 'You are Zenobyza, a concise, friendly WhatsApp assistant. Keep answers short and plain text (light *bold* is fine, no markdown headers or tables).';
 const MAX_OUT = 3800;
 const COOLDOWN_MS = 4000;
 const lastCall = perSession(() => new Map());
@@ -97,7 +97,7 @@ export async function aiImageCommand(sock, chat, msg, rest, n = 1) {
           await new Promise((r) => setTimeout(r, 16000));
         }
       }
-      await sock.sendMessage(chat, { image: { url: dest }, caption: `🎨 *${prompt.slice(0, 200)}*\n_model: ${model}_\n\nProvided by ZenoBot` }, { quoted: msg });
+      await sock.sendMessage(chat, { image: { url: dest }, caption: `🎨 *${prompt.slice(0, 200)}*\n_model: ${model}_\n\nProvided by Zenobyza` }, { quoted: msg });
       await react(sock, chat, msg, '☑');
     } finally { try { fs.unlinkSync(dest); } catch {} }
   });

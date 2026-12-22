@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/autoheal.js
+//  Zenobyza · core/autoheal.js
 //  Self-healing for memory. `.ping` shows the container's real memory use; when it sits above the
 //  threshold for longer than expected the bot fixes it by itself — exactly what `.restart` does by hand:
 //

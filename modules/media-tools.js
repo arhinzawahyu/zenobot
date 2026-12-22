@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/media-tools.js
+// Zenobyza · modules/media-tools.js
 // Media utilities: exifwipe/sanitize, trim, tomp3, vn, compress, extracompress
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
@@ -123,11 +123,11 @@ export async function exifwipeCommand(sock, chat, msg) {
 
       const outBuf = fs.readFileSync(tmpOut);
       if (media.kind === 'image') {
-        await sock.sendMessage(chat, { image: outBuf, caption: '🧹 *EXIF Metadata Stripped*\n\nProvided by ZenoBot' }, { quoted: msg });
+        await sock.sendMessage(chat, { image: outBuf, caption: '🧹 *EXIF Metadata Stripped*\n\nProvided by Zenobyza' }, { quoted: msg });
       } else if (media.kind === 'video') {
-        await sock.sendMessage(chat, { video: outBuf, caption: '🧹 *EXIF Metadata Stripped*\n\nProvided by ZenoBot' }, { quoted: msg });
+        await sock.sendMessage(chat, { video: outBuf, caption: '🧹 *EXIF Metadata Stripped*\n\nProvided by Zenobyza' }, { quoted: msg });
       } else {
-        await sock.sendMessage(chat, { document: outBuf, mimetype: media.mimetype, fileName: `sanitized_${media.fileName}`, caption: '🧹 *EXIF Metadata Stripped*\n\nProvided by ZenoBot' }, { quoted: msg });
+        await sock.sendMessage(chat, { document: outBuf, mimetype: media.mimetype, fileName: `sanitized_${media.fileName}`, caption: '🧹 *EXIF Metadata Stripped*\n\nProvided by Zenobyza' }, { quoted: msg });
       }
     } finally {
       try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
@@ -171,7 +171,7 @@ export async function trimCommand(sock, chat, msg, args) {
     const outSize = fs.statSync(tmpOut).size;
     if (!outSize) throw new Error('nothing was cut — check the start/end times');
 
-    const caption = `✂️ *Trimmed* (${start} → ${end})\n\nProvided by ZenoBot`;
+    const caption = `✂️ *Trimmed* (${start} → ${end})\n\nProvided by Zenobyza`;
     const asVideo = media.kind === 'video' && ['.mp4', '.mov', '.3gp', '.m4v'].includes(ext) && outSize <= 60 * 1024 * 1024;
     const asAudio = media.kind === 'audio' && ['.mp3', '.m4a', '.aac', '.ogg', '.opus', '.wav'].includes(ext) && outSize <= 60 * 1024 * 1024;
     if (asVideo) await sock.sendMessage(chat, { video: { url: tmpOut }, caption }, { quoted: msg });
@@ -250,7 +250,7 @@ export async function compressCommand(sock, chat, msg, args, isExtra = false) {
       try {
         await runFfmpeg(['-y', '-i', tmpIn, '-vf', 'scale=-2:480', '-c:v', 'libx264', '-crf', '28', '-preset', 'faster', '-c:a', 'aac', '-b:a', '96k', tmpOut], 900000);
         const outLen = fs.statSync(tmpOut).size;
-        await sock.sendMessage(chat, { video: { url: tmpOut }, caption: `📉 *Video Compressed* (${(outLen / (1024 * 1024)).toFixed(2)} MB)\n\nProvided by ZenoBot` }, { quoted: msg });
+        await sock.sendMessage(chat, { video: { url: tmpOut }, caption: `📉 *Video Compressed* (${(outLen / (1024 * 1024)).toFixed(2)} MB)\n\nProvided by Zenobyza` }, { quoted: msg });
       } finally {
         try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
         try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}
@@ -270,7 +270,7 @@ export async function compressCommand(sock, chat, msg, args, isExtra = false) {
           outBuf = fs.readFileSync(tmpOut);
         }
 
-        await sock.sendMessage(chat, { image: outBuf, caption: `📉 *Image Compressed* (${(outBuf.length / 1024).toFixed(1)} KB)\n\nProvided by ZenoBot` }, { quoted: msg });
+        await sock.sendMessage(chat, { image: outBuf, caption: `📉 *Image Compressed* (${(outBuf.length / 1024).toFixed(1)} KB)\n\nProvided by Zenobyza` }, { quoted: msg });
       } finally {
         try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
         try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}
@@ -304,7 +304,7 @@ export async function waveformCommand(sock, chat, msg) {
         tmpOut
       ]);
       const outBuf = fs.readFileSync(tmpOut);
-      await sock.sendMessage(chat, { image: outBuf, caption: '🌊 *Audio Waveform*\n\nProvided by ZenoBot' }, { quoted: msg });
+      await sock.sendMessage(chat, { image: outBuf, caption: '🌊 *Audio Waveform*\n\nProvided by Zenobyza' }, { quoted: msg });
     } finally {
       try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
       try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}
@@ -463,7 +463,7 @@ export async function enhanceCommand(sock, chat, msg) {
         tmpOut
       ]);
       const outBuf = fs.readFileSync(tmpOut);
-      await sock.sendMessage(chat, { image: outBuf, caption: '✨ *Image Enhanced & Sharpened*\n\nProvided by ZenoBot' }, { quoted: msg });
+      await sock.sendMessage(chat, { image: outBuf, caption: '✨ *Image Enhanced & Sharpened*\n\nProvided by Zenobyza' }, { quoted: msg });
     } finally {
       try { if (fs.existsSync(tmpIn)) fs.unlinkSync(tmpIn); } catch {}
       try { if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut); } catch {}

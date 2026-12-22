@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/help.js
+// Zenobyza · modules/help.js
 // Clean single-message plain text list menu with box layout
 // ─────────────────────────────────────────────
 import { isOwner } from '../core/identity.js';
@@ -22,8 +22,8 @@ const channelLink = () => String(process.env.ZENO_CHANNEL_LINK || getSetting('ch
 const channelCard = () => {
   const custom = String(process.env.ZENO_CHANNEL_LINK || getSetting('channelLink') || '').trim();
   return custom
-    ? { url: custom, title: 'ZENOBOT', description: 'ZenoBot on WhatsApp' }
-    : { url: REPO_URL, title: 'ZenoBot', description: 'Source code and documentation' };
+    ? { url: custom, title: 'ZENOBYZA', description: 'Zenobyza on WhatsApp' }
+    : { url: REPO_URL, title: 'Zenobyza', description: 'Source code and documentation' };
 };
 
 // .imenu card → small link card (title + "Modules: N | Mode: X" + url). Tap opens the url set with `.imenu card <url>`.
@@ -181,7 +181,7 @@ async function sendMenu(sock, chat, text, msg, mentions = []) {
     const sent = await sendLinkCard(sock, chat, {
       text, mentions, quoted,
       url: imenuCardUrl(),
-      title: getSetting('imenuCardTitle') || 'ZENOBOT',
+      title: getSetting('imenuCardTitle') || 'ZENOBYZA',
       description: `Modules: ${modules} | Mode: ${String(ownerMode).toUpperCase()}`,
     });
     if (sent) return sent;
@@ -754,7 +754,7 @@ function renderHeaderBox(prefix, isOwnerUser, senderJid = '') {
   const who = String(senderJid || '').split('@')[0].split(':')[0] || 'user';
   const total = visibleRegistry(isOwnerUser).reduce((n, g) => n + (isOwnerUser ? g.commands : g.commands.filter((x) => !x.ownerOnly)).length, 0);
   return [
-    '      【 🤖 ZenoBot 🤖 】',
+    '      【 🤖 Zenobyza 🤖 】',
     '┌─────────────────┈⚝',
     `│ ${ownerText}`,
     `│ ℹ️ ${guideCmd}`,
@@ -871,7 +871,7 @@ async function sendListMenu(sock, chat, msg, prefix, isOwnerUser, senderJid = ''
   ];
   let image;
   try { if (imenuMode() !== 'off') image = await menuThumb(); } catch { /* no banner */ }
-  return sendInteractive(sock, chat, { body, footer: 'ZenoBot', buttons, mentions, ...(image ? { image } : {}) }, { quoted });
+  return sendInteractive(sock, chat, { body, footer: 'Zenobyza', buttons, mentions, ...(image ? { image } : {}) }, { quoted });
 }
 
 export async function helpCommand(sock, chat, msg, args) {
@@ -960,7 +960,7 @@ export async function imenuCommand(sock, chat, msg, args) {
       setSetting('imenuCardUrl', url);
     }
     setSetting('imenu', 'card');                      // .imenu card always makes the menu a card
-    return sock.sendMessage(chat, { text: `✅ Menu is now shown as a *CARD*.\n\nTitle: ${getSetting('imenuCardTitle') || 'ZENOBOT (default)'}\nLink: ${imenuCardUrl()}\n\nChange: \`${prefix}imenu card <url>\` · \`${prefix}imenu cardtitle <text>\`\nBack to normal: \`${prefix}imenu on|off|preview\`` }, { quoted: msg });
+    return sock.sendMessage(chat, { text: `✅ Menu is now shown as a *CARD*.\n\nTitle: ${getSetting('imenuCardTitle') || 'ZENOBYZA (default)'}\nLink: ${imenuCardUrl()}\n\nChange: \`${prefix}imenu card <url>\` · \`${prefix}imenu cardtitle <text>\`\nBack to normal: \`${prefix}imenu on|off|preview\`` }, { quoted: msg });
   }
   if (arg === 'quote') {
     const v = String(args?.[1] || '').toLowerCase();

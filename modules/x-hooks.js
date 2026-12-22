@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-hooks.js
+//  Zenobyza · modules/x-hooks.js
 //  Passive behaviour for the extras pack. Called from router.js (every message)
 //  and core/groupEvents.js (membership changes). Everything is opt-in per group
 //  and costs one object lookup when disabled.

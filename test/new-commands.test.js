@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · test/new-commands.test.js
+// Zenobyza · test/new-commands.test.js
 // Unit tests for newly added commands
 // ─────────────────────────────────────────────
 import test from 'node:test';

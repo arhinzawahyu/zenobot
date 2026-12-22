@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/textmaker.js
+// Zenobyza · modules/textmaker.js
 // 30 popular Ephoto 360 textmaker commands
 // ─────────────────────────────────────────────
 import { EPHOTO_EFFECTS, createEphotoImage } from '../lib/ephoto360.js';
@@ -23,7 +23,7 @@ function parseTextArgs(args, isDual) {
     if (spaceIndex !== -1) {
       return { text1: raw.slice(0, spaceIndex).trim(), text2: raw.slice(spaceIndex + 1).trim() };
     }
-    return { text1: raw, text2: 'ZenoBot' };
+    return { text1: raw, text2: 'Zenobyza' };
   }
 
   return { text1: raw, text2: '' };
@@ -54,7 +54,7 @@ export async function handleTextmakerCommand(sock, chat, msg, effectKey, args) {
     const buffer = await createEphotoImage(effectKey, text1, text2);
     await sock.sendMessage(chat, {
       image: buffer,
-      caption: `🎨 *Ephoto360:* ${effectKey}\n💬 _${text1}${text2 ? ' | ' + text2 : ''}_\n\nProvided by ZenoBot`
+      caption: `🎨 *Ephoto360:* ${effectKey}\n💬 _${text1}${text2 ? ' | ' + text2 : ''}_\n\nProvided by Zenobyza`
     }, { quoted: msg });
 
     await sock.sendMessage(chat, { text: '✅ *Done!*', edit: statusMsg.key }).catch(() => {});

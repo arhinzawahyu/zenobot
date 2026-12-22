@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/session-repair.js
+//  Zenobyza · core/session-repair.js
 //  Fixes "Waiting for this message. This may take a while." on the bot's OWN phone.
 //
 //  Cause: the signal sessions between the bot (linked device) and the account's other devices

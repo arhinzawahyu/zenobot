@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/install.js
+// Zenobyza · modules/install.js
 // .install [name] · .uninstall <name> — add or remove optional feature packages (see lib/optional-pkgs.js)
 // ─────────────────────────────────────────────
 import {

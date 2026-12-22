@@ -1,5 +1,5 @@
 // ---------------------------------------------
-//  ZenoBot · modules/x-remini.js
+//  Zenobyza · modules/x-remini.js
 //  .remini — sharpen and enlarge a photo.
 //    reply to a photo · send a photo with the command · or give an image link
 //  1) online AI enhancer  2) built-in ffmpeg enhancer (works offline, no key)

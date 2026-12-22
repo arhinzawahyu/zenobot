@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/schedule.js
+//  Zenobyza · modules/schedule.js
 //  Scan-based date/time parser — works with LIDs.
 //  · retries + owner notice on failure
 //  · .schedule list / .schedule cancel

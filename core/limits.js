@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/limits.js
+//  Zenobyza · core/limits.js
 //  One place for download-size rules, adjustable live with  .dlcap
 //
 //  Order of precedence:  .dlcap setting  >  ZENO_MAX_DOWNLOAD_MB  >  500 MB

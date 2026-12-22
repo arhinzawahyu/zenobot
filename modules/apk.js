@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/apk.js
+// Zenobyza · modules/apk.js
 //   .apk <name|package>      → real, unmodified APK  (Aptoide API → F-Droid fallback)
 //   .betaapk <name|package>  → newest beta/alpha/RC build if the store lists one
 // Files are streamed to disk and sent from disk (never held in RAM).
@@ -99,7 +99,7 @@ async function sendApk(sock, chat, msg, status, app, label = 'APK') {
     await sock.sendMessage(chat, {
       document: { url: dest }, mimetype: APK_MIME,
       fileName: `${safe(app.name)}_${safe(app.version)}.apk`,
-      caption: `📦 *${app.name}*\n• package · ${app.pkg}\n• version · ${app.version}\n• size · ${mb(size)} MB\n• source · ${app.source}\n\n_Unmodified ${label} from the store._\nProvided by ZenoBot`,
+      caption: `📦 *${app.name}*\n• package · ${app.pkg}\n• version · ${app.version}\n• size · ${mb(size)} MB\n• source · ${app.source}\n\n_Unmodified ${label} from the store._\nProvided by Zenobyza`,
     }, { quoted: msg });
     await edit(sock, chat, status, '✅ Sent');
     await sock.sendMessage(chat, { react: { text: '☑', key: msg.key } }).catch(() => {});

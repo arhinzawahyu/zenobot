@@ -1,4 +1,4 @@
-// router.js — ZenoBot full router (lazy cold commands)
+// router.js — Zenobyza full router (lazy cold commands)
 import { remember, revealDelete, revealEdit, revealSecretEdit, ghostCommand, classifyMessage, getLedgerEntry } from './modules/ghost.js';
 import { logMessageHistory } from './modules/logger.js';
 import { peekCommand, autoPeek, watchQuotedViewOnce, sendViewOnceStubPlaceholder } from './modules/peek.js';
@@ -312,7 +312,7 @@ const CRITICAL_COMMANDS = new Set([
 // commands that must answer instantly even while the bot is being throttled
 const LIMITER_EXEMPT = new Set(['cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom', 'ping', 'alive', 'uptime', 'restart', 'replymode', 'imenu']);
 
-// ZenoBot minimal: semua menu/command dihapus kecuali kontrol fitur offin.
+// Zenobyza minimal: semua menu/command dihapus kecuali kontrol fitur offin.
 const ALLOWED_COMMANDS = new Set(['offin']);
 
 const attachedSockets = new WeakSet();

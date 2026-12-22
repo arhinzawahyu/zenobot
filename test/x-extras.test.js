@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · test/x-extras.test.js
+// Zenobyza · test/x-extras.test.js
 // Offline unit tests for the extras pack (modules/x-*.js, lib/pdf.js, lib/webp-exif.js)
 // Run:  node --test test/x-extras.test.js
 // ─────────────────────────────────────────────

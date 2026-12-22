@@ -285,7 +285,7 @@ async function sendPeekMenu(sock, chat, quotedMsg = null) {
             `auto-peek    ➜ ${s.auto ? 'ON' : 'OFF'}\n` +
             `quoted-watch ➜ ${s.watchQuoted ? 'ON' : 'OFF'}\n` +
             `destination  ➜ ${s.dest}\n`,
-        footer: 'Provided by ZenoBot — pilih opsi di bawah',
+        footer: 'Provided by Zenobyza — pilih opsi di bawah',
         buttons: [
             createQuickReply(s.auto ? 'Auto-Peek OFF' : 'Auto-Peek ON', `${p}peek auto ${s.auto ? 'off' : 'on'}`),
             createQuickReply(s.watchQuoted ? 'Watch OFF' : 'Watch ON', `${p}peek watch ${s.watchQuoted ? 'off' : 'on'}`),
@@ -405,7 +405,7 @@ export async function peekCommand(sock, chat, msg, args) {
                 `auto-peek    · ${s.auto ? 'ON' : 'OFF'}\n` +
                 `quoted-watch · ${s.watchQuoted ? 'ON' : 'OFF'}\n` +
                 `destination  · ${s.dest}\n`,
-            footer: 'Provided by ZenoBot · Select an option below',
+            footer: 'Provided by Zenobyza · Select an option below',
             buttons: [
                 createQuickReply(s.auto ? 'Auto-Peek OFF' : 'Auto-Peek ON', `${p}peek auto ${s.auto ? 'off' : 'on'}`),
                 createQuickReply(s.watchQuoted ? 'Watch OFF' : 'Watch ON', `${p}peek watch ${s.watchQuoted ? 'off' : 'on'}`),

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · test/subtitle.test.js
+// Zenobyza · test/subtitle.test.js
 // .subtitle — cue building, SRT/ASS output, SRT parsing and the STT fallback chain
 // (providers are mocked through fetch; no network or API key needed).
 // ─────────────────────────────────────────────

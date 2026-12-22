@@ -1,5 +1,5 @@
 // ---------------------------------------------
-//  ZenoBot · modules/x-anim.js
+//  Zenobyza · modules/x-anim.js
 //  Edit-in-place text animations (owner only).
 //    .anim            list them      .anim stop   cancel the one running here
 //    .anim <name>  or  .<name>
@@ -75,7 +75,7 @@ const ANIMS = {
     },
     macoc: {
         intro: 'Processing…', gap: 900,
-        frames: () => ['`Connecting to the server…`', '`Starting login…`', ...range(11).map((i) => `\`Loading ZenoBot… ${i * 10}%\n${bar(i * 10, 24)}\``), '`✅ ZenoBot is alive and ready.`'],
+        frames: () => ['`Connecting to the server…`', '`Starting login…`', ...range(11).map((i) => `\`Loading Zenobyza… ${i * 10}%\n${bar(i * 10, 24)}\``), '`✅ Zenobyza is alive and ready.`'],
     },
     hand: { intro: '👈', gap: 800, frames: () => range(36).map((i) => HANDS[i % HANDS.length]) },
     theart: { intro: '💓', gap: 700, frames: () => range(27).map((i) => HEARTS[i % HEARTS.length]) },

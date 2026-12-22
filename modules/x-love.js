@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-love.js
+//  Zenobyza · modules/x-love.js
 //  Relationships: date · marry · lover · adopt · accept · refuse · cancel · breakup · love
 //                 marrytop (leaderboard) · marrydaily (couple of the day)
 //  + hooks: kiss/hug reaction (partner / cheating), +0.1 pts per message, daily ticker.

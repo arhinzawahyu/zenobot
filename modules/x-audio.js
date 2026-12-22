@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-audio.js
+//  Zenobyza · modules/x-audio.js
 //    .trb  (alias .transcribe)   reply to audio / voice note / video → the speech as text
 //    .trt <lang>                 reply to audio / voice note / video → transcript + translation
 //                                (replying to a normal text message still translates the text as before)

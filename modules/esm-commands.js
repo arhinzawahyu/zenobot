@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/esm-commands.js
+// Zenobyza · modules/esm-commands.js
 // ESM API commands: .esm .esmvideo .esmsearch .esmimage .esmai .esmapk
 // Endpoint names / parameters follow the live list on esm.apiis.dpdns.org
 // (AI endpoints take ?text= or ?prompt=, everything else takes ?url=).
@@ -17,7 +17,7 @@ import { getTmpDir } from '../lib/ytdlp.js';
 import { downloadToFile } from '../lib/net.js';
 import { getMaxDownloadBytes, getDocThresholdBytes, getDownloadTimeoutMs } from '../core/limits.js';
 
-const BRAND = 'Provided by ZenoBot';
+const BRAND = 'Provided by Zenobyza';
 // size caps follow the live  .dlcap  setting (core/limits.js)
 const maxVideo = () => getMaxDownloadBytes();
 const maxApk = () => getMaxDownloadBytes();

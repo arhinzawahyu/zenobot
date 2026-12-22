@@ -1,4 +1,4 @@
-// config.js — ZenoBot per-session config
+// config.js — Zenobyza per-session config
 // CONFIG looks like one plain object, but every session gets its own copy
 // (owner number, overrides from state/config.json). See core/context.js.
 import fs from 'fs';
@@ -7,8 +7,8 @@ import { currentSession } from './core/context.js';
 
 const BASE = {
   owner: "",
-  codename: "ZenoBot",
-  botName: "ZenoBot",
+  codename: "Zenobyza",
+  botName: "Zenobyza",
   version: "2.6.0",
   timezone: "Asia/Karachi",
   memoryTTL: 24 * 60 * 60 * 1000,

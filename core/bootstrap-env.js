@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  ZenoBot · core/bootstrap-env.js
+//  Zenobyza · core/bootstrap-env.js
 //  MUST be the first import of start.js.
 //
 //  Problem it fixes: index.js launches the bot with ZENO_DATA_DIR set to

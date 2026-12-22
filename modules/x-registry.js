@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-registry.js
+//  Zenobyza · modules/x-registry.js
 //  Single table for the extras pack: verb → module/export + who may run it.
 //  router.js calls runExtra() before its own switch; modules load lazily.
 //

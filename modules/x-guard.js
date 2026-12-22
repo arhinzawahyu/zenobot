@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-guard.js          (no extra dependency)
+//  Zenobyza · modules/x-guard.js          (no extra dependency)
 //  Commands : muteuser · unmuteuser · mutelist · mutesticker · unmutesticker
 //             · antiforward · dnd
 //  Hook     : guardMessage()  → called from modules/x-hooks.js on every group message

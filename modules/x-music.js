@@ -1,8 +1,8 @@
 // ---------------------------------------------
-//  ZenoBot · modules/x-music.js
+//  Zenobyza · modules/x-music.js
 //  .spotify <song>   — track card + MP3 from a Spotify-style search API
 //  .alexa <song>     — "play this" with a YouTube-music API
-//  Each command tries its own API first, then the other one, then ZenoBot's
+//  Each command tries its own API first, then the other one, then Zenobyza's
 //  built-in YouTube downloader (.play), so a dead API never ends in an error.
 // ---------------------------------------------
 import { safe, reply, usage, prefix, argOrQuoted, pick } from '../lib/x.js';

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/igplus.js   (all OWNER-ONLY — they spend your IG session)
+// Zenobyza · modules/igplus.js   (all OWNER-ONLY — they spend your IG session)
 //   .igzip <user>      → ZIP of the user's first 40 media (needs IG_SESSIONID for >12)
 // Instagram blocks anonymous requests from most hosting IPs. Two hosts are tried (web + app API) and a
 // 429 starts a 10-minute pause so the IP / session is not hammered. Set the cookie from WhatsApp:
@@ -165,7 +165,7 @@ export async function igzipCommand(sock, chat, msg, rest) {
     await zip.finalize();
     await sock.sendMessage(chat, {
       document: { url: zipPath }, mimetype: 'application/zip', fileName: `${username}_${added}items.zip`,
-      caption: `📦 *@${username}* — ${added} item${added > 1 ? 's' : ''}${skipped ? ` (${skipped} skipped)` : ''}\n${(total / 1048576).toFixed(1)} MB${note}\n\nProvided by ZenoBot`,
+      caption: `📦 *@${username}* — ${added} item${added > 1 ? 's' : ''}${skipped ? ` (${skipped} skipped)` : ''}\n${(total / 1048576).toFixed(1)} MB${note}\n\nProvided by Zenobyza`,
     }, { quoted: msg });
     await edit(sock, chat, st, '✅ ZIP sent');
   } catch (e) {
@@ -247,7 +247,7 @@ export async function igprofileCommand(sock, chat, msg, rest) {
       u.external_url ? `• *link* · ${u.external_url}` : '',
       u.is_business_account ? '• *account* · business' : u.is_professional_account ? '• *account* · professional' : '',
       `• *user id* · ${u.id}`,
-      '', '_Join date isn’t exposed by Instagram’s public API._', 'Provided by ZenoBot',
+      '', '_Join date isn’t exposed by Instagram’s public API._', 'Provided by Zenobyza',
     ].filter(Boolean);
     const pic = u.profile_pic_url_hd || u.profile_pic_url;
     if (pic) {

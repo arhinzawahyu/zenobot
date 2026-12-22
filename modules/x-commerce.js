@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/x-commerce.js
+// Zenobyza · modules/x-commerce.js
 //   .catalog [number]      → products of a business account (default: the bot's own)
 //   .collections [number]  → catalog collections
 //   .community list | create <name> | <description> | link <community id> | unlink <community id>

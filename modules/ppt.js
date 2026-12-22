@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/ppt.js
+// Zenobyza · modules/ppt.js
 // .ppt <topic>;<subtopics>;<theme>;<slides> — Gemini AI Presentation Generator
 // ─────────────────────────────────────────────
 
@@ -37,7 +37,7 @@ export async function pptCommand(sock, chat, msg, args) {
       document: buffer,
       fileName: `${safeFilename}.pptx`,
       mimetype: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-      caption: `📊 *${title}*\n_Slides: ${slideCount}_\n\nProvided by ZenoBot`
+      caption: `📊 *${title}*\n_Slides: ${slideCount}_\n\nProvided by Zenobyza`
     }, { quoted: msg });
 
     await sock.sendMessage(chat, {

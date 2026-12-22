@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/media.js
+// Zenobyza · modules/media.js
 // Books + image search + movie + song info + lyrics + couplepp
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
@@ -158,7 +158,7 @@ export async function bookCommand(sock, chat, msg, args) {
         chat,
         {
           body: lines.join('\n'),
-          footer: `Source: ${r.source} · Provided by ZenoBot`,
+          footer: `Source: ${r.source} · Provided by Zenobyza`,
           buttons,
         },
         { quoted: msg }
@@ -375,12 +375,12 @@ export async function coupleppCommand(sock, chat, msg, args) {
       try {
         await sock.sendMessage(chat, {
           image: { url: p.male },
-          caption: `💞 *Couple PP (Pair ${i + 1} - #${p.num})* · Male\n\nProvided by ZenoBot`,
+          caption: `💞 *Couple PP (Pair ${i + 1} - #${p.num})* · Male\n\nProvided by Zenobyza`,
         }, i === 0 ? { quoted: msg } : undefined);
 
         await sock.sendMessage(chat, {
           image: { url: p.female },
-          caption: `💞 *Couple PP (Pair ${i + 1} - #${p.num})* · Female\n\nProvided by ZenoBot`,
+          caption: `💞 *Couple PP (Pair ${i + 1} - #${p.num})* · Female\n\nProvided by Zenobyza`,
         });
         sent++;
       } catch (err) {
@@ -472,7 +472,7 @@ export async function memeCommand(sock, chat, msg, args) {
 
     await sock.sendMessage(chat, {
       image: memeBuf,
-      caption: `🎭 *Custom Meme*\n\nProvided by ZenoBot`
+      caption: `🎭 *Custom Meme*\n\nProvided by Zenobyza`
     }, { quoted: msg });
   } catch (e) {
     await sock.sendMessage(chat, { text: `⚠️ meme failed: ${e.message}` }, { quoted: msg }).catch(() => {});

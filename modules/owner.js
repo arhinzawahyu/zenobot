@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/owner.js
+// Zenobyza · modules/owner.js
 // Phase 3: Owner profile commands
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
@@ -133,7 +133,7 @@ export async function addsessionCommand(sock, chat, msg, args) {
             const sendCode = bindToSession(currentSession(), async (code) => {
                 await sendInteractive(sock, chat, {
                     body: `🔑 *Pairing Code for +${rawNumber}* (session \`${newSessionId}\`):\n\n\`\`\`${code}\`\`\`\n\nEnter this code in WhatsApp → Linked Devices → Link with phone number.`,
-                    footer: 'Provided by ZenoBot',
+                    footer: 'Provided by Zenobyza',
                     buttons: [createCtaCopy('📋 Copy Code', code)],
                 }, { quoted: msg, forceButtons: true });
             });
@@ -544,7 +544,7 @@ export async function getpairCommand(sock, chat, msg, args) {
                                 chat,
                                 {
                                     body: `🔑 *Pairing Code for +${rawNumber}:*\n\n\`\`\`${code}\`\`\`\n\nEnter this code in WhatsApp → Linked Devices.`,
-                                    footer: 'Provided by ZenoBot',
+                                    footer: 'Provided by Zenobyza',
                                     buttons: [createCtaCopy('📋 Copy Code', code)]
                                 },
                                 { quoted: msg, forceButtons: true }
@@ -922,7 +922,7 @@ export async function ownerlistCommand(sock, chat, msg) {
     try {
         const { owner, owners } = getOwnerDetails();
         const mentions = [];
-        const lines = ['👑 *ZenoBot Owners*', ''];
+        const lines = ['👑 *Zenobyza Owners*', ''];
         if (owner) {
             lines.push(`• *Primary Owner:* @${owner}`);
             mentions.push(`${owner}@s.whatsapp.net`);
@@ -1107,7 +1107,7 @@ export async function stealfullCommand(sock, chat, msg, args) {
             `🖼️ *Profile Picture:* ${updatedPfp ? '✅ Cloned' : '❌ Unavailable/Failed'}`,
             `📝 *About Status:* ${updatedAbout ? `✅ Cloned ("${aboutText}")` : '❌ Unavailable/Failed'}`,
             '',
-            'Provided by ZenoBot'
+            'Provided by Zenobyza'
         ].join('\n');
 
         await sock.sendMessage(chat, { text: report, mentions: [target] }, { quoted: msg });

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/limiter.js
+//  Zenobyza · core/limiter.js
 //  CPU + RAM governor behind  .cpulimit  and  .ramlimit
 //
 //  CPU  — a "CPU-seconds bucket" is refilled at <limit> cores per second.

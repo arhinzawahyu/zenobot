@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-fun.js
+//  Zenobyza · modules/x-fun.js
 //  8ball · ship · rate · compliment · insult · flirt · truth · dare
 //  games: tictactoe · hangman · guess · rps
 //  reactions: hug kiss pat cry poke wink nom   (free GIF APIs, no key)

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/profile.js
+//  Zenobyza · modules/profile.js
 //  .getpp — fetch profile picture of a user,
 //  group, or the current chat.
 // ─────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-tools.js     (zero dependencies · works offline)
+//  Zenobyza · modules/x-tools.js     (zero dependencies · works offline)
 //  calc · color · base64 · hash · morse · password · uuid · age · bmi · time
 //  budget · task
 // ─────────────────────────────────────────────

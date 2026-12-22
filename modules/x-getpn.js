@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-getpn.js
+//  Zenobyza · modules/x-getpn.js
 //  .getpn — reveal the real phone number (PN) behind a
 //  username / @lid / mention, using the same LID→PN chain
 //  .kick relies on (Baileys v7 LID era).

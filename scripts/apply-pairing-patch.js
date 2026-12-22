@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · scripts/apply-pairing-patch.js
+// Zenobyza · scripts/apply-pairing-patch.js
 // Adds custom pairing-code support (requestPairingCode(number, "ZENMATE1")) to a Baileys build
 // that does not have it yet.
 //

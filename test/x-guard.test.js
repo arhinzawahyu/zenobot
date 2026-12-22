@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · test/x-guard.test.js
+// Zenobyza · test/x-guard.test.js
 // Offline tests: lib/guard-core.js, lib/audio-effects.js, modules/x-guard.js (mock socket)
 // Run:  node --test test/x-guard.test.js
 // ─────────────────────────────────────────────

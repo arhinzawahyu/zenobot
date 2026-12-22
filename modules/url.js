@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/url.js
+// Zenobyza · modules/url.js
 // .url — reply to an image (or send image with .url caption)
 //        → bot uploads it → replies with a public URL.
 // ─────────────────────────────────────────────
@@ -50,7 +50,7 @@ export async function urlCommand(sock, chat, msg, args) {
                 '🔗 *public url*\n\n' +
                 `${url}\n\n` +
                 `_size: ${(buffer.length / 1024).toFixed(1)} KB_\n\n` +
-                'Provided by ZenoBot'
+                'Provided by Zenobyza'
         }, { quoted: msg });
 
         await editStatus(sock, chat, status, '✅ *Upload complete*');

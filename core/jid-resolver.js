@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/jid-resolver.js
+//  Zenobyza · core/jid-resolver.js
 //  Shared JID resolution + newsletter metadata + channel cache.
 // ─────────────────────────────────────────────
 import fs from 'fs';

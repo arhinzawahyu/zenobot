@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/social.js
+// Zenobyza · modules/social.js
 // Phase 4: Social search + Background removal
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
@@ -138,7 +138,7 @@ async function socialSearch(sock, chat, msg, args, fn, label) {
             r.videos ? `• *videos* · ${r.videos}` : '',
             r.verified ? '✅ verified account' : '',
             '',
-            'Provided by ZenoBot',
+            'Provided by Zenobyza',
         ].filter(Boolean);
         if (r.profilePic) {
             try {

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/limits.js   (owner only)
+// Zenobyza · modules/limits.js   (owner only)
 //   .cpulimit               → status
 //   .cpulimit 0.30          → cap the bot at 0.30 cores (also: 30%, 1.5)
 //   .cpulimit auto          → follow the server's CPU quota (90 % of it)
@@ -58,7 +58,7 @@ function cpuStatus() {
     '',
     `_Heavy jobs (ffmpeg, yt-dlp…) run in short slices, so they finish later but never spike above the limit. ${hasProc() ? '' : 'On this OS only the bot itself is gated; child jobs just get a lower priority. '}Startup/pairing is not throttled._`,
     '',
-    'Provided by ZenoBot',
+    'Provided by Zenobyza',
   );
   return lines.join('\n');
 }
@@ -89,7 +89,7 @@ function ramStatus() {
     '',
     '_At 75% caches are trimmed, at 90% new commands wait for memory to drop, at 100% the biggest runaway job is stopped._',
     '',
-    'Provided by ZenoBot',
+    'Provided by Zenobyza',
   );
   return lines.join('\n');
 }

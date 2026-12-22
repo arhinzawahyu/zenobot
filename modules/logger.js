@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/logger.js
+// Zenobyza · modules/logger.js
 // Buffered, non-blocking per-session message logger.
 // Lines are queued in memory and flushed asynchronously.
 // ─────────────────────────────────────────────

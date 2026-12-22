@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-subtitle.js
+//  Zenobyza · modules/x-subtitle.js
 //  .subtitle — transcribes a video's speech and burns subtitles into it.
 //
 //    reply to a video:  .subtitle                 → YouTube-style subtitles burned in
@@ -304,7 +304,7 @@ export const subtitle = safe('subtitle', async (sock, chat, msg, args) => {
         prog.begin('send');
         await sock.sendMessage(chat, {
           document: { url: srtPath }, mimetype: 'application/x-subrip', fileName: 'subtitles.srt',
-          caption: `📝 *Subtitles* · ${cues.length} lines${langNote} · ${provider}${why}${warn}\n\nProvided by ZenoBot`,
+          caption: `📝 *Subtitles* · ${cues.length} lines${langNote} · ${provider}${why}${warn}\n\nProvided by Zenobyza`,
         }, { quoted: msg });
         prog.stop();
         return status('✅ Done');
@@ -319,7 +319,7 @@ export const subtitle = safe('subtitle', async (sock, chat, msg, args) => {
       try { fs.unlinkSync(input); } catch {}   // free disk before uploading
 
       const size = fs.statSync(output).size;
-      const caption = `🎬 *Subtitles added* · ${STYLES[opts.style].label} · ${FONTS[opts.font].family}${langNote} · ${provider}${warn}\n\nProvided by ZenoBot`;
+      const caption = `🎬 *Subtitles added* · ${STYLES[opts.style].label} · ${FONTS[opts.font].family}${langNote} · ${provider}${warn}\n\nProvided by Zenobyza`;
       prog.begin('send');
       if (size > VIDEO_AS_DOC_BYTES) {
         await sock.sendMessage(chat, { document: { url: output }, mimetype: 'video/mp4', fileName: 'subtitled.mp4', caption }, { quoted: msg });

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/context.js
+//  Zenobyza · core/context.js
 //  Multi-session core: ONE Node process hosts every WhatsApp session.
 //
 //  Shared by all sessions (loaded once → low RAM): the code, libraries, download /

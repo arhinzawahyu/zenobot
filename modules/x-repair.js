@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-repair.js
+//  Zenobyza · modules/x-repair.js
 //  .fixkeys [own|all]  (owner)  — fixes "Waiting for this message…" on the bot's own phone.
 //  Marks a repair, then restarts; start.js deletes the stale signal sessions BEFORE Baileys loads,
 //  so fresh ones are created automatically. Login (creds.json) is kept — no re-pairing needed.

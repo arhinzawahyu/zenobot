@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/native.js   (Baileys 7.2.4 features)
+//  Zenobyza · modules/native.js   (Baileys 7.2.4 features)
 //    .nschedule  native scheduled messages  (scheduledTimestamp + unscheduleMessage)
 //    .stickerpack reply to an album → real WhatsApp sticker pack (≤ 60 stickers)
 //    .username   own username / key, lookup, username in contacts.update
@@ -166,7 +166,7 @@ export async function stickerpackCommand(sock, chat, msg, args = []) {
   const kids = (ALBUMS.get(ctx.stanzaId) || []).filter((m) => m.message?.imageMessage);
   if (!kids.length) return reply(sock, chat, msg, '❌ I did not see that album arrive. Albums are only collected while the bot is online — send it again, then reply.');
 
-  const name = args.join(' ').trim() || 'ZenoBot Pack';
+  const name = args.join(' ').trim() || 'Zenobyza Pack';
   const picks = kids.slice(0, 60);
   const dir = getTmpDir();
   const stickers = [];
@@ -182,7 +182,7 @@ export async function stickerpackCommand(sock, chat, msg, args = []) {
     }
     if (!stickers.length) return reply(sock, chat, msg, '❌ No stickers could be built.');
     await sock.sendMessage(chat, {
-      stickerPack: { name, publisher: 'ZenoBot', description: `${name} · made with ZenoBot`, cover: stickers[0].data, stickers },
+      stickerPack: { name, publisher: 'Zenobyza', description: `${name} · made with Zenobyza`, cover: stickers[0].data, stickers },
     }, { quoted: msg });
   } catch (err) {
     return reply(sock, chat, msg, `❌ Sticker pack failed: ${err.message}`);

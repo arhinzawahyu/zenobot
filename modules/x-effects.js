@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-effects.js        (ffmpeg only — no extra dependency)
+//  Zenobyza · modules/x-effects.js        (ffmpeg only — no extra dependency)
 //  Voice effects: echo · reverb · nightcore · chipmunk · slowed · deep · drunk
 //                 · fast · tremolo · distort · fx (list)
 //  Reply to a voice note / audio / video with the command. Video → audio is returned.

@@ -1,5 +1,5 @@
 // ---------------------------------------------
-//  ZenoBot · modules/x-tgsticker.js
+//  Zenobyza · modules/x-tgsticker.js
 //  .tg <t.me/addstickers/pack> [count]
 //  Copies a Telegram sticker pack into WhatsApp stickers (static + video).
 //  Needs a free Telegram bot token:  talk to @BotFather → /newbot, then
@@ -74,7 +74,7 @@ export const tg = safe('tg', async (sock, chat, msg, args) => {
                 const webp = s.is_video ? await videoToWebp(bytes) : bytes;
                 const sticker = withStickerExif(webp, {
                     packName: set.result.title || name,
-                    author: CONFIG.botName || 'ZenoBot',
+                    author: CONFIG.botName || 'Zenobyza',
                     emojis: s.emoji ? [s.emoji] : [],
                 });
                 await sock.sendMessage(chat, { sticker });

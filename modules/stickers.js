@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/stickers.js
+// Zenobyza · modules/stickers.js
 //   .sticker (.s)  image / video / GIF  →  WhatsApp sticker (static or animated WebP)
 //                  a video WITH sound becomes ONE native sound sticker (lib/sound-sticker.js); if that fails, or with
 //                  `split`, it is the sticker + its audio. `mute` drops the audio. Replying to a sound sticker re-sends it.
@@ -21,7 +21,7 @@ import { getTmpDir, cleanFile } from '../lib/ytdlp.js';
 import { inspectWebp, webpToMp4, webpToJpg } from '../lib/webp-anim.js';
 import { soundStickersEnabled, sendSoundSticker, resendSoundSticker, findSoundSticker } from '../lib/sound-sticker.js';
 
-const BRAND = 'Provided by ZenoBot';
+const BRAND = 'Provided by Zenobyza';
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;       // stickers never need more (rule: stay far below 100 MB)
 const STATIC_LIMIT = 95 * 1024;                 // WhatsApp: static sticker ≤ 100 KB
 const ANIMATED_LIMIT = 480 * 1024;              // WhatsApp: animated sticker ≤ 500 KB

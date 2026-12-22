@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · scripts/check-baileys-exports.js
+// Zenobyza · scripts/check-baileys-exports.js
 // Run after changing the Baileys version:   npm run check:baileys
 // Imports the installed @whiskeysockets/baileys and verifies every export the bot uses still exists,
 // plus prints which of the bot's patches are relevant. Exit code 1 if something is missing.

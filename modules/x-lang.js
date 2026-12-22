@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-lang.js
+//  Zenobyza · modules/x-lang.js
 //  .lang            → current language + help
 //  .lang urdu | ur  → change language
 //  .lang list       → all languages

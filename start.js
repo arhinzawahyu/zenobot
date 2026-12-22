@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ─────────────────────────────────────────────
-// ZenoBot · shared multi-session runtime (ESM)
+// Zenobyza · shared multi-session runtime (ESM)
 // ONE process hosts every WhatsApp session. node start.js [--number <digits>]
 // Code, libraries and queues are shared; keys, settings and history live per session in instances/<id>
 // ─────────────────────────────────────────────
@@ -13,7 +13,7 @@ try {
   }
 }
 
-// ZenoBot: legacy WRAITH_* variables are still accepted as aliases for ZENO_* names.
+// Zenobyza: legacy WRAITH_* variables are still accepted as aliases for ZENO_* names.
 for (const k of Object.keys(process.env)) {
   if (k.startsWith('WRAITH_')) {
     const modern = 'ZENO_' + k.slice(7);

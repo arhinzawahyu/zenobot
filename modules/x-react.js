@@ -1,7 +1,7 @@
 // ---------------------------------------------
-//  ZenoBot · modules/x-react.js
+//  Zenobyza · modules/x-react.js
 //  .reactall — owner-controlled auto-react for EVERY chat (private + groups).
-//  Off by default (ZenoBot is stealthy). Per-group reacting stays in .areact.
+//  Off by default (Zenobyza is stealthy). Per-group reacting stays in .areact.
 //
 //    .reactall on|off            .reactall status
 //    .reactall scope pm|group|all

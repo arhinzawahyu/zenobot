@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/activity.js  (v2)
+//  Zenobyza · modules/activity.js  (v2)
 //  In-memory cache + debounced atomic flush.
 //
 //  v2 fixes

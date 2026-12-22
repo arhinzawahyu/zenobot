@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-details.js
+//  Zenobyza · modules/x-details.js
 //  Menu + `.details` text for the extras pack. Imported by help.js and details.js.
 //  [verb, title, description, [usage…], owner?]
 // ─────────────────────────────────────────────

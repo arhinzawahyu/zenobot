@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/group.js
+// Zenobyza · modules/group.js
 // Phase 3: Group management commands
 // ─────────────────────────────────────────────
 import fs from 'node:fs';

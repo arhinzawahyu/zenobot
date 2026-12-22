@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/usermanual.js
+// Zenobyza · modules/usermanual.js
 // Dynamic PDF downloader for official bot user manual
 // ─────────────────────────────────────────────
 import { fetchBuffer } from '../lib/net.js';
@@ -11,13 +11,13 @@ const DOCS_URL = `${REPO_URL}/tree/master/docs`;
 export async function usermanualCommand(sock, chat, msg) {
   if (!MANUAL_URL) {
     await sock.sendMessage(chat, {
-      text: `📖 *ZenoBot Manual*\n\nREADME: ${REPO_URL}#readme\nDocs: ${DOCS_URL}\n\n(Owners can host a PDF and set \`ZENO_MANUAL_URL\` to send it as a document.)`
+      text: `📖 *Zenobyza Manual*\n\nREADME: ${REPO_URL}#readme\nDocs: ${DOCS_URL}\n\n(Owners can host a PDF and set \`ZENO_MANUAL_URL\` to send it as a document.)`
     }, { quoted: msg });
     return;
   }
 
   const statusMsg = await sock.sendMessage(chat, {
-    text: '📄 *Fetching ZenoBot Manual PDF…*'
+    text: '📄 *Fetching Zenobyza Manual PDF…*'
   }, { quoted: msg });
 
   try {
@@ -32,8 +32,8 @@ export async function usermanualCommand(sock, chat, msg) {
       {
         document: pdfBuffer,
         mimetype: 'application/pdf',
-        fileName: 'ZenoBot_Manual.pdf',
-        caption: '📄 *ZenoBot — User Manual*\n\nProvided by ZenoBot',
+        fileName: 'Zenobyza_Manual.pdf',
+        caption: '📄 *Zenobyza — User Manual*\n\nProvided by Zenobyza',
       },
       { quoted: msg }
     );

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/tools.js
+// Zenobyza · modules/tools.js
 // OCR, Barcode, VCard, TTS utilities
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
@@ -123,7 +123,7 @@ export async function ocrCommand(sock, chat, msg, args) {
     for (const chunk of chunks) {
       await sendInteractive(sock, chat, {
         body: chunk,
-        footer: 'Provided by ZenoBot',
+        footer: 'Provided by Zenobyza',
         buttons: [createCtaCopy('📋 Copy Text', text)],
       }, { quoted: msg });
     }
@@ -168,7 +168,7 @@ export async function barcodeCommand(sock, chat, msg, args) {
 
     await sock.sendMessage(chat, {
       image: pngBuffer,
-      caption: `📊 *Barcode (${type.toUpperCase()})*\n\nText: \`${text}\`\n\nProvided by ZenoBot`,
+      caption: `📊 *Barcode (${type.toUpperCase()})*\n\nText: \`${text}\`\n\nProvided by Zenobyza`,
     }, { quoted: msg });
   } catch (e) {
     await sock.sendMessage(chat, { text: `⚠️ barcode failed: ${e.message}` }, { quoted: msg }).catch(() => {});

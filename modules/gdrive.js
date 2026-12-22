@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/gdrive.js
+// Zenobyza · modules/gdrive.js
 //   .gd <drive link>                    download a Google Drive file (shared as "Anyone with the link")
 //   .gd <docs/sheets/slides link> [fmt] export a Google Doc / Sheet / Slides (pdf, docx, xlsx, csv, pptx, txt …)
 //   .gd <folder link>                   list the files of a public folder to pick from (per .replymode)
@@ -52,7 +52,7 @@ async function showFolder(sock, chat, msg, ref) {
   }));
   const more = items.length > shown.length ? `\n_Showing the first ${shown.length} of ${items.length}._` : '';
   const body = `📁 *Google Drive folder* — ${items.length} item${items.length === 1 ? '' : 's'}\n\nChoose one to download:${more}`;
-  await sendInteractive(sock, chat, { body, footer: 'ZenoBot', buttons: [createSingleSelect('Select file', [{ title: 'Files', rows }])] }, { quoted: msg });
+  await sendInteractive(sock, chat, { body, footer: 'Zenobyza', buttons: [createSingleSelect('Select file', [{ title: 'Files', rows }])] }, { quoted: msg });
 }
 
 async function driveJob(sock, chat, msg, ref, format) {
@@ -100,7 +100,7 @@ async function driveJob(sock, chat, msg, ref, format) {
         await sock.sendMessage(chat, { document: src, mimetype: dl.mime, fileName: dl.name }, { quoted: msg });
       }
 
-      await editStatus(sock, chat, status, `✅ *Sent* — ${dl.name} (${MB(bytes)} MB)\n\nProvided by ZenoBot`);
+      await editStatus(sock, chat, status, `✅ *Sent* — ${dl.name} (${MB(bytes)} MB)\n\nProvided by Zenobyza`);
       await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);
     } catch (e) {
       console.error('[gd]', e?.message || e);

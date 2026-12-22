@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/presence.js
+//  Zenobyza · modules/presence.js
 //  Always online + typing + recording + read receipts.
 //  FIX #8: `alwaysOnline` now defaults to FALSE so the
 //  bot honours markOnlineOnConnect:false and stays a
@@ -126,7 +126,7 @@ export async function presenceCommand(sock, chat, msg, args) {
                 `auto typing   · ${s.autoTyping ? 'ON' : 'OFF'}\n` +
                 `auto recording · ${s.autoRecording ? 'ON' : 'OFF'}\n` +
                 `read receipts · ${s.readReceipts ? 'ON' : 'OFF'}\n`,
-            footer: 'Provided by ZenoBot · Select an option below',
+            footer: 'Provided by Zenobyza · Select an option below',
             buttons: [
                 createQuickReply(s.alwaysOnline ? 'Online OFF' : 'Online ON', `${p}presence online ${s.alwaysOnline ? 'off' : 'on'}`),
                 createQuickReply(s.autoTyping ? 'Typing OFF' : 'Typing ON', `${p}presence typing ${s.autoTyping ? 'off' : 'on'}`),

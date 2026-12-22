@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/details.js
+// Zenobyza · modules/details.js
 // .details <command> — Explains how a command works and how to use it
 // .details all — Summarizes details for all commands
 // ─────────────────────────────────────────────
@@ -36,7 +36,7 @@ const BASE_COMMAND_DETAILS = {
   },
   usermanual: {
     title: '📖 User Manual Command',
-    description: 'Fetches and sends the official ZenoBot PDF user manual document.',
+    description: 'Fetches and sends the official Zenobyza PDF user manual document.',
     usage: ['.usermanual'],
   },
   prefix: {
@@ -959,7 +959,7 @@ export async function detailsCommand(sock, chat, msg, args) {
   const query = (args || []).join(' ').toLowerCase().trim();
 
   if (!query || query === 'all') {
-    let listText = `📘 *ZenoBot Detailed Command Guide*\n\n`;
+    let listText = `📘 *Zenobyza Detailed Command Guide*\n\n`;
     listText += `Below are extensive details, usage guidelines, and examples for commands:\n\n`;
 
     const processedKeys = new Set();
@@ -980,7 +980,7 @@ export async function detailsCommand(sock, chat, msg, args) {
       listText += `\n`;
     }
 
-    listText += `Provided by ZenoBot`;
+    listText += `Provided by Zenobyza`;
     return sendWithCta(sock, chat, listText, { quoted: msg });
   }
 
@@ -1002,6 +1002,6 @@ export async function detailsCommand(sock, chat, msg, args) {
     text += `\n📌 *Note:* ${data.notes}\n`;
   }
 
-  text += `\nProvided by ZenoBot`;
+  text += `\nProvided by Zenobyza`;
   return sendWithCta(sock, chat, text, { quoted: msg });
 }

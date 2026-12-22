@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-bot.js
+//  Zenobyza · modules/x-bot.js
 //  Owner-side controls:  ban · unban · banlist · pmblocker · setcmd · delcmd · cmds
 //  cleartmp · clearsession · save · del · shutdown · ison
 // ─────────────────────────────────────────────

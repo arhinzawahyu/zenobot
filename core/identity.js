@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · core/identity.js
+//  Zenobyza · core/identity.js
 //  Owner identification & multi-owner helpers.
 // ─────────────────────────────────────────────
 import fs from 'fs';

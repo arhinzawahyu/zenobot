@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-group.js
+//  Zenobyza · modules/x-group.js
 //  antiword · antitag · antigm · antifake · areact · filter/gfilter/stop/gstop
 //  setgname · admins · link · inactive · common · left · msgs
 //  afk · poll · vote

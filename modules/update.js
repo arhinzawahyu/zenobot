@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/update.js
+//  Zenobyza · modules/update.js
 //  .update — re-fetch bot files from the repo,
 //  keep session/state folders untouched,
 //  auto-install if dependencies changed,
@@ -166,7 +166,7 @@ export async function updateCommand(sock, chat, msg) {
         } else if (/already up to date/i.test(out) && !depsChanged) {
             // Nothing changed. Don't restart — avoid pointless downtime.
             _busy = false;
-            return send('✅ ZenoBot is already up to date. Nothing to restart.');
+            return send('✅ Zenobyza is already up to date. Nothing to restart.');
         }
 
         const isMain = true;   // one shared process: an update restarts every session together

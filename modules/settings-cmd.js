@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/settings-cmd.js
+// Zenobyza · modules/settings-cmd.js
 // .settings — Shows current status of all features & modes
 // ─────────────────────────────────────────────
 import fs from 'fs';
@@ -33,7 +33,7 @@ export async function settingsCommand(sock, chat, msg) {
   const prefix = getPrefix();
   const replyMode = getReplyMode();
 
-  let text = `⚙️ *ZenoBot System Settings & Modes*\n\n`;
+  let text = `⚙️ *Zenobyza System Settings & Modes*\n\n`;
 
   text += `📩 *Offin Mode*\n`;
   text += `• Ambil Status: *${lurkState.download !== false ? 'ON' : 'OFF'}*\n`;
@@ -74,7 +74,7 @@ export async function settingsCommand(sock, chat, msg) {
   text += `• Max download: *${getMaxDownloadMB()} MB* · video up to *${getVideoHeight()}p*\n`;
   text += `• Alerts go to: *+${getOwnerDetails().owner || 'not set'}*\n\n`;
 
-  text += `Provided by ZenoBot`;
+  text += `Provided by Zenobyza`;
 
   return sendWithCta(sock, chat, text, { quoted: msg });
 }

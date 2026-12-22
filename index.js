@@ -9,10 +9,10 @@
 const BOT_NUMBER = '';
 
 // ═══════════════════════════════════════════════
-// 🔑 SESSION ID (optional) — from the ZenoBot session site
-// Paste your Session ID (ZenoBot + 8-10 letters/digits) to connect WITHOUT pairing again.
-// Can also be set as SESSION_ID in .env / panel variables / --session-id=ZenoBot...
-// SESSION_API is the address of the ZenoBot session site; the site's launchers fill it in.
+// 🔑 SESSION ID (optional) — from the Zenobyza session site
+// Paste your Session ID (Zenobyza + 8-10 letters/digits) to connect WITHOUT pairing again.
+// Can also be set as SESSION_ID in .env / panel variables / --session-id=Zenobyza...
+// SESSION_API is the address of the Zenobyza session site; the site's launchers fill it in.
 // ═══════════════════════════════════════════════
 const SESSION_ID = '';
 const SESSION_API = '';
@@ -24,7 +24,7 @@ const SESSION_API = '';
 const BOT_LANGUAGE = 'en';
 
 // ─────────────────────────────────────────────
-// ZenoBot · bootstrap launcher (standalone, zero-dep)
+// Zenobyza · bootstrap launcher (standalone, zero-dep)
 // ─────────────────────────────────────────────
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -85,7 +85,7 @@ function loadEnvFile(file) {
 loadEnvFile(path.join(__dirname, '.env'));
 process.env.BOT_LANGUAGE_DEFAULT = BOT_LANGUAGE;
 
-// ZenoBot: legacy WRAITH_* variables are still accepted as aliases for ZENO_* names.
+// Zenobyza: legacy WRAITH_* variables are still accepted as aliases for ZENO_* names.
 for (const k of Object.keys(process.env)) {
   if (k.startsWith('WRAITH_')) {
     const modern = 'ZENO_' + k.slice(7);
@@ -170,7 +170,7 @@ const veil = () => {
     violet(' · · · · · · · · · · ·')
   );
   console.log(
-    violet(' z e n o b o t')
+    violet(' z e n o b y z a')
   );
   console.log(
     violet(' · · · · · · · · · · ·')
@@ -846,7 +846,7 @@ function ensureWorker(root) {
     ZENO_DATA_DIR: instDir(root, 'main'),
   };
 
-  say(cyan(`starting ZenoBot runtime (heap ${maxOldSpace} MB)`));
+  say(cyan(`starting Zenobyza runtime (heap ${maxOldSpace} MB)`));
   const proc = spawn('node', args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'], env });
   worker = proc;
 
@@ -1085,7 +1085,7 @@ async function wizard(
 
   console.log(
     violet(' │') +
-      ' ZenoBot · pairing wizard ' +
+      ' Zenobyza · pairing wizard ' +
       violet('│')
   );
 
@@ -1245,7 +1245,7 @@ async function restoreFromSessionId(root) {
   process.env.SESSION_ID = cfg.id;
   if (cfg.api) process.env.SESSION_API = cfg.api;
   try {
-    // the real work lives in lib/session-id.js (ZenoBot… ID → download → instances/main/session/auth.db)
+    // the real work lives in lib/session-id.js (Zenobyza… ID → download → instances/main/session/auth.db)
     const { restoreSession } = await import(pathToFileURL(path.join(root, 'lib', 'session-id.js')).href);
     const r = await restoreSession(path.join(instDir(root, 'main'), 'session'), m => say(grey(m)));
     if (r?.already) say(grey('session ID: using the saved login'));
@@ -1364,7 +1364,7 @@ async function restoreFromSessionId(root) {
 
       say(
         grey(
-          '  → set SESSION_ID (from the ZenoBot session site), or BOT_NUMBER at the top of index.js, or use --phone=923001234567'
+          '  → set SESSION_ID (from the Zenobyza session site), or BOT_NUMBER at the top of index.js, or use --phone=923001234567'
         )
       );
 

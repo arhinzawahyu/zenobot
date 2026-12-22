@@ -1,5 +1,5 @@
 // ---------------------------------------------
-//  ZenoBot · modules/x-tdl.js
+//  Zenobyza · modules/x-tdl.js
 //  .tdl — pull files from Telegram into WhatsApp (owner only, your own account).
 //
 //    .tdl <t.me message link> [more links]   download and send the files
@@ -10,7 +10,7 @@
 //    .tdl update                             download / refresh the `tdl` program
 //
 //  Uses the open-source `tdl` program (github.com/iyear/tdl). Nothing is
-//  installed with npm: ZenoBot finds `tdl` on PATH, in TDL_PATH, or downloads
+//  installed with npm: Zenobyza finds `tdl` on PATH, in TDL_PATH, or downloads
 //  the single binary into its data folder. Search is built in (no extra library).
 // ---------------------------------------------
 import fs from 'node:fs';
@@ -180,7 +180,7 @@ export const tdl = safe('tdl', async (sock, chat, msg, args) => {
     if (sub === 'login') {
         const bin = await needTdl();
         const mode = (args[1] || 'qr').toLowerCase() === 'desktop' ? 'desktop' : 'qr';
-        await reply(sock, chat, msg, `🔐 Login started (${mode}). Look at the *terminal/console where ZenoBot runs* and follow it. This waits up to 5 minutes.`);
+        await reply(sock, chat, msg, `🔐 Login started (${mode}). Look at the *terminal/console where Zenobyza runs* and follow it. This waits up to 5 minutes.`);
         await runTdl(bin, ['login', '-T', mode], { timeoutMs: LOGIN_TIMEOUT, inherit: true });
         return reply(sock, chat, msg, '✅ Telegram login finished.');
     }

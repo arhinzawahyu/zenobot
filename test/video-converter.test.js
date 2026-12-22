@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · test/video-converter.test.js
+// Zenobyza · test/video-converter.test.js
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';

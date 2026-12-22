@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · core/vars.js
+// Zenobyza · core/vars.js
 // Persistent per-session variable store (cached).
 // ─────────────────────────────────────────────
 import fs from 'node:fs';

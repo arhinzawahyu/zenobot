@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/prefix.js
+// Zenobyza · modules/prefix.js
 // .prefix        → show current prefix
 // .prefix <sym>  → change prefix
 // .prefix reset  → back to "."
@@ -22,7 +22,7 @@ export async function prefixCommand(sock, chat, msg, args) {
       chat,
       {
         text: [
-          '* ZenoBot · PREFIX*',
+          '* Zenobyza · PREFIX*',
           '',
           `Current prefix: \`${current}\``,
           '',

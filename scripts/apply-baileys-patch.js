@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · scripts/apply-baileys-patch.js
+// Zenobyza · scripts/apply-baileys-patch.js
 // Applies a tiny, reversible fix ONLY to the legacy Baileys 7.0.0-rc.14 build.
 // On Baileys 7.1.x and newer (current: 7.2.x) this script does nothing — the upstream file was rewritten, so the
 // rc.14 replacement must never be copied over it. Kept so old installs can still --revert.

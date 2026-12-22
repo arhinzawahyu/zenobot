@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/x-chatbot.js
+//  Zenobyza · modules/x-chatbot.js
 //  .bot <question>        AI chat that remembers every person (history + name + facts) and knows this bot's manual
 //  .bot ai <gpt|gemini|groq|free|auto>   choose the engine · .bot key <gpt|gemini|groq> <key>   add its API key
 //  .bot auto on|mention|off   the bot answers every message in THIS chat (group or private)
@@ -125,7 +125,7 @@ async function converse({ kind, key, chat, pushName, text, group, isOwner = fals
 // ── .bot ────────────────────────────────────────────────────
 function helpText() {
     const p = P();
-    return `🤖 *ZenoBot AI*\n\n` +
+    return `🤖 *Zenobyza AI*\n\n` +
         `Ask anything: \`${p}bot what is photosynthesis?\`\n` +
         `Ask about the bot: \`${p}bot how do I make a sticker?\`\n` +
         `I remember you (name, things you tell me) — \`${p}bot memory\` shows it, \`${p}bot forget\` deletes it, \`${p}bot reset\` starts a fresh chat.\n\n` +
@@ -155,7 +155,7 @@ async function handleAuto(sock, chat, msg, mode) {
     cfg.auto[chat] = mode === 'mention' ? 'mention' : 'on';
     s.save();
     return reply(sock, chat, msg, mode === 'mention'
-        ? `✅ Auto-reply ON in ${where} — I answer when someone *replies to me*, *tags me* or says *ZenoBot*.\nEvery person gets their own memory. Turn off: \`${P()}bot auto off\``
+        ? `✅ Auto-reply ON in ${where} — I answer when someone *replies to me*, *tags me* or says *Zenobyza*.\nEvery person gets their own memory. Turn off: \`${P()}bot auto off\``
         : `✅ Auto-reply ON in ${where} — I'll answer *every message* here${group ? ' (to each person separately, remembering them)' : ''}.\nQuieter: \`${P()}bot auto mention\` · Off: \`${P()}bot auto off\``);
 }
 
@@ -239,7 +239,7 @@ export const assistant = safe('assistant', async (sock, chat, msg, args) => {
             `• People who use the bot: ${a.on ? 'I reply to every message in private' : 'off'}\n` +
             `• Everybody else in private (\`private\`): ${a.on && a.private ? '🟢 I introduce myself and handle them' : '🔴 ignored'}\n` +
             `• Tell you about important messages (\`notify\`): ${a.notify ? 'on' : 'off'}\n` +
-            `• My name (\`ainame\`): ${a.ainame || 'ZenoBot'}\n• Name I use for you: ${a.name || '_not set_'}\n• Special instructions: ${a.info || '_none_'}\n` +
+            `• My name (\`ainame\`): ${a.ainame || 'Zenobyza'}\n• Name I use for you: ${a.name || '_not set_'}\n• Special instructions: ${a.info || '_none_'}\n` +
             `• Last reply took: ${health.ms ? `${(health.ms / 1000).toFixed(1)}s` : '_no reply yet_'}\n` +
             (health.error ? `• Last AI problem: ${health.error}\n` : '') +
             `\n` +
@@ -274,9 +274,9 @@ export const assistant = safe('assistant', async (sock, chat, msg, args) => {
     }
     if (a0 === 'ainame') {
         const t = args.slice(1).join(' ').replace(/[\n\r*_~`\[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30);
-        if (!t) return reply(sock, chat, msg, `My name is *${a.ainame || 'ZenoBot'}*.\nChange it: \`${p}assistant ainame <new name>\` · Default: \`${p}assistant ainame clear\``);
+        if (!t) return reply(sock, chat, msg, `My name is *${a.ainame || 'Zenobyza'}*.\nChange it: \`${p}assistant ainame <new name>\` · Default: \`${p}assistant ainame clear\``);
         a.ainame = /^(clear|reset|default|off|none)$/i.test(t) ? '' : t; s.save();
-        return reply(sock, chat, msg, `✅ The assistant is now called *${a.ainame || 'ZenoBot'}*.`);
+        return reply(sock, chat, msg, `✅ The assistant is now called *${a.ainame || 'Zenobyza'}*.`);
     }
     if (a0 === 'name') {
         a.name = args.slice(1).join(' ').replace(/[\n\r]/g, ' ').trim().slice(0, 40); s.save();

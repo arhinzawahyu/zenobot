@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · core/status-store.js  (v2)
+// Zenobyza · core/status-store.js  (v2)
 // Captures and indexes incoming WhatsApp status stories (status@broadcast)
 //
 // v2 fixes

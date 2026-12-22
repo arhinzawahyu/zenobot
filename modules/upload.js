@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/upload.js
+// Zenobyza · modules/upload.js
 //   .upload              reply to any file (image / video / audio / document / sticker) — or send one with the
 //                        caption .upload — and get a public link. The host is chosen by size so the file stays
 //                        online as long as possible: Catbox (≤ 200 MB, never expires) → 0x0.st (≤ 512 MB,
@@ -119,7 +119,7 @@ export async function uploadCommand(sock, chat, msg, args) {
       });
 
       await sock.sendMessage(chat, {
-        text: `📤 *Upload complete*\n\n🔗 ${r.url}\n\n📦 ${name} · ${MB(r.size)} MB\n🏠 ${r.host}\n⏳ Kept: ${r.retention}\n\nProvided by ZenoBot`,
+        text: `📤 *Upload complete*\n\n🔗 ${r.url}\n\n📦 ${name} · ${MB(r.size)} MB\n🏠 ${r.host}\n⏳ Kept: ${r.retention}\n\nProvided by Zenobyza`,
       }, { quoted: msg });
       await editStatus(sock, chat, status, `✅ *Uploaded* to ${r.host}`);
       await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);

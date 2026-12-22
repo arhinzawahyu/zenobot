@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  ZenoBot · modules/ping.js
+//  Zenobyza · modules/ping.js
 //  Latency probe + container-aware system vitals.
 //
 //  Reads cgroup v1/v2 directly so CPU% and memory
@@ -404,7 +404,7 @@ export async function romCommand(sock, chat, msg) {
 //  .alive
 // ─────────────────────────────────────────────
 export async function aliveCommand(sock, chat, msg) {
-    return sendWithCta(sock, chat, 'ZenoBot 𝗜𝗦 𝗔𝗟𝗜𝗩𝗘 ✅', { quoted: msg });
+    return sendWithCta(sock, chat, 'Zenobyza 𝗜𝗦 𝗔𝗟𝗜𝗩𝗘 ✅', { quoted: msg });
 }
 
 // ─────────────────────────────────────────────
@@ -422,7 +422,7 @@ export async function restartCommand(sock, chat, msg) {
     if (!msg.key.fromMe && !isOwner(from)) {
         return sock.sendMessage(chat, { text: '⛔ Owner only.' }, { quoted: msg });
     }
-    await sock.sendMessage(chat, { text: '🔄 *Restarting ZenoBot server…*' }, { quoted: msg });
+    await sock.sendMessage(chat, { text: '🔄 *Restarting Zenobyza server…*' }, { quoted: msg });
     setTimeout(() => {
         process.exit(0);
     }, 1000);

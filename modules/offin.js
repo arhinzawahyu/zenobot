@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-// ZenoBot · modules/offin.js
+// Zenobyza · modules/offin.js
 // Menu on/off: ambil status & ambil pesan direct dari orang lain.
 // Pesan direct disimpan diam-diam dan baru dikirim ke owner setelah
 // pengirimnya menghapus pesan (lihat modules/ghost.js).
@@ -62,7 +62,7 @@ export async function offinCommand(sock, chat, msg, args) {
             `_Pesan direct dari orang lain disimpan diam-diam dan baru dikirim setelah pengirimnya menghapus pesan._`;
         return {
             body,
-            footer: 'Provided by ZenoBot — pilih opsi di bawah',
+            footer: 'Provided by Zenobyza — pilih opsi di bawah',
             buttons: [
                 createQuickReply(st.status ? 'Status OFF' : 'Status ON', `${p}offin status ${st.status ? 'off' : 'on'}`),
                 createQuickReply(st.dm ? 'DM OFF' : 'DM ON', `${p}offin dm ${st.dm ? 'off' : 'on'}`),
