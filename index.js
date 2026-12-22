@@ -118,7 +118,7 @@ const HARDCODED_BOT_NUMBER = BOT_NUMBER;
 const CLONE_TIMEOUT = 180_000;
 const INSTALL_TIMEOUT = 300_000;
 const LINK_WAIT_MS = 300_000;
-// 0 = never give up (24/7 mode, set by the Termux launcher)
+// 0 = never give up (24/7 mode, set by the Termux launcher)
 const MAX_RESTARTS = Number(process.env.ZENO_MAX_RESTARTS ?? 10);
 
 const ADD_MODE =
