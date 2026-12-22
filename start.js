@@ -407,7 +407,8 @@ async function ignite(rt) {
       cachedGroupMetadata: async (jid) => rt.groupCache.get(jid),
       markOnlineOnConnect: false,
       generateHighQualityLinkPreview: false,
-      syncFullHistory: false,
+      // opt-in via ZENO_SYNC_FULL_HISTORY=1: full history catch-up after long downtime
+      syncFullHistory: process.env.ZENO_SYNC_FULL_HISTORY === '1',
       shouldSyncHistoryMessage: (m) => m?.syncType !== 2,
       msgRetryCounterCache: rt.retryCache,
       maxMsgRetryCount: 5,

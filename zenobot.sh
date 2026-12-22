@@ -33,6 +33,12 @@ export PATH="$PWD/runtime/bin:$PATH"
 IS_TERMUX=0
 [[ "${PREFIX:-}" == *com.termux* ]] && IS_TERMUX=1
 
+# 24/7 mode: default ON on Termux, opt-in elsewhere (ZENO_247=0 to disable).
+ZENO_247="${ZENO_247:-$IS_TERMUX}"
+[ "$ZENO_247" = "1" ] && export ZENO_MAX_RESTARTS="${ZENO_MAX_RESTARTS:-0}"
+SELF="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
+LOGFILE="$PWD/logs/termux.log"
+
 # Private Node.js 22 (Linux / macOS, no sudo). SHA-256 is verified.
 get_portable_node() {
   local os arch base line sum file sha
@@ -87,19 +93,61 @@ fi
 # 4) keep the phone awake (Termux) ───────────
 have termux-wake-lock && termux-wake-lock
 
-# 5) run + auto-restart ──────────────────────
+# 4b) 24/7: run detached in tmux so closing the session or the app won't kill the bot.
+if [ "$ZENO_247" = "1" ] && have tmux && [ -z "${TMUX:-}" ] && [ -z "${ZENO_NO_TMUX:-}" ]; then
+  mkdir -p logs
+  if tmux has-session -t zenobot 2>/dev/null; then
+    say "ZenoBot is already running in tmux. Attach with: tmux attach -t zenobot"
+    exit 0
+  fi
+  if have tee; then
+    tmux new-session -d -s zenobot "ZENO_NO_TMUX=1 ZENO_247=1 bash '$SELF' 2>&1 | tee -a '$LOGFILE'"
+  else
+    tmux new-session -d -s zenobot "ZENO_NO_TMUX=1 ZENO_247=1 bash '$SELF' >> '$LOGFILE' 2>&1"
+  fi
+  say "24/7 mode: running detached in tmux (keeps running when you close the app)."
+  say "  attach : tmux attach -t zenobot"
+  say "  stop   : tmux send-keys -t zenobot C-c && tmux kill-session -t zenobot"
+  say "  logs   : tail -f $LOGFILE"
+  exit 0
+fi
+
+# 4c) Termux:Boot autostart (one-time, only when the Termux:Boot app is installed)
+if [ "$IS_TERMUX" -eq 1 ] && [ -d "$HOME/.termux/boot" ] && [ ! -f "$HOME/.termux/boot/zenobot.sh" ]; then
+  mkdir -p "$HOME/.termux/boot"
+  printf '%s\n' \
+    '#!/data/data/com.termux/files/usr/bin/sh' \
+    'termux-wake-lock' \
+    'sleep 8' \
+    "bash '$SELF'" > "$HOME/.termux/boot/zenobot.sh"
+  chmod +x "$HOME/.termux/boot/zenobot.sh"
+  say "Termux:Boot ready - the bot starts by itself after a phone restart."
+fi
+
+# 5) run + auto-restart (24/7: never give up, backoff 5s..60s) ──
 FAILS=0
+WAIT=5
 while :; do
+  have termux-wake-lock && termux-wake-lock
   if linked || [ ! -s "$NUMFILE" ]; then ARGS=(); else ARGS=("--phone=$(cat "$NUMFILE")"); fi
   say "Starting ZenoBot… (Ctrl+C to stop)"
   START=$(date +%s)
   node index.js "${ARGS[@]}"
   code=$?
   [ "$code" -eq 0 ] && { say "Stopped."; break; }
-  if [ $(( $(date +%s) - START )) -lt 40 ]; then FAILS=$((FAILS+1)); else FAILS=0; fi
-  if [ "$FAILS" -ge 3 ]; then
-    say "Stopped: the bot failed 3 times in a row. Read the error above, then run: bash zenobot.sh. Need help? Open an issue: https://github.com/arhinzawahyu/zenobot/issues"
-    exit 1
+  UP=$(( $(date +%s) - START ))
+  if [ "$ZENO_247" = "1" ]; then
+    # never give up; double the wait after each crash (5s..60s), reset after 10 min of stability
+    [ "$UP" -ge 600 ] && WAIT=5
+    say "Bot exited (code $code) — 24/7 restart in ${WAIT}s…"
+    sleep "$WAIT"
+    WAIT=$(( WAIT * 2 )); [ "$WAIT" -gt 60 ] && WAIT=60
+  else
+    if [ "$UP" -lt 40 ]; then FAILS=$((FAILS+1)); else FAILS=0; fi
+    if [ "$FAILS" -ge 3 ]; then
+      say "Stopped: the bot failed 3 times in a row. Read the error above, then run: bash zenobot.sh. Need help? Open an issue: https://github.com/arhinzawahyu/zenobot/issues"
+      exit 1
+    fi
+    say "Bot exited (code $code) — restarting in 5 s…"; sleep 5
   fi
-  say "Bot exited (code $code) — restarting in 5 s…"; sleep 5
 done

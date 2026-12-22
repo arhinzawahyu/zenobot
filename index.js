@@ -118,7 +118,8 @@ const HARDCODED_BOT_NUMBER = BOT_NUMBER;
 const CLONE_TIMEOUT = 180_000;
 const INSTALL_TIMEOUT = 300_000;
 const LINK_WAIT_MS = 300_000;
-const MAX_RESTARTS = 10;
+// 0 = never give up (24/7 mode, set by the Termux launcher)
+const MAX_RESTARTS = Number(process.env.ZENO_MAX_RESTARTS ?? 10);
 
 const ADD_MODE =
   process.argv.includes('--add') ||
@@ -880,7 +881,7 @@ function ensureWorker(root) {
     if (signal === 'SIGINT' || signal === 'SIGTERM') return;
 
     workerRestarts++;
-    if (workerRestarts > MAX_RESTARTS) {
+    if (MAX_RESTARTS > 0 && workerRestarts > MAX_RESTARTS) {
       say(red(`runtime exceeded max restarts (${MAX_RESTARTS}) — giving up`));
       return;
     }
