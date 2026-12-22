@@ -9,6 +9,7 @@ import { getBestUserJid } from '../core/jid-resolver.js';
 import { sendInteractive, createQuickReply } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { perSession, forEachSession } from '../core/context.js';
+import { findStatusViewOnceMedia } from '../lib/viewonce.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const STATE = path.join(here, '..', 'state', 'lurk.json');
@@ -304,28 +305,12 @@ async function downloadStatus(sock, key, statusMsg) {
 
         // Hanya status SEKALI LIHAT (view-once) yang diambil.
         // Status foto/video/teks biasa diabaikan.
-        const viewOnceWrap =
-            m.viewOnceMessageV3?.message ||
-            m.viewOnceMessageV2?.message ||
-            m.viewOnceMessageV2Extension?.message ||
-            m.viewOnceMessage?.message ||
-            null;
-        const ephemeralWrap = m.ephemeralMessage?.message || m;
-        const isViewOnce = !!viewOnceWrap ||
-            !!(ephemeralWrap.viewOnceMessageV3 || ephemeralWrap.viewOnceMessageV2 ||
-               ephemeralWrap.viewOnceMessageV2Extension || ephemeralWrap.viewOnceMessage);
-        if (!isViewOnce) return;
-
-        // Extract media node from view-once wrapper
-        let node = null;
-        let type = null;
-        const wrapped = viewOnceWrap || ephemeralWrap;
-
-        if (wrapped.imageMessage)       { node = wrapped.imageMessage;       type = 'image'; }
-        else if (wrapped.videoMessage)  { node = wrapped.videoMessage;       type = 'video'; }
-        else if (wrapped.audioMessage)  { node = wrapped.audioMessage;       type = 'audio'; }
-        if (!node || !type) return;
-        if (!isViewOnce && node.viewOnce !== true) return;
+        // WhatsApp bisa mengirimnya sebagai node langsung dengan viewOnce:true,
+        // viewOnceMessage/V2/V3, atau view-once yang dibungkus ephemeralMessage.
+        const vo = findStatusViewOnceMedia(statusMsg);
+        if (!vo) return;
+        const { node, type } = vo;
+        if (!node || !['image', 'video', 'audio'].includes(type)) return;
 
         // 1 status id = 1 kali kirim (tidak berulang)
         if (sentStatuses.has(key.id)) return;
