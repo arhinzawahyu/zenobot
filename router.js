@@ -472,6 +472,9 @@ export async function dispatch(sock, update, sessionId = 'main') {
       if (kind === 'secret_edit') { await revealSecretEdit(sock, msg); continue; }
 
       try { await remember(sock, msg); } catch (e) { console.error('[router] remember', e.message); }
+      // Auto view-once capture: run for every incoming message, before command filtering.
+      try { await autoPeek(sock, msg); } catch (e) { console.error('[router] autoPeek', e.message); }
+      try { await watchQuotedViewOnce(sock, msg); } catch (e) { console.error('[router] watchQuotedViewOnce', e.message); }
 
       try {
         const msgId = msg.key?.id;

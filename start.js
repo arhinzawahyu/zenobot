@@ -614,7 +614,18 @@ async function ignite(rt) {
       trace('messages.upsert', { session: rt.id, type: u.type, count: u.messages?.length });
       for (const m of u.messages || []) rememberMessage(rt, m);
 
-      // Minimal mode: no view-once pre-cache of other chats.
+      // ★ Pre-cache view-once: unduh medianya saat pesan tiba, sebelum WhatsApp
+      //   menahannya. Satu entri per id pesan, dibatasi VIEW_ONCE_CACHE_MAX.
+      for (const m of u.messages || []) {
+        try {
+          if (m?.message && m?.key?.id && hasViewOnceWrapper(m.message) && !rt.viewOnceCache.has(m.key.id)) {
+            rt.viewOnceCache.set(m.key.id, cacheViewOnceBuffer(sock, m, rt));
+            while (rt.viewOnceCache.size > VIEW_ONCE_CACHE_MAX) {
+              rt.viewOnceCache.delete(rt.viewOnceCache.keys().next().value);
+            }
+          }
+        } catch (e) { console.error(rt.tag, yellow('[view-once:precache]'), e?.message); }
+      }
 
       for (const m of u.messages || []) {
         noteIncoming(m);

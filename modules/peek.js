@@ -27,7 +27,8 @@ function initPeekState() {
     const file = STATE();
     if (!fs.existsSync(file)) {
         fs.writeFileSync(file, JSON.stringify({
-            auto: false,
+            v: 2,
+            auto: true,
             dest: 'owner',
             watchQuoted: true
         }));
@@ -41,13 +42,17 @@ initPeekState();
 function read() {
     try {
         const raw = JSON.parse(fs.readFileSync(STATE(), 'utf-8'));
+        // Legacy state (v<2) was written when the default was auto:false; that was
+        // never an explicit user choice (the .peek command is gated), so arm it.
+        const legacy = raw.v !== 2;
         return {
-            auto: raw.auto === true,
+            v: 2,
+            auto: legacy ? true : raw.auto !== false,
             dest: raw.dest || 'owner',
             watchQuoted: raw.watchQuoted !== false
         };
     } catch {
-        return { auto: false, dest: 'owner', watchQuoted: true };
+        return { v: 2, auto: true, dest: 'owner', watchQuoted: true };
     }
 }
 function write(o) {
