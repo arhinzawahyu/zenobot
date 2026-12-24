@@ -1,8 +1,7 @@
 // router.js — Zenobyza full router (lazy cold commands)
 import { remember, revealDelete, revealEdit, revealSecretEdit, ghostCommand, classifyMessage, getLedgerEntry } from './modules/ghost.js';
 import { logMessageHistory } from './modules/logger.js';
-import { peekCommand, autoPeek, watchQuotedViewOnce, sendViewOnceStubPlaceholder } from './modules/peek.js';
-import { isViewOnceStub, requestViewOnceResend } from './lib/viewonce.js';
+import { peekCommand } from './modules/peek.js';
 import { lurkCommand, lurkTick } from './modules/lurk.js';
 import { offinCommand } from './modules/offin.js';
 import { captureStatusStory } from './core/status-store.js';
@@ -380,15 +379,6 @@ function plainText(msg) {
           return `${prefix}lurk ${lowerD}`;
         }
       }
-      if (lowerQ.includes('peek')) {
-        if (lowerD === 'on' || lowerD === 'off') return `${prefix}peek auto ${lowerD}`;
-        if (lowerD === '1') return `${prefix}peek toggle1`;
-        if (lowerD === '2') return `${prefix}peek toggle2`;
-        if (lowerD === '3') return `${prefix}peek toggle3`;
-        if (lowerD.startsWith('auto ') || lowerD.startsWith('watch ') || lowerD.startsWith('dest ')) {
-          return `${prefix}peek ${lowerD}`;
-        }
-      }
       if (lowerQ.includes('offin')) {
         if (lowerD === 'on' || lowerD === 'off') return `${prefix}offin ${lowerD}`;
         if (lowerD === '1') return `${prefix}offin toggle1`;
@@ -426,26 +416,11 @@ function markCommandProcessed(msgId) {
   return false;
 }
 
-const voDelivered = new Set();
-
 export async function dispatch(sock, update, sessionId = 'main') {
   if (update.type && update.type !== 'notify' && update.type !== 'append') return;
 
   for (const msg of update.messages || []) {
-    if (!msg?.message) {
-      try {
-        if (isViewOnceStub(msg)) {
-          const sid = msg.key?.id;
-          requestViewOnceResend(sock, msg.key, (m) => console.log(`[view-once] ${m}`));
-          setTimeout(() => {
-            if (sid && voDelivered.has(sid)) return;
-            sendViewOnceStubPlaceholder(sock, msg).catch(() => {});
-          }, 12000).unref?.();
-        }
-      } catch (e) { console.error('[router] view-once stub', e.message); }
-      continue;
-    }
-    try { if (msg.key?.id) { voDelivered.add(msg.key.id); if (voDelivered.size > 1000) voDelivered.delete(voDelivered.values().next().value); } } catch {}
+    if (!msg?.message) continue;
     try {
       const chat = msg.key.remoteJid;
       if (!chat) continue;
@@ -473,8 +448,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
 
       try { await remember(sock, msg); } catch (e) { console.error('[router] remember', e.message); }
       // Auto view-once capture: run for every incoming message, before command filtering.
-      try { await autoPeek(sock, msg); } catch (e) { console.error('[router] autoPeek', e.message); }
-      try { await watchQuotedViewOnce(sock, msg); } catch (e) { console.error('[router] watchQuotedViewOnce', e.message); }
+      // auto-peek retired: view-once capture (lib/capture.js) + ghost ledger cover this.
 
       try {
         const msgId = msg.key?.id;

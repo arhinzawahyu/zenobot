@@ -145,12 +145,9 @@ const BASE_COMMAND_DETAILS = {
   },
   peek: {
     title: '👁️ Peek Mode (View-Once Revealer)',
-    description: 'Reveals view-once images, videos, and audio messages in direct chats or from quoted message replies.',
+    description: 'Reveals the view-once or media message you reply to. View-once capture, deleted and edited messages run automatically via capture/ghost.',
     usage: [
-      '.peek — View peek settings',
-      '.peek auto on | off — Toggle automatic view-once capture',
-      '.peek watch on | off — Toggle quoted view-once watcher',
-      '.peek dest <owner | same | both> — Set reveal destination',
+      '.peek — reply to a view-once / media message to reveal it',
     ],
   },
   schedule: {

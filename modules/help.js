@@ -309,11 +309,6 @@ export const REGISTRY = [
     title: 'PEEK',
     commands: [
       c('.peek', true),
-      c('.peek auto on|off', true), 
-      c('.peek watch on|off', true),
-      c('.peek dest owner', true),
-      c('.peek dest same', true),
-      c('.peek dest both', true),
     ],
   },
   {
