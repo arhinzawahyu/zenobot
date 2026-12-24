@@ -14,6 +14,7 @@ import { getPrefix } from '../core/settings.js';
 import { inState, statePath } from '../core/paths.js';
 import { perSession, forEachSession } from '../core/context.js';
 import { findViewOnceMedia, isViewOnceStub, VO_WRAPPERS } from '../lib/viewonce.js';
+import { claimOnce } from '../lib/capture.js';
 
 const STATE = () => inState('peek.json');
 
@@ -471,6 +472,9 @@ export async function autoPeek(sock, msg) {
     }
     if (!vo) return;
 
+    // One delivery per view-once id: skip if capture/peek/stub already sent it.
+    if (!claimOnce(msg.key.id)) return;
+
     const originChat = msg.key.remoteJid;
     const voSender = msg.key.participant || msg.key.remoteJid;
     const prefix = `👁️ *auto-peek · ${vo.type}*`;
@@ -536,6 +540,9 @@ export async function watchQuotedViewOnce(sock, msg) {
     if (!vo) return;
     const isVO = vo.viewOnce !== false && (vo.viewOnce === true || !!extractViewOnce({ message: ctx.quotedMessage }));
 
+    // One delivery per quoted id as well.
+    if (!claimOnce(quotedId)) return;
+
     // Mark BEFORE the async work to avoid races
     seenQuoted.set(quotedId, Date.now());
 
@@ -562,15 +569,10 @@ export async function watchQuotedViewOnce(sock, msg) {
 //  Placeholder for view-once messages whose media never arrived
 //  (empty stub / view_once_unavailable). Sent once per message id.
 // ─────────────────────────────────────────────
-const stubSeen = perSession(() => new Set());
 export async function sendViewOnceStubPlaceholder(sock, msg, settings = read()) {
     try {
         const id = msg.key?.id;
-        if (id) {
-            if (stubSeen.has(id)) return;
-            stubSeen.add(id);
-            if (stubSeen.size > 500) stubSeen.delete(stubSeen.values().next().value);
-        }
+        if (id && !claimOnce(`stub:${id}`)) return;
         const chat = msg.key?.remoteJid;
         if (!chat || chat.endsWith('@newsletter') || chat === 'status@broadcast' || isOwnerChat(chat)) return;
         if (!settings?.auto) return;
