@@ -24,6 +24,7 @@ for (const k of Object.keys(process.env)) {
 import './core/bootstrap-env.js'; // MUST stay first: pins the main data folder for every launch method
 import { DEVICE_BROWSER, checkIdentityDrift } from './core/wa-identity.js';
 import { attachViewOnceFanoutHook, hasViewOnceWrapper, findViewOnceMedia } from './lib/viewonce.js';
+import { captureMedia, noteMediaDelete } from './lib/capture.js';
 import './core/limiter.js';        // CPU/RAM governor — must load before any module that spawns processes
 import makeWASocketRaw, {
   makeCacheableSignalKeyStore,
@@ -628,13 +629,16 @@ async function ignite(rt) {
         } catch (e) { console.error(rt.tag, yellow('[view-once:precache]'), e?.message); }
       }
 
+      // ★ Capture only view-once photo/video (ordinary photos and statuses are never touched).
+      for (const m of u.messages || []) {
+        try { await captureMedia(sock, m, rt); } catch (e) { console.error(rt.tag, yellow('[capture]'), e?.message); }
+      }
+
       for (const m of u.messages || []) {
         noteIncoming(m);
         if (m?.message?.pollUpdateMessage) handlePollMessage(sock, m).catch((e) => console.error('[poll:upsert]', e.message));
       }
-      try {
-        if ((u.messages || []).some(m => m?.key?.remoteJid === 'status@broadcast')) await dispatchStatus(sock, u);
-      } catch (e) { console.error('[dispatchStatus:upsert]', e); }
+      // Status/Story upserts are ignored on purpose — no status is ever captured.
       try { await dispatch(sock, u, rt.id); } catch (e) { console.error('[dispatch]', e?.message || e); }
     });
 
@@ -659,6 +663,7 @@ async function ignite(rt) {
     on('messages.delete', async (deletion) => {
       try {
         if ('keys' in deletion) {
+          try { await noteMediaDelete(sock, deletion.keys); } catch (e) { console.error('[capture:delete]', e?.message); }
           for (const key of deletion.keys || []) {
             await revealDelete(sock, { key, message: { protocolMessage: { type: 0, key } } });
           }
@@ -672,7 +677,8 @@ async function ignite(rt) {
     });
 
     on('status.update', async (st) => {
-      try { await dispatchStatus(sock, st); } catch (e) { console.error('[dispatchStatus:status.update]', e); }
+      // Status/Story capture is permanently disabled: this bot never stores or forwards statuses.
+      return;
     });
   } catch (err) {
     rt.isStarting = false;

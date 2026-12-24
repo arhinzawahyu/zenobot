@@ -6,7 +6,7 @@ import { isOwner, ownerJid, digitsOf } from '../core/identity.js';
 import { vaultPath, vaultMediaName, dropFromVault } from '../core/vault.js';
 import { CONFIG } from '../config.js';
 import { getBestUserJid } from '../core/jid-resolver.js';
-import { extractViewOnce } from './peek.js';
+import { classifyCapture } from '../lib/capture.js';
 import { sendInteractive, createQuickReply } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { inState, statePath } from '../core/paths.js';
@@ -313,38 +313,16 @@ export async function remember(sock, msg) {
     };
 
     try {
-        const vo = extractViewOnce(msg.message);
-        if (vo) {
+        // Media is only stored when it is view-once photo/video.
+        // Ordinary photos/videos/audio/stickers are never saved.
+        const cap = classifyCapture(msg);
+        if (cap) {
             // Simpan diam-diam; baru dikirim ke owner bila pengirim menghapus pesannya.
-            record.media = vo.type;
-            record.text = vo.node.caption || '';
-            const ext = vo.type === 'image' ? 'jpg' : (vo.type === 'video' ? 'mp4' : 'ogg');
+            record.media = cap.type;
+            record.text = cap.node.caption || '';
+            const ext = cap.type === 'image' ? 'jpg' : 'mp4';
             const fp = vaultPath(vaultMediaName(record.from, 'ghost', id, ext));
-            await saveStreamToFile(vo.node, vo.type, fp);
-            record.file = fp;
-        } else if (msg.message?.imageMessage) {
-            record.media = 'image';
-            record.text = msg.message.imageMessage.caption || '';
-            const fp = vaultPath(vaultMediaName(record.from, 'chat', id, 'jpg'));
-            await saveStreamToFile(msg.message.imageMessage, 'image', fp);
-            record.file = fp;
-        } else if (msg.message?.videoMessage) {
-            record.media = 'video';
-            record.text = msg.message.videoMessage.caption || '';
-            const fp = vaultPath(vaultMediaName(record.from, 'chat', id, 'mp4'));
-            await saveStreamToFile(msg.message.videoMessage, 'video', fp);
-            record.file = fp;
-        } else if (msg.message?.audioMessage) {
-            record.media = 'audio';
-            const mime = msg.message.audioMessage.mimetype || '';
-            const ext = mime.includes('ogg') ? 'ogg' : 'mp3';
-            const fp = vaultPath(vaultMediaName(record.from, 'chat', id, ext));
-            await saveStreamToFile(msg.message.audioMessage, 'audio', fp);
-            record.file = fp;
-        } else if (soundSafeSticker(msg.message)) {
-            record.media = 'sticker';
-            const fp = vaultPath(vaultMediaName(record.from, 'chat', id, 'webp'));
-            await saveStreamToFile(soundSafeSticker(msg.message), 'sticker', fp);
+            await saveStreamToFile(cap.node, cap.type, fp);
             record.file = fp;
         } else {
             record.text = bodyText(msg.message);
