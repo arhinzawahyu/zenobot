@@ -22,7 +22,7 @@ import { parseDateTime } from './schedule.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const NSCHED = path.join(here, '..', 'state', 'native-schedule.json');
 const USERNAMES = path.join(here, '..', 'state', 'usernames.json');
-const TZ = CONFIG.timezone || 'Asia/Karachi';
+const TZ = CONFIG.timezone || 'Asia/Jakarta';
 // WhatsApp scheduled time unit. Default ms; set NATIVE_SCHEDULE_UNIT=s if your install expects seconds.
 const UNIT = (process.env.NATIVE_SCHEDULE_UNIT || 'ms').toLowerCase();
 const toWire = (ms) => (UNIT === 's' ? Math.floor(ms / 1000) : ms);

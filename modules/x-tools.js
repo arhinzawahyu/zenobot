@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { reply, safe, argOrQuoted, store, withTmp, ffmpeg, duration } from '../lib/x.js';
 import { userKey } from './x-hooks.js';
+import { CONFIG } from '../config.js';
 import { getPrefix } from '../core/settings.js';
 
 const P = () => getPrefix();
@@ -216,7 +217,7 @@ export const bmi = safe('bmi', async (sock, chat, msg, args) => {
     return reply(sock, chat, msg, `⚖️ BMI *${v.toFixed(1)}* — ${cat}\n${kg.toFixed(1)} kg · ${(m * 100).toFixed(0)} cm\n_A general screening number, not a diagnosis._`);
 });
 
-const TZ_ALIAS = { pakistan: 'Asia/Karachi', karachi: 'Asia/Karachi', lahore: 'Asia/Karachi', islamabad: 'Asia/Karachi', india: 'Asia/Kolkata', delhi: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', uk: 'Europe/London', usa: 'America/New_York', us: 'America/New_York', pst: 'America/Los_Angeles', est: 'America/New_York', uae: 'Asia/Dubai', saudi: 'Asia/Riyadh', makkah: 'Asia/Riyadh', mecca: 'Asia/Riyadh', china: 'Asia/Shanghai', japan: 'Asia/Tokyo', korea: 'Asia/Seoul', germany: 'Europe/Berlin', france: 'Europe/Paris', turkey: 'Europe/Istanbul', egypt: 'Africa/Cairo', nigeria: 'Africa/Lagos', brazil: 'America/Sao_Paulo', australia: 'Australia/Sydney', utc: 'UTC', gmt: 'UTC' };
+const TZ_ALIAS = { indonesia: 'Asia/Jakarta', jakarta: 'Asia/Jakarta', wib: 'Asia/Jakarta', bandung: 'Asia/Jakarta', surabaya: 'Asia/Jakarta', bali: 'Asia/Makassar', wita: 'Asia/Makassar', makassar: 'Asia/Makassar', jayapura: 'Asia/Jayapura', wit: 'Asia/Jayapura', pakistan: 'Asia/Karachi', karachi: 'Asia/Karachi', lahore: 'Asia/Karachi', islamabad: 'Asia/Karachi', india: 'Asia/Kolkata', delhi: 'Asia/Kolkata', mumbai: 'Asia/Kolkata', uk: 'Europe/London', usa: 'America/New_York', us: 'America/New_York', pst: 'America/Los_Angeles', est: 'America/New_York', uae: 'Asia/Dubai', saudi: 'Asia/Riyadh', makkah: 'Asia/Riyadh', mecca: 'Asia/Riyadh', china: 'Asia/Shanghai', japan: 'Asia/Tokyo', korea: 'Asia/Seoul', germany: 'Europe/Berlin', france: 'Europe/Paris', turkey: 'Europe/Istanbul', egypt: 'Africa/Cairo', nigeria: 'Africa/Lagos', brazil: 'America/Sao_Paulo', australia: 'Australia/Sydney', utc: 'UTC', gmt: 'UTC' };
 function findZone(q) {
     const key = q.trim().toLowerCase();
     if (TZ_ALIAS[key]) return TZ_ALIAS[key];
@@ -227,7 +228,7 @@ function findZone(q) {
 }
 export const time = safe('time', async (sock, chat, msg, args) => {
     const q = args.join(' ').trim();
-    const zone = q ? findZone(q) : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
+    const zone = q ? findZone(q) : (CONFIG.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
     if (!zone) return reply(sock, chat, msg, `🕒 I don’t know “${q}”. Try a city (\`${P()}time tokyo\`) or a zone (\`${P()}time Europe/Paris\`).`);
     const now = new Date();
     const f = (opts) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, ...opts }).format(now);

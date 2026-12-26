@@ -118,7 +118,7 @@ export function parseDateTime(tokens) {
   let h24 = hour % 12;
   if (ampm === 'pm') h24 += 12;
 
-  const date = zonedTimeToUtc({ year, month, day, h24, minute }, CONFIG.timezone || 'Asia/Karachi');
+  const date = zonedTimeToUtc({ year, month, day, h24, minute }, CONFIG.timezone || 'Asia/Jakarta');
   if (isNaN(date.getTime())) return { ok: false, error: 'Could not construct a valid date.' };
   if (date.getTime() <= Date.now()) return { ok: false, error: 'That time is in the past. Pick a future date/time.' };
 
@@ -163,7 +163,7 @@ export async function scheduleCommand(sock, chat, msg, args) {
     const lines = [`📅 *pending schedules* · ${schedules.length}`, ''];
     for (const e of schedules.slice(0, 20)) {
       const when = new Date(e.sendAt).toLocaleString('en-GB', {
-        hour12: true, timeZone: CONFIG.timezone || 'Asia/Karachi',
+        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit'
       });
@@ -220,7 +220,7 @@ export async function scheduleCommand(sock, chat, msg, args) {
     write(schedules);
 
     const stamp = dt.date.toLocaleString('en-GB', {
-      hour12: true, timeZone: CONFIG.timezone || 'Asia/Karachi',
+      hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
       day: '2-digit', month: 'short', year: 'numeric',
       hour: '2-digit', minute: '2-digit'
     });
@@ -264,7 +264,7 @@ export async function scheduleCommand(sock, chat, msg, args) {
         `  _.schedule list_ — show pending schedules\n` +
         `  _.schedule cancel <id>_ — cancel one\n\n` +
         `*Target:* phone number · @username · JID · newsletter JID\n` +
-        `*Timezone:* ${CONFIG.timezone || 'Asia/Karachi'}\n\n` +
+        `*Timezone:* ${CONFIG.timezone || 'Asia/Jakarta'}\n\n` +
         `*Examples:*\n` +
         `  _.schedule Hey! 923001234567 25,12,26 10 30 am_\n` +
         `  _.schedule 25,12,26 10 30 am_  (reply to anything)`
@@ -353,7 +353,7 @@ export async function scheduleCommand(sock, chat, msg, args) {
   write(schedules);
 
   const stamp = dt.date.toLocaleString('en-GB', {
-    hour12: true, timeZone: CONFIG.timezone || 'Asia/Karachi',
+    hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
     day: '2-digit', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit'
   });

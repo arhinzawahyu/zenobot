@@ -977,8 +977,8 @@ export async function chatstatsCommand(sock, chat, msg, args) {
             `• messages (in groups) · *${total}*`,
             `• messages (DM with bot) · *${dmTotal}*`,
         ];
-        if (firstSeen) lines.push(`• first seen · ${new Date(firstSeen).toLocaleDateString('en-GB', { timeZone: CONFIG.timezone || 'Asia/Karachi' })}`);
-        if (lastActive) lines.push(`• last active · ${new Date(lastActive).toLocaleString('en-GB', { timeZone: CONFIG.timezone || 'Asia/Karachi' })}`);
+        if (firstSeen) lines.push(`• first seen · ${new Date(firstSeen).toLocaleDateString('en-GB', { timeZone: CONFIG.timezone || 'Asia/Jakarta' })}`);
+        if (lastActive) lines.push(`• last active · ${new Date(lastActive).toLocaleString('en-GB', { timeZone: CONFIG.timezone || 'Asia/Jakarta' })}`);
         if (groupBreakdown.length) {
             lines.push('', '*active in:*');
             for (const g of groupBreakdown.slice(0, 10)) lines.push(`  \`${g.jid.split('@')[0]}\` — ${g.count} msgs`);

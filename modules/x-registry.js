@@ -130,7 +130,7 @@ const TABLE = [
     ['uuid', 'tools', 'uuid', 'all'],
     ['age', 'tools', 'age', 'all'],
     ['bmi', 'tools', 'bmi', 'all'],
-    ['time', 'tools', 'time', 'all'],
+    ['time', 'tools', 'time', 'all', 'jam', 'waktu', 'wib'],
     ['budget', 'tools', 'budget', 'all'],
     ['task', 'tools', 'task', 'all', 'todo'],
     // web (free APIs)

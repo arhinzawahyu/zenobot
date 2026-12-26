@@ -211,7 +211,7 @@ if (DEBUG) console.log(`[admin] target resolved from ${AD().targetSource}: ${AD(
         const fromJid = msg.key.participant || msg.key.remoteJid;
         const when = new Date().toLocaleString('en-GB', {
             hour12: true,
-            timeZone: CONFIG.timezone || 'Asia/Karachi',
+            timeZone: CONFIG.timezone || 'Asia/Jakarta',
             day: '2-digit', month: 'short', year: 'numeric',
             hour: '2-digit', minute: '2-digit'
         });

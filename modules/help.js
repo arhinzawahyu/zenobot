@@ -441,6 +441,7 @@ export const REGISTRY = [
       c('.hd / .enhance'),
       c('.meme "top" | "bottom"'),
       c('.sticker / .s'),
+      c('.sticker <text> [atas|bawah]'),
       c('.sticker [crop|split|mute]'),
       c('.toimg / .tovid'),
       c('.fancy <text>'),
@@ -880,14 +881,15 @@ export async function helpCommand(sock, chat, msg, args) {
 
     const target = (args?.[0] || '').toLowerCase().trim();
 
-    if (!target && getReplyMode() === 'list') {
+    if (target === 'list') {                            // ".menu list" = clickable category list
       try {
         const sentList = await sendListMenu(sock, chat, msg, prefix, isOwnerUser, senderJid, mentions);
         if (sentList) return sentList;
       } catch (e) { try { console.error('[menu:list]', e?.message || e); } catch {} }
     }
 
-    if (!target || target === 'all') {                 // ".help all" = the whole menu (what the "All" row of the list sends)
+    // ".menu" / ".help" with nothing after it shows EVERY command (no category list first).
+    if (!target || target === 'all' || target === 'list') {
       const text = renderAllPlainText(prefix, isOwnerUser, senderJid);
       return await sendMenu(sock, chat, text, msg, mentions);
     }

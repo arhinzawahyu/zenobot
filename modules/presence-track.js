@@ -86,7 +86,7 @@ const lastNotify = perSession(() => new Map());
 const dbg = perSession(() => ({ received: 0, matched: 0, unmatched: 0, lastEventAt: 0, lastUnmatched: '', subOk: 0, subFail: 0, lastError: '' }));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const tz = () => CONFIG.timezone || 'Asia/Karachi';
+const tz = () => CONFIG.timezone || 'Asia/Jakarta';
 const fmt = (ms) => new Date(ms).toLocaleString('en-GB', { timeZone: tz() });
 const fmtT = (ms) => new Date(ms).toLocaleTimeString('en-GB', { timeZone: tz() });
 

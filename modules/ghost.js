@@ -401,7 +401,7 @@ export async function revealDelete(sock, msg) {
 
     const owner = ownerJid();
     const stamp = new Date().toLocaleString('en-GB', {
-        hour12: true, timeZone: 'Asia/Karachi',
+        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit',
     });
@@ -495,7 +495,7 @@ export async function revealEdit(sock, msg) {
     }
 
     const stamp = new Date().toLocaleString('en-GB', {
-        hour12: true, timeZone: 'Asia/Karachi',
+        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit',
     });
@@ -543,7 +543,7 @@ export async function revealSecretEdit(sock, msg) {
     if (bestOriginalSender && digitsOf(bestOriginalSender) === selfNum) return;
 
     const stamp = new Date().toLocaleString('en-GB', {
-        hour12: true, timeZone: 'Asia/Karachi',
+        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
         day: '2-digit', month: 'short', year: 'numeric',
         hour: '2-digit', minute: '2-digit',
     });

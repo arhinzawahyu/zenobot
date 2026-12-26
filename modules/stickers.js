@@ -20,6 +20,8 @@ import { ffmpegPath } from '../lib/ffmpeg-resolver.js';
 import { getTmpDir, cleanFile } from '../lib/ytdlp.js';
 import { inspectWebp, webpToMp4, webpToJpg } from '../lib/webp-anim.js';
 import { soundStickersEnabled, sendSoundSticker, resendSoundSticker, findSoundSticker } from '../lib/sound-sticker.js';
+import { ffmpegHasFilter } from '../lib/x.js';
+import { fileURLToPath } from 'node:url';
 
 const BRAND = 'Provided by Zenobyza';
 const MAX_INPUT_BYTES = 25 * 1024 * 1024;       // stickers never need more (rule: stay far below 100 MB)
@@ -176,8 +178,9 @@ const ANIMATED_TRIES = [
   { fps: 8,  quality: 15, seconds: 5 },
 ];
 
-async function encodeSticker(inputPath, outputPath, { animated, crop }) {
-  const vf = stickerFilter(crop);
+async function encodeSticker(inputPath, outputPath, { animated, crop, extraVf = null }) {
+  const base = stickerFilter(crop);
+  const vf = extraVf ? `${base},${extraVf}` : base;
   if (!animated) {
     for (const q of STATIC_TRIES) {
       await runFfmpeg(['-y', '-v', 'error', '-i', inputPath, '-vf', vf,
@@ -283,6 +286,101 @@ export async function stickerCommand(sock, chat, msg, args = []) {
   } catch (e) {
     console.error('[sticker]', e?.message || e);
     await reply(`⚠️ Sticker creation failed: ${e?.userMessage || 'the media could not be converted'}.`);
+  } finally {
+    for (const f of files) cleanFile(f);
+  }
+}
+
+// ── .sticker <caption> (meme: top | bottom caption burned into the sticker) ──
+const CAPTION_FONT_CANDIDATES = [
+  process.env.ATTP_FONT,
+  '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf',
+  '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+  '/system/fonts/Roboto-Bold.ttf', '/data/data/com.termux/files/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
+  'C:/Windows/Fonts/arialbd.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
+];
+
+function captionFont() {
+  const local = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fonts', 'DejaVuSans-Bold.ttf');
+  return [...CAPTION_FONT_CANDIDATES, local].filter(Boolean)
+    .find((f) => { try { return fs.existsSync(f); } catch { return false; } }) || null;
+}
+
+const ffPath = (p) => p.replace(/\\/g, '/').replace(/:/g, '\\:');
+
+/** Where the caption goes: `atas`/`top` = top, anything else = bottom. */
+function captionPosition(args) {
+  for (const a of String(args.join(' ')).toLowerCase().split(/[|\s]+/).filter(Boolean)) {
+    if (/^(atas|top|up)$/.test(a)) return 'top';
+    if (/^(bawah|bottom|down)$/.test(a)) return 'bottom';
+  }
+  return 'bottom';
+}
+
+/**
+ * `.sticker <text>` — burns the text onto the sticker.
+ * `.sticker bawah|atas <text>` picks the edge. No text → plain sticker (stickerCommand).
+ */
+export async function stickerWithCaption(sock, chat, msg, args = []) {
+  const reply = (text) => sock.sendMessage(chat, { text }, { quoted: msg }).catch(() => {});
+  const files = [];
+  try {
+    const m = unwrap(msg.message) || {};
+    const media = classify(unwrap(contextOf(m)?.quotedMessage)) || classify(m);
+    const words = args.filter((a) => !/^(bawah|atas|top|bottom|up|down)$/i.test(a));
+    const text = words.join(' ').trim().slice(0, 240);
+    if (!media || !text) return await stickerCommand(sock, chat, msg, args);
+
+    const declared = Number(media.node.fileLength || 0);
+    if (declared > MAX_INPUT_BYTES) return await reply('⚠️ That file is too large for a sticker (max 25 MB).');
+    const font = captionFont();
+    if (!font || !(await ffmpegHasFilter('drawtext'))) {
+      return await reply('⚠️ This server\'s FFmpeg has no text renderer or no font installed (set `ATTP_FONT=/path/to/font.ttf`).');
+    }
+    const pos = captionPosition(args);
+    const userCrop = args.some((a) => /^(crop|fill|full)$/i.test(a));
+    const mute = args.some((a) => /^(mute|muted|noaudio|nosound|silent)$/i.test(a));
+
+    await queue.add(async () => {
+      const id = uid();
+      const inputPath = path.join(getTmpDir(), `meme_in_${id}.bin`);
+      const outputPath = path.join(getTmpDir(), `meme_out_${id}.webp`);
+      const txtPath = path.join(getTmpDir(), `meme_txt_${id}.txt`);
+      files.push(inputPath, outputPath, txtPath);
+      await downloadToFile(media.node, media.kind, inputPath);
+
+      const safeText = text.replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/%/g, '%%');
+      fs.writeFileSync(txtPath, safeText, 'utf8');
+      const longest = Math.max(...safeText.split('\n').map((l) => l.length), 1);
+      const lines = safeText.split('\n').length;
+      const fontSize = Math.max(18, Math.min(64, Math.floor(Math.min(470 / (longest * 0.62), 190 / Math.max(1, lines * 1.15)))));
+      const y = pos === 'top' ? '26' : 'h-text_h-26';
+      const draw = `drawtext=fontfile='${ffPath(font)}':textfile='${ffPath(txtPath)}':fontcolor=white:fontsize=${fontSize}` +
+        `:line_spacing=6:x=(w-text_w)/2:y=${y}:borderw=5:bordercolor=black@0.92:shadowx=2:shadowy=2:shadowcolor=black@0.5`;
+
+      let info = { audio: false, duration: null };
+      if (media.animated && !mute) info = await probeMedia(inputPath);
+      const withAudio = info.audio;
+      const crop = userCrop || (withAudio && !args.some((a) => /^split$/i.test(a)));
+
+      const seconds = await encodeSticker(inputPath, outputPath, { animated: media.animated, crop, extraVf: draw });
+      const audioSeconds = info.duration && seconds ? Math.max(1, Math.min(seconds, Math.ceil(info.duration))) : seconds;
+      await sock.sendMessage(chat, { sticker: { url: outputPath }, ...(media.animated ? { isAnimated: true } : {}) }, { quoted: msg });
+
+      if (withAudio) {
+        const audioPath = path.join(getTmpDir(), `meme_aud_${id}.m4a`);
+        files.push(audioPath);
+        try {
+          await extractAudio(inputPath, audioPath, audioSeconds);
+          if (sizeOf(audioPath) > 0) {
+            await sock.sendMessage(chat, { audio: { url: audioPath }, mimetype: 'audio/mp4', ptt: false, ...(audioSeconds ? { seconds: audioSeconds } : {}) }, { quoted: msg });
+          }
+        } catch (e) { console.error('[sticker:caption-audio]', e?.message || e); }
+      }
+    });
+  } catch (e) {
+    console.error('[sticker:caption]', e?.message || e);
+    await reply(`⚠️ Caption sticker failed: ${e?.userMessage || 'the media could not be converted'}.`);
   } finally {
     for (const f of files) cleanFile(f);
   }

@@ -10,7 +10,7 @@ const BASE = {
   codename: "Zenobyza",
   botName: "Zenobyza",
   version: "2.6.0",
-  timezone: "Asia/Karachi",
+  timezone: "Asia/Jakarta",
   memoryTTL: 24 * 60 * 60 * 1000,
   vaultDir: "vault",
   vaultMaxMB: 200,

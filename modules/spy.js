@@ -21,7 +21,7 @@ const DEBUG = process.env.ZENO_DEBUG === '1';
 const FILE = () => inState('spy.json');
 const WATCH_DIR = () => inState('watch');
 const POLL_MS = 30 * 60_000;
-const tz = () => CONFIG.timezone || 'Asia/Karachi';
+const tz = () => CONFIG.timezone || 'Asia/Jakarta';
 const fmt = (ms) => new Date(ms).toLocaleString('en-GB', { timeZone: tz() });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
