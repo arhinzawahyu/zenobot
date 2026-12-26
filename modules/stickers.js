@@ -146,8 +146,12 @@ function contextOf(m) {
 }
 
 async function downloadToFile(node, kind, filePath) {
-  const stream = await downloadContentFromMessage(node, kind);
-  await pipeline(stream, fs.createWriteStream(filePath));
+  try {
+    const stream = await downloadContentFromMessage(node, kind);
+    await pipeline(stream, fs.createWriteStream(filePath));
+  } catch (e) {
+    throw fail(`download failed: ${e?.message || e}`, 'the media could not be downloaded');
+  }
 }
 
 async function downloadToBuffer(node, kind) {
@@ -171,6 +175,13 @@ function stickerFilter(crop) {
   return crop
     ? 'scale=512:512:force_original_aspect_ratio=increase,crop=512:512,format=rgba'
     : 'scale=512:512:force_original_aspect_ratio=decrease,format=rgba,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0x00000000';
+}
+
+/** ffmpeg is required for every conversion; on Termux it must come from `pkg install ffmpeg`. */
+function ffmpegGuard(reply) {
+  if (ffmpegPath) return false;
+  reply('⚠️ ffmpeg is not installed on this device.\nRun `pkg install ffmpeg` (Termux) or `apt install ffmpeg` (server), then restart the bot.'.replace(/\n/g, '\n'));
+  return true;
 }
 
 const STATIC_TRIES = [80, 60, 40, 25];
@@ -220,12 +231,13 @@ export async function stickerCommand(sock, chat, msg, args = []) {
     const media = classify(quoted) || classify(m);
 
     if (!media) {
-      return await reply('🎨 *sticker*\n\nSend or reply to an image, video or GIF with `.sticker` (or `.s`).\nAdd `crop` to fill the whole square: `.sticker crop`\nVideos with sound become ONE sticker that plays the sound. `.sticker split` sends sticker and audio separately, `.sticker mute` drops the audio. Reply `.sticker` to a sound sticker to send it again.');
+      return await reply('🎨 *sticker*\n\n❗ No image/video detected. Send the photo/video together with the caption `.sticker ...`, or reply to one with `.sticker`.\n\nTips: add `crop` to fill the square. Video with sound → one sound sticker (`split` = sticker + audio, `mute` = no audio).');
     }
     const declared = Number(media.node.fileLength || 0);
     if (declared > MAX_INPUT_BYTES) {
       return await reply('⚠️ That file is too large for a sticker (max 25 MB).');
     }
+    if (ffmpegGuard(reply)) return;
     const userCrop = args.some((a) => /^(crop|fill|full)$/i.test(a));
     const fit = args.some((a) => /^(fit|pad)$/i.test(a));
     const mute = args.some((a) => /^(mute|muted|noaudio|nosound|silent)$/i.test(a));
@@ -288,7 +300,7 @@ export async function stickerCommand(sock, chat, msg, args = []) {
     });
   } catch (e) {
     console.error('[sticker]', e?.message || e);
-    await reply(`⚠️ Sticker creation failed: ${e?.userMessage || 'the media could not be converted'}.`);
+    await reply(`⚠️ Sticker creation failed: ${e?.userMessage || e?.message || 'the media could not be converted'}.`);
   } finally {
     for (const f of files) cleanFile(f);
   }
@@ -366,9 +378,12 @@ export async function stickerWithCaption(sock, chat, msg, args = []) {
 
     const declared = Number(media.node.fileLength || 0);
     if (declared > MAX_INPUT_BYTES) return await reply('⚠️ That file is too large for a sticker (max 25 MB).');
+    if (ffmpegGuard(reply)) return;
     const font = captionFont();
-    if (!font || !(await ffmpegHasFilter('drawtext'))) {
-      return await reply('⚠️ This server\'s FFmpeg has no text renderer or no font installed (set `ATTP_FONT=/path/to/font.ttf`).');
+    let hasDraw = false;
+    try { hasDraw = await ffmpegHasFilter('drawtext'); } catch {}
+    if (!font || !hasDraw) {
+      return await reply(`⚠️ Cannot burn text on stickers: ${!font ? 'no font found (set `ATTP_FONT=/path/to/font.ttf`)' : 'ffmpeg has no drawtext filter (run `pkg install ffmpeg` on Termux)'}.`);
     }
     const userCrop = args.some((a) => /^(crop|fill|full)$/i.test(a));
     const mute = args.some((a) => /^(mute|muted|noaudio|nosound|silent)$/i.test(a));
@@ -415,7 +430,7 @@ export async function stickerWithCaption(sock, chat, msg, args = []) {
     });
   } catch (e) {
     console.error('[sticker:caption]', e?.message || e);
-    await reply(`⚠️ Caption sticker failed: ${e?.userMessage || 'the media could not be converted'}.`);
+    await reply(`⚠️ Caption sticker failed: ${e?.userMessage || e?.message || 'the media could not be converted'}.`);
   } finally {
     for (const f of files) cleanFile(f);
   }
