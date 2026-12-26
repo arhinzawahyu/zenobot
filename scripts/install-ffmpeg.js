@@ -47,9 +47,11 @@ const isTermux = (() => {
 })();
 
 function run(cmd, args, opts = {}) {
-  const r = spawnSync(cmd, args, { stdio: 'inherit', timeout: 10 * 60_000, env: { ...process.env, DEBIAN_FRONTEND: 'noninteractive' }, ...opts });
+  const r = spawnSync(cmd, args, { stdio: 'inherit', timeout: 15 * 60_000, env: { ...process.env, DEBIAN_FRONTEND: 'noninteractive' }, ...opts });
   return r.status === 0;
 }
+
+const CONF = '-o', CONFVAL = 'Dpkg::Options::=--force-confnew';   // never stop for conffile prompts (tmux has no tty)
 
 function main() {
   if (process.env.ZENO_NO_FFINSTALL === '1') return say('disabled (ZENO_NO_FFINSTALL=1) — skipped.');
@@ -62,25 +64,27 @@ function main() {
     // upgrades / mixed mirrors) → a full pkg upgrade fixes the dependency tree.
     const lib = missingSharedLib();
     if (lib && !process.env.ZENO_NO_PKGUPGRADE) {
-      say(`ffmpeg exists but is broken (missing ${lib}) → pkg upgrade -y …`);
-      ok = run('pkg', ['upgrade', '-y']) && ffmpegWorks();
+      say(`ffmpeg exists but is broken (missing ${lib}) → repairing dpkg state and upgrading…`);
+      if (!run('dpkg', ['--configure', '-a', '--force-confnew'])) say('dpkg --configure reported issues — continuing with the upgrade anyway…');
+      ok = run('pkg', ['upgrade', '-y', CONF, CONFVAL]) && ffmpegWorks();
       if (!ok) return say(`⚠️ still broken after upgrade. Run in Termux: pkg upgrade -y  (then restart the bot). If it persists, remove the duplicated repo in /etc/apt/sources.list.d/ (hope2333-*.list).`);
       say('✅ ffmpeg fixed by pkg upgrade.');
       return finish();
     }
     say('Termux detected → pkg install -y ffmpeg (ffprobe ships inside it)');
-    ok = run('pkg', ['install', '-y', 'ffmpeg']) && ffmpegWorks();
+    ok = run('pkg', ['install', '-y', 'ffmpeg', CONF, CONFVAL]) && ffmpegWorks();
     if (!ok) {
       const lib2 = missingSharedLib();
       if (lib2 && !process.env.ZENO_NO_PKGUPGRADE) {
-        say(`installed, but missing ${lib2} → pkg upgrade -y …`);
-        ok = run('pkg', ['upgrade', '-y']) && ffmpegWorks();
+        say(`installed, but missing ${lib2} → repairing dpkg state and upgrading…`);
+        run('dpkg', ['--configure', '-a', '--force-confnew']);
+        ok = run('pkg', ['upgrade', '-y', CONF, CONFVAL]) && ffmpegWorks();
       }
     }
   } else {
     if (process.platform === 'linux' && (typeof process.getuid !== 'function' || process.getuid() === 0)) {
       say('Linux root → apt-get install -y ffmpeg');
-      ok = run('apt-get', ['update']) && run('apt-get', ['install', '-y', 'ffmpeg']) && ffmpegWorks();
+      ok = run('apt-get', ['update']) && run('apt-get', ['install', '-y', CONF, CONFVAL, 'ffmpeg']) && ffmpegWorks();
       if (!ok) say('apt install failed — trying the npm static build instead…');
     }
     if (!ok) {
@@ -92,7 +96,7 @@ function main() {
   }
 
   if (!ok) {
-    return say('⚠️ ffmpeg could not be installed automatically. Install it manually (`pkg install ffmpeg -y` on Termux), then restart the bot — every boot retries automatically.');
+    return say('⚠️ ffmpeg could not be installed automatically. Install it manually: `pkg upgrade -y -o Dpkg::Options::=--force-confnew` (Termux), then restart the bot — every boot retries automatically.');
   }
 
   return finish();
