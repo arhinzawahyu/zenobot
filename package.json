@@ -35,9 +35,9 @@
   "type": "module",
   "main": "start.js",
   "scripts": {
-    "postinstall": "node scripts/apply-baileys-patch.js && node scripts/apply-pairing-patch.js",
+    "postinstall": "node scripts/apply-baileys-patch.js && node scripts/apply-pairing-patch.js && node scripts/install-ffmpeg.js",
     "patch": "node scripts/apply-baileys-patch.js && node scripts/apply-pairing-patch.js",
-    "prestart": "node scripts/apply-baileys-patch.js && node scripts/apply-pairing-patch.js",
+    "prestart": "node scripts/apply-baileys-patch.js && node scripts/apply-pairing-patch.js && node scripts/install-ffmpeg.js",
     "start": "node --disable-warning=ExperimentalWarning --preserve-symlinks --preserve-symlinks-main start.js",
     "check:baileys": "node scripts/check-baileys-exports.js",
     "pm2:start": "pm2 start ecosystem.config.cjs",
