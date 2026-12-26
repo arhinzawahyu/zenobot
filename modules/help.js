@@ -882,17 +882,17 @@ export async function helpCommand(sock, chat, msg /* args diabaikan */) {
     const { time } = clockParts();
 
     const box = [
-      '      【 🤖 Zenobyza 🤖 】',
+      '      〘 ᴢᴇɴᴏʙʏᴢᴀ 〙',
       '┌─────────────────┈⚝',
-      `│ 👤 ${toSmallCaps('User')}: @${who}`,
-      `│ 👁️ ${toSmallCaps('Autoview')}: ${autoViewEnabled() ? 'ON' : 'OFF'}`,
-      `│ ⏳ ${toSmallCaps('Runtime')}: ${uptimeText()}`,
-      `│ 🔰 ${toSmallCaps('Prefix')}: ${getPrefixes().join(' / ')}`,
-      `│ 🕒 ${toSmallCaps('WIB')}: ${time}`,
+      `│ ${toSmallCaps('user')} · @${who}`,
+      `│ ${toSmallCaps('autoview')} · ${autoViewEnabled() ? 'ON' : 'OFF'}`,
+      `│ ${toSmallCaps('runtime')} · ${uptimeText()}`,
+      `│ ${toSmallCaps('prefix')} · ${getPrefixes().join(' / ')}`,
+      `│ ${toSmallCaps('wib')} · ${time}`,
       '└─────────────────┈⚝',
       '┌─────────────────┈⚝',
-      `│ ◈ .sticker — kirim/reply foto atau video (dengan/tanpa caption) → stiker`,
-      `│ ◈ .sticker teks bawah|teks atas → stiker meme`,
+      '│ · .sticker — kirim/reply foto/video (dengan/tanpa caption) → stiker',
+      '│ · .sticker teks bawah|teks atas → stiker meme',
       '└─────────────────┈⚝',
     ].join('\n');
 
