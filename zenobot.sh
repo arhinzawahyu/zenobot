@@ -63,8 +63,10 @@ get_portable_node() {
 if [ "$IS_TERMUX" -eq 1 ]; then
   if ! node_ok || ! have ffmpeg || ! have curl || ! have tar; then
     say "Installing Node.js, ffmpeg and curl (Termux)…"
-    pkg update -y && pkg install -y nodejs-lts ffmpeg curl tar tmux
+    pkg update -y || say "pkg update failed (mirror/internet) — trying the install anyway…"
+    pkg install -y nodejs-lts ffmpeg curl tar tmux
   fi
+  have ffmpeg || say "⚠️ ffmpeg is still missing. Run in Termux: pkg install ffmpeg -y  (then restart the bot)"
 elif ! node_ok; then
   get_portable_node || exit 1
 fi
