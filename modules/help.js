@@ -11,6 +11,7 @@ import { readJson } from '../core/state-io.js';
 import { CONFIG } from '../config.js';
 import { ramSummary, uptimeText, platformParts, botVersion } from '../lib/sysinfo.js';
 import { inState } from '../core/paths.js';
+import { autoViewEnabled } from '../lib/capture.js';
 
 const MENU_IMAGE = String(process.env.ZENO_MENU_IMAGE || '').trim();
 // .imenu on      (default) → ONE message: banner image, whole menu as its caption
@@ -870,65 +871,35 @@ async function sendListMenu(sock, chat, msg, prefix, isOwnerUser, senderJid = ''
   return sendInteractive(sock, chat, { body, footer: 'Zenobyza', buttons, mentions, ...(image ? { image } : {}) }, { quoted });
 }
 
-export async function helpCommand(sock, chat, msg, args) {
+// ── Menu — minimal, exactly the live essentials ──────────────────────────────
+// Yang ditampilkan: status autoview (sekali lihat otomatis), runtime, prefix,
+// waktu WIB, dan cara pakai .sticker. Tidak ada daftar command panjang.
+export async function helpCommand(sock, chat, msg /* args diabaikan */) {
   try {
     const from = msg.key.participant || msg.key.remoteJid;
-    const isOwnerUser = msg.key.fromMe || isOwner(from);
-    const prefix = getPrefix();
-    // who gets the @mention in the menu header
     const senderJid = msg.key.fromMe ? (sock.user?.id || from) : from;
-    const mentions = [String(senderJid).replace(/:\d+(?=@)/, '')];
+    const who = String(senderJid || '').replace(/:\d+(?=@)/, '').split('@')[0].split(':')[0] || 'user';
+    const { time } = clockParts();
 
-    const target = (args?.[0] || '').toLowerCase().trim();
+    const box = [
+      '      【 🤖 Zenobyza 🤖 】',
+      '┌─────────────────┈⚝',
+      `│ 👤 ${toSmallCaps('User')}: @${who}`,
+      `│ 👁️ ${toSmallCaps('Autoview')}: ${autoViewEnabled() ? 'ON' : 'OFF'}`,
+      `│ ⏳ ${toSmallCaps('Runtime')}: ${uptimeText()}`,
+      `│ 🔰 ${toSmallCaps('Prefix')}: ${getPrefixes().join(' / ')}`,
+      `│ 🕒 ${toSmallCaps('WIB')}: ${time}`,
+      '└─────────────────┈⚝',
+      '┌─────────────────┈⚝',
+      `│ ◈ .sticker — kirim/reply foto atau video (dengan/tanpa caption) → stiker`,
+      `│ ◈ .sticker teks bawah|teks atas → stiker meme`,
+      '└─────────────────┈⚝',
+    ].join('\n');
 
-    if (target === 'list') {                            // ".menu list" = clickable category list
-      try {
-        const sentList = await sendListMenu(sock, chat, msg, prefix, isOwnerUser, senderJid, mentions);
-        if (sentList) return sentList;
-      } catch (e) { try { console.error('[menu:list]', e?.message || e); } catch {} }
-    }
-
-    // ".menu" / ".help" with nothing after it shows EVERY command (no category list first).
-    if (!target || target === 'all' || target === 'list') {
-      const text = renderAllPlainText(prefix, isOwnerUser, senderJid);
-      return await sendMenu(sock, chat, text, msg, mentions);
-    }
-
-    const group = findGroup(target);
-
-    if (!group) {
-      const avail = visibleRegistry(isOwnerUser)
-        .map((g) => `• ${g.id}`)
-        .join(' · ');
-      return await sendWithCta(
-        sock,
-        chat,
-        `❓ Unknown menu category: *${target}*\n\nAvailable categories:\n${avail}`,
-        { quoted: msg }
-      );
-    }
-
-    const box = renderCategoryBox(group, prefix, isOwnerUser);
-
-    if (!box) {
-      return await sendWithCta(
-        sock,
-        chat,
-        `🔒 Category *${group.title}* is owner-only.`,
-        { quoted: msg }
-      );
-    }
-
-    const text = [renderHeaderBox(prefix, isOwnerUser, senderJid), box].join('\n');
-
-    return await sendMenu(sock, chat, text, msg, mentions);
+    return await sock.sendMessage(chat, { text: box, mentions: [String(senderJid).replace(/:\d+(?=@)/, '')] }, { quoted: msg });
   } catch (e) {
     try {
-      await sock.sendMessage(
-        chat,
-        { text: `⚠️ help failed: ${e.message}`, contextInfo: newsletterContext() },
-        { quoted: msg }
-      );
+      await sock.sendMessage(chat, { text: `⚠️ menu failed: ${e.message}` }, { quoted: msg });
     } catch {}
   }
 }
