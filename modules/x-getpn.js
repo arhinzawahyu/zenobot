@@ -11,6 +11,7 @@ import {
     stripDevice, jidType, getCachedPnForLid, cacheLidPnMapping,
 } from '../core/jid-resolver.js';
 import { getPrefix } from '../core/settings.js';
+import { CONFIG } from '../config.js';
 
 const P = () => getPrefix();
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -218,7 +219,7 @@ export const getpn = safe('getpn', async (sock, chat, msg, args) => {
     if (pn) {
         let groupName = '';
         try { groupName = (await sock.groupMetadata(chat)).subject; } catch {}
-        const when = new Date().toLocaleString('en-GB', { hour12: true });
+        const when = new Date().toLocaleString('en-GB', { hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta' });
         const lines = [
             '📱 *getpn result*',
             '',

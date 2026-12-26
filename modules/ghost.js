@@ -1,178 +1,39 @@
+// ─────────────────────────────────────────────
+// Zenobyza · modules/ghost.js
+// Anti-delete / anti-edit watcher (one feature module).
+//   .ghost                 status
+//   .ghost on|off          arm / disarm anti-delete
+//   .ghost edit on|off     arm / disarm anti-edit
+//
+// State lives in core/ledger.js (message capture + storage) and
+// core/wa-protocol.js (envelope parsing). This file only holds the
+// policy: what to reveal, to whom, and when.
+// ─────────────────────────────────────────────
 import fs from 'fs';
-import { pipeline } from 'stream/promises';
-import { downloadContentFromMessage, proto } from '@whiskeysockets/baileys';
 
 import { isOwner, ownerJid, digitsOf } from '../core/identity.js';
-import { vaultPath, vaultMediaName, dropFromVault } from '../core/vault.js';
 import { CONFIG } from '../config.js';
 import { getBestUserJid } from '../core/jid-resolver.js';
-import { classifyCapture } from '../lib/capture.js';
 import { sendInteractive, createQuickReply } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { inState, statePath } from '../core/paths.js';
-import { sessionLocal, perSession, forEachSession } from '../core/context.js';
+import { perSession } from '../core/context.js';
 import { offinDmEnabled } from './offin.js';
+import { unwrapProtocol, bodyText } from '../core/wa-protocol.js';
+import {
+    remember as captureMessage,
+    getLedgerEntry,
+    updateLedgerEntry,
+    deleteLedgerEntry,
+    setGroupCaptureArmed,
+    LEDGER_MAX,
+    MEDIA_QUEUE_MAX,
+    ledgerSize,
+    mediaQueueSize,
+} from '../core/ledger.js';
 
 const STATE = () => inState('ghost.json');
-const LEDGER_FILE = () => inState('ghost-G().ledger.json');
-
 const DEBUG = process.env.ZENO_DEBUG === '1';
-const MAX_STORAGE_MEDIA_BYTES = 30 * 1024 * 1024; // 30 MB per file
-const LEDGER_MAX = 400;      // max text entries
-const MEDIA_QUEUE_MAX = 20;  // max media files on disk (FIFO)
-
-// ─────────────────────────────────────────────
-//  Persistent ledger + media FIFO queue (one per session)
-// ─────────────────────────────────────────────
-const G = sessionLocal(() => {   // loaded from disk the first time a session needs it
-    const st = { ledger: new Map(), mediaQueue: [], saveTimer: null };
-    loadLedger(st);
-    return st;
-});
-
-function enqueueMedia(id, file) {
-    if (!id || !file) return;
-    // De-dup: if this id somehow already has a queue entry, drop the old file first
-    const prior = G().mediaQueue.findIndex(x => x.id === id);
-    if (prior !== -1) {
-        try { dropFromVault(G().mediaQueue[prior].file); } catch {}
-        G().mediaQueue.splice(prior, 1);
-    }
-    G().mediaQueue.push({ id, file });
-    while (G().mediaQueue.length > MEDIA_QUEUE_MAX) {
-        const old = G().mediaQueue.shift();
-        try { dropFromVault(old.file); } catch {}
-        const rec = G().ledger.get(old.id);
-        if (rec && rec.file === old.file) {
-            rec.file = null;  // keep text, drop attachment
-            G().ledger.set(old.id, rec);
-        }
-        if (DEBUG) console.log(`[ghost] media cap: evicted file for ${old.id}`);
-    }
-}
-
-function removeFromQueue(id) {
-    const qi = G().mediaQueue.findIndex(x => x.id === id);
-    if (qi !== -1) G().mediaQueue.splice(qi, 1);
-}
-
-function loadLedger(st) {
-    try {
-        const file = LEDGER_FILE();
-        if (!fs.existsSync(file)) return;
-        const raw = JSON.parse(fs.readFileSync(file, 'utf-8'));
-        const cutoff = Date.now() - CONFIG.memoryTTL;
-        for (const [id, rec] of Object.entries(raw)) {
-            if (rec?.at >= cutoff) st.ledger.set(id, rec);
-        }
-        // Rebuild queue oldest→newest, enforce cap
-        const withMedia = [...ledger.entries()].filter(([, r]) => r.file).sort((a, b) => a[1].at - b[1].at);
-        const overflow = Math.max(0, withMedia.length - MEDIA_QUEUE_MAX);
-        for (let i = 0; i < overflow; i++) {
-            const [, r] = withMedia[i];
-            dropFromVault(r.file);
-            r.file = null;
-        }
-        for (let i = overflow; i < withMedia.length; i++) {
-            const [id, r] = withMedia[i];
-            st.mediaQueue.push({ id, file: r.file });
-        }
-        if (DEBUG) console.log(`[ghost] loaded ${st.ledger.size} entries, ${st.mediaQueue.length} media tracked`);
-    } catch (e) {
-        if (DEBUG) console.log('[ghost] st.ledger load failed:', e.message);
-    }
-}
-
-function scheduleSave() {
-    if (G().saveTimer) return;
-    G().saveTimer = setTimeout(() => {
-        G().saveTimer = null;
-        try {
-            statePath();
-            const obj = Object.fromEntries(G().ledger);
-            fs.writeFileSync(LEDGER_FILE(), JSON.stringify(obj));
-        } catch (e) {
-            if (DEBUG) console.log('[ghost] G().ledger save failed:', e.message);
-        }
-    }, 3000);
-}
-
-
-export function getLedgerEntry(id) {
-    if (!id) return null;
-    return G().ledger.get(id) || null;
-}
-
-// ─────────────────────────────────────────────
-//  Protocol constants
-// ─────────────────────────────────────────────
-const TYPE_REVOKE       = proto.Message.ProtocolMessage.Type.REVOKE;
-const TYPE_MESSAGE_EDIT = proto.Message.ProtocolMessage.Type.MESSAGE_EDIT;
-
-const WRAPPER_KEYS = [
-    'ephemeralMessage','viewOnceMessage','viewOnceMessageV2',
-    'viewOnceMessageV2Extension','viewOnceMessageV3','viewOnceMessageV3Extension','documentWithCaptionMessage','associatedChildMessage','audioStickerMessage',
-];
-
-export function unwrapProtocol(msg) {
-    if (!msg) return { pm: null, host: msg };
-    let cur = msg.message;
-    const seen = new Set();
-    let depth = 0;
-    while (cur && typeof cur === 'object' && depth < 6) {
-        depth++;
-        if (seen.has(cur)) break;
-        seen.add(cur);
-        if (cur.protocolMessage) return { pm: cur.protocolMessage, host: msg };
-        let descended = false;
-        for (const key of WRAPPER_KEYS) {
-            const node = cur[key];
-            if (!node) continue;
-            if (node.protocolMessage) return { pm: node.protocolMessage, host: msg };
-            if (node.message) { cur = node.message; descended = true; break; }
-        }
-        if (!descended) break;
-    }
-    return { pm: null, host: msg };
-}
-
-const soundSafeSticker = (m) => m?.stickerMessage || m?.audioStickerMessage?.message?.stickerMessage || null;
-
-// every poll version, including V6 (end time / hidden voters)
-const pollText = (m) => {
-    const p = m.pollCreationMessage || m.pollCreationMessageV2 || m.pollCreationMessageV3
-        || m.pollCreationMessageV5 || m.pollCreationMessageV6?.message?.pollCreationMessage || m.pollCreationMessageV6;
-    return p?.name ? `📊 Poll: ${p.name}\n${(p.options || []).map((o) => `• ${o.optionName}`).join('\n')}` : '';
-};
-
-export function bodyText(m) {
-    if (!m) return '';
-    const poll = pollText(m);
-    if (poll) return poll;
-    if (m.message && !m.conversation && !m.extendedTextMessage && !m.imageMessage && !m.videoMessage && !m.documentMessage) {
-        return bodyText(m.message);
-    }
-    return (m.conversation || m.extendedTextMessage?.text || m.imageMessage?.caption ||
-            m.videoMessage?.caption || m.documentMessage?.caption || m.audioMessage?.caption || '').trim();
-}
-
-export function classifyMessage(msg) {
-    if (!msg?.message) return null;
-    const { pm } = unwrapProtocol(msg);
-    if (pm) {
-        const t = pm.type;
-        if (t === TYPE_REVOKE || t === 'REVOKE' || t === 0) return 'revoke';
-        if (t === TYPE_MESSAGE_EDIT || t === 'MESSAGE_EDIT' || t === 14) return 'edit';
-    }
-    if (msg.message?.editedMessage) return 'edit';
-    const sem = msg.message?.secretEncryptedMessage;
-    if (sem) {
-        const t = sem.secretEncType;
-        if (t === 2 || t === 'MESSAGE_EDIT') return 'secret_edit';
-        if (t === 1 || t === 'EVENT_EDIT') return 'secret_edit';
-    }
-    return null;
-}
 
 // ─────────────────────────────────────────────
 //  State
@@ -187,11 +48,14 @@ function write(o) {
     try { statePath(); fs.writeFileSync(STATE(), JSON.stringify(o, null, 2)); } catch {}
 }
 
-async function saveStreamToFile(node, kind, filePath) {
-    const stream = await downloadContentFromMessage(node, kind);
-    const writeStream = fs.createWriteStream(filePath);
-    await pipeline(stream, writeStream);
-}
+// The ledger keeps group messages only while anti-delete or anti-edit is armed.
+setGroupCaptureArmed(() => { const s = read(); return s.on || s.edit; });
+
+const stampNow = () => new Date().toLocaleString('en-GB', {
+    hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+});
 
 // ─────────────────────────────────────────────
 //  .ghost command
@@ -206,11 +70,11 @@ export async function ghostCommand(sock, chat, msg, args) {
     let a1 = (args?.[1] || '').toLowerCase();
     const p = getPrefix();
 
-    const statusBody = (prefix = '') =>
-        `${prefix}antidelete · ${s.on ? 'ON' : 'OFF'}\n` +
+    const statusBody = () =>
+        `antidelete · ${s.on ? 'ON' : 'OFF'}\n` +
         `antiedit   · ${s.edit ? 'ON' : 'OFF'}\n` +
-        `G().ledger     · ${G().ledger.size}/${LEDGER_MAX}\n` +
-        `media      · ${G().mediaQueue.length}/${MEDIA_QUEUE_MAX} files\n`;
+        `ledger     · ${ledgerSize()}/${LEDGER_MAX}\n` +
+        `media      · ${mediaQueueSize()}/${MEDIA_QUEUE_MAX} files\n`;
 
     const buttons = () => [
         createQuickReply(s.on ? 'Antidelete OFF' : 'Antidelete ON', `${p}ghost ${s.on ? 'off' : 'on'}`),
@@ -272,87 +136,18 @@ export async function ghostCommand(sock, chat, msg, args) {
     return sock.sendMessage(chat, { text: '👻 unknown option.' }, { quoted: msg });
 }
 
-// ─────────────────────────────────────────────
-//  REMEMBER
-// ─────────────────────────────────────────────
-function isDirectChat(msg) {
-    const chat = msg.key?.remoteJid || '';
-    return chat.endsWith('@s.whatsapp.net') || chat.endsWith('@lid');
+function ledgerCount() {
+    try { return ledgerSize(); } catch { return 0; }
 }
 
+
+// ─────────────────────────────────────────────
+//  REMEMBER — capture through the shared ledger
+// ─────────────────────────────────────────────
 export async function remember(sock, msg) {
-    if (msg.key?.fromMe) return;
-    const s = read();
-    const isDm = isDirectChat(msg);
-    const dmCapture = isDm && offinDmEnabled();
-    if (!s.on && !s.edit && !dmCapture) return;
-    // DM hanya disimpan bila offin dm ON (atau antiedit aktif untuk mendeteksi edit)
-    if (isDm && !dmCapture && !s.edit) return;
-    // chat grup hanya disimpan bila ghost antidelete/antiedit aktif
-    if (!isDm && !s.on && !s.edit) return;
-
-    const chat = msg.key?.remoteJid;
-    const sender = msg.key?.participant || chat;
-    if (chat === 'status@broadcast') return; // status ditangani modul lurk (sekali lihat saja)
-    if (chat?.endsWith('@newsletter') || sender?.endsWith('@newsletter')) return;
-
-    const id = msg.key?.id;
-    if (!id) return;
-    if (msg.message?.protocolMessage) return;
-    if (msg.message?.secretEncryptedMessage) return;
-    if (msg.message?.editedMessage) return;
-
-    const rawFrom = msg.key.participant || msg.key.remoteJid;
-    const groupJid = msg.key.remoteJid?.endsWith('@g.us') ? msg.key.remoteJid : null;
-    const bestFrom = await getBestUserJid(rawFrom, sock, groupJid);
-
-    const record = {
-        from: bestFrom,
-        scope: groupJid,
-        text: '', media: null, file: null, at: Date.now(),
-    };
-
-    try {
-        // Media is only stored when it is view-once photo/video.
-        // Ordinary photos/videos/audio/stickers are never saved.
-        const cap = classifyCapture(msg);
-        if (cap) {
-            // Simpan diam-diam; baru dikirim ke owner bila pengirim menghapus pesannya.
-            record.media = cap.type;
-            record.text = cap.node.caption || '';
-            const ext = cap.type === 'image' ? 'jpg' : 'mp4';
-            const fp = vaultPath(vaultMediaName(record.from, 'ghost', id, ext));
-            await saveStreamToFile(cap.node, cap.type, fp);
-            record.file = fp;
-        } else {
-            record.text = bodyText(msg.message);
-        }
-
-        if (record.file && fs.existsSync(record.file)) {
-            const stat = fs.statSync(record.file);
-            if (stat.size > MAX_STORAGE_MEDIA_BYTES) {
-                if (DEBUG) console.log(`[ghost] media ${(stat.size / (1024 * 1024)).toFixed(1)} MB exceeds 30 MB, dropping`);
-                dropFromVault(record.file);
-                record.file = null;
-            }
-        }
-
-        G().ledger.set(id, record);
-        if (record.file) enqueueMedia(id, record.file);
-
-        if (G().ledger.size > LEDGER_MAX) {
-            const firstKey = G().ledger.keys().next().value;
-            const firstRec = G().ledger.get(firstKey);
-            if (firstRec?.file) dropFromVault(firstRec.file);
-            G().ledger.delete(firstKey);
-            removeFromQueue(firstKey);
-        }
-        scheduleSave();
-
-        if (DEBUG) console.log(`[ghost] stored ${id} text="${record.text.slice(0, 40)}" media=${record.media || '-'}`);
-    } catch (e) {
-        if (DEBUG) console.log('[ghost] remember error:', e.message);
-    }
+    const { text } = { text: bodyText(msg?.message) };
+    try { await captureMessage(sock, msg, { mode: 'all', text }); }
+    catch (e) { if (DEBUG) console.log('[ghost] remember error:', e.message); }
 }
 
 // ─────────────────────────────────────────────
@@ -385,10 +180,10 @@ export async function revealDelete(sock, msg) {
     const culprit = msg.participant || msg.key?.participant || msg.key?.remoteJid;
     const selfNum = digitsOf(sock.user?.id || '');
 
-    const rec = G().ledger.get(targetId);
+    const rec = getLedgerEntry(targetId);
     if (!rec) return;
 
-    // DM dikendalikan menu `.offin dm on|off`, grup tetap oleh `.ghost on|off`
+    // DM is controlled by `.offin dm on|off`; groups by `.ghost on|off`.
     const isDm = !rec.scope;
     if (isDm ? !dmEnabled : !s.on) return;
 
@@ -400,11 +195,7 @@ export async function revealDelete(sock, msg) {
     if (bestSender && digitsOf(bestSender) === selfNum) return;
 
     const owner = ownerJid();
-    const stamp = new Date().toLocaleString('en-GB', {
-        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
-        day: '2-digit', month: 'short', year: 'numeric',
-        hour: '2-digit', minute: '2-digit',
-    });
+    const stamp = stampNow();
 
     let scope = '';
     if (rec.scope) { try { scope = (await sock.groupMetadata(rec.scope)).subject; } catch {} }
@@ -443,12 +234,9 @@ export async function revealDelete(sock, msg) {
             else if (rec.media === 'sticker') await sock.sendMessage(owner, { sticker: { url: rec.file } });
             else if (rec.media === 'audio') await sock.sendMessage(owner, { audio: { url: rec.file }, mimetype: 'audio/mpeg', ...opts });
         } catch (e) { if (DEBUG) console.log('[ghost] reveal media failed:', e.message); }
-        dropFromVault(rec.file);
     }
 
-    G().ledger.delete(targetId);
-    removeFromQueue(targetId);
-    scheduleSave();
+    deleteLedgerEntry(targetId);
 }
 
 // ─────────────────────────────────────────────
@@ -476,7 +264,7 @@ export async function revealEdit(sock, msg) {
     if (processedEdits.has(editDedupeKey)) return;
     markProcessed(processedEdits, editDedupeKey);
 
-    const rec = targetId ? G().ledger.get(targetId) : null;
+    const rec = targetId ? getLedgerEntry(targetId) : null;
     const originalText = rec?.text || '';
     const editor = msg.participant || msg.key?.participant || msg.key?.remoteJid;
     const scopeJid = rec?.scope || (msg.key?.remoteJid?.endsWith('@g.us') ? msg.key.remoteJid : null);
@@ -487,24 +275,15 @@ export async function revealEdit(sock, msg) {
     if (bestEditor && digitsOf(bestEditor) === selfNum) return;
     if (bestOriginalSender && digitsOf(bestOriginalSender) === selfNum) return;
 
-    if (rec && targetId) {
-        rec.text = afterText || rec.text;
-        rec.editedAt = Date.now();
-        G().ledger.set(targetId, rec);
-        scheduleSave();
-    }
+    if (targetId) updateLedgerEntry(targetId, { text: afterText || originalText, editedAt: Date.now() });
 
-    const stamp = new Date().toLocaleString('en-GB', {
-        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
-        day: '2-digit', month: 'short', year: 'numeric',
-        hour: '2-digit', minute: '2-digit',
-    });
+    const stamp = stampNow();
 
     let scope = '';
     if (rec?.scope) { try { scope = (await sock.groupMetadata(rec.scope)).subject; } catch {} }
 
     const lines = [
-        `👻 *ghost G().ledger · edited*`, ``,
+        `👻 *ghost ledger · edited*`, ``,
         `*edited by ·* @${digitsOf(bestEditor)}`,
         `*original sender ·* @${digitsOf(bestOriginalSender)}`,
         `*when ·* ${stamp}`,
@@ -531,7 +310,7 @@ export async function revealSecretEdit(sock, msg) {
 
     const targetId = sem.targetMessageKey?.id || msg.key?.id;
     const editor = msg.key?.participant || msg.key?.remoteJid;
-    const rec = targetId ? G().ledger.get(targetId) : null;
+    const rec = targetId ? getLedgerEntry(targetId) : null;
     const scopeJid = rec?.scope || (msg.key?.remoteJid?.endsWith('@g.us') ? msg.key.remoteJid : null);
     const bestEditor = await getBestUserJid(editor, sock, scopeJid);
     const bestOriginalSender = await getBestUserJid(rec?.from || editor, sock, scopeJid);
@@ -542,17 +321,13 @@ export async function revealSecretEdit(sock, msg) {
     if (bestEditor && digitsOf(bestEditor) === selfNum) return;
     if (bestOriginalSender && digitsOf(bestOriginalSender) === selfNum) return;
 
-    const stamp = new Date().toLocaleString('en-GB', {
-        hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta',
-        day: '2-digit', month: 'short', year: 'numeric',
-        hour: '2-digit', minute: '2-digit',
-    });
+    const stamp = stampNow();
 
     let scope = '';
     if (rec?.scope) { try { scope = (await sock.groupMetadata(rec.scope)).subject; } catch {} }
 
     const lines = [
-        `👻 *ghost G().ledger · edited*`, ``,
+        `👻 *ghost ledger · edited*`, ``,
         `*edited by ·* @${digitsOf(bestEditor)}`,
         `*original sender ·* @${digitsOf(bestOriginalSender)}`,
         `*when ·* ${stamp}`,
@@ -565,34 +340,5 @@ export async function revealSecretEdit(sock, msg) {
         await sock.sendMessage(ownerJid(), { text: lines.join('\n'), mentions: [bestEditor, bestOriginalSender] });
     } catch (e) { if (DEBUG) console.log('[ghost] reveal secret failed:', e.message); }
 
-    if (rec && targetId) { rec.editedAt = Date.now(); G().ledger.set(targetId, rec); scheduleSave(); }
+    if (targetId) updateLedgerEntry(targetId, { editedAt: Date.now() });
 }
-
-// ─────────────────────────────────────────────
-//  Housekeeping — 24 h TTL sweep + orphan media GC
-// ─────────────────────────────────────────────
-setInterval(() => forEachSession(() => {
-    try {
-        const cutoff = Date.now() - CONFIG.memoryTTL;
-        let changed = false;
-        for (const [id, rec] of G().ledger.entries()) {
-            if (rec.at < cutoff) {
-                if (rec.file) dropFromVault(rec.file);
-                G().ledger.delete(id);
-                removeFromQueue(id);
-                changed = true;
-            }
-        }
-        for (let i = G().mediaQueue.length - 1; i >= 0; i--) {
-            const q = G().mediaQueue[i];
-            const rec = G().ledger.get(q.id);
-            if (!rec || rec.file !== q.file) {
-                try { dropFromVault(q.file); } catch {}
-                G().mediaQueue.splice(i, 1);
-            }
-        }
-        if (changed) scheduleSave();
-    } catch (e) {
-        if (DEBUG) console.log('[ghost] sweeper error:', e.message);
-    }
-}), 5 * 60 * 1000).unref?.();

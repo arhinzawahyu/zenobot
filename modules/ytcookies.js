@@ -9,6 +9,7 @@ import { downloadContentFromMessage } from '@whiskeysockets/baileys';
 import { sendWithCta } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { isOwner } from '../core/identity.js';
+import { CONFIG } from '../config.js';
 
 const DATA_ROOT = process.env.ZENO_DATA_DIR || process.cwd();
 const COOKIES_PATH = path.resolve(DATA_ROOT, 'data', 'youtube_cookies.txt');
@@ -49,7 +50,7 @@ export async function ytcookiesCommand(sock, chat, msg, args) {
     if (fs.existsSync(COOKIES_PATH)) {
       const stat = fs.statSync(COOKIES_PATH);
       const sizeKb = (stat.size / 1024).toFixed(2);
-      const modTime = new Date(stat.mtime).toLocaleString();
+      const modTime = new Date(stat.mtime).toLocaleString('en-GB', { hour12: true, timeZone: CONFIG.timezone || 'Asia/Jakarta' });
       return sendWithCta(sock, chat, `🍪 *YouTube Cookies Status*\n\nStatus: *ACTIVE*\nFile Size: ${sizeKb} KB\nLast Updated: ${modTime}\n\nTo update cookies, reply to a new cookies file or paste new cookies text with \`${p}ytcookies\`.`, { quoted: msg });
     } else {
       return sendWithCta(sock, chat, `🍪 *YouTube Cookies Status*\n\nStatus: *NOT SET*\n\nTo set cookies, type \`${p}ytcookies\` to see the step-by-step guide.`, { quoted: msg });

@@ -1,6 +1,9 @@
 // ─────────────────────────────────────────────
 // Zenobyza · modules/stickers.js
 //   .sticker (.s)  image / video / GIF  →  WhatsApp sticker (static or animated WebP)
+//                  no text           → plain sticker
+//                  `<teks bawah>|<teks atas>` → meme sticker (text burned bottom and/or top)
+//                  legacy `<text> [atas|bawah]` → single edge
 //                  a video WITH sound becomes ONE native sound sticker (lib/sound-sticker.js); if that fails, or with
 //                  `split`, it is the sticker + its audio. `mute` drops the audio. Replying to a sound sticker re-sends it.
 //   .toimg         sticker              →  image (JPEG; first frame if animated)
@@ -308,7 +311,19 @@ function captionFont() {
 
 const ffPath = (p) => p.replace(/\\/g, '/').replace(/:/g, '\\:');
 
-/** Where the caption goes: `atas`/`top` = top, anything else = bottom. */
+/** One drawtext filter: `text` burned at the given edge, outline + shadow, meme style. */
+function drawCaption(text, pos, txtPath, font) {
+  const safeText = text.replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/%/g, '%%');
+  fs.writeFileSync(txtPath, safeText, 'utf8');
+  const longest = Math.max(...safeText.split('\n').map((l) => l.length), 1);
+  const lines = safeText.split('\n').length;
+  const fontSize = Math.max(18, Math.min(64, Math.floor(Math.min(470 / (longest * 0.62), 190 / Math.max(1, lines * 1.15)))));
+  const y = pos === 'top' ? '26' : 'h-text_h-26';
+  return `drawtext=fontfile='${ffPath(font)}':textfile='${ffPath(txtPath)}':fontcolor=white:fontsize=${fontSize}` +
+    `:line_spacing=6:x=(w-text_w)/2:y=${y}:borderw=5:bordercolor=black@0.92:shadowx=2:shadowy=2:shadowcolor=black@0.5`;
+}
+
+/** Caption positions per old single-text mode: `atas`/`top` = top, anything else = bottom. */
 function captionPosition(args) {
   for (const a of String(args.join(' ')).toLowerCase().split(/[|\s]+/).filter(Boolean)) {
     if (/^(atas|top|up)$/.test(a)) return 'top';
@@ -318,8 +333,27 @@ function captionPosition(args) {
 }
 
 /**
- * `.sticker <text>` — burns the text onto the sticker.
- * `.sticker bawah|atas <text>` picks the edge. No text → plain sticker (stickerCommand).
+ * Parse the caption into { bottom, top }:
+ *   meme  — `.sticker <teks bawah>|<teks atas>`  (pipe = both edges; empty side skipped)
+ *   legacy— `.sticker <text> [atas|bawah]`       (single edge, chosen by keyword)
+ * Returns null when there is no text (plain sticker mode).
+ */
+function parseCaptions(args) {
+  const raw = args.join(' ').trim();
+  if (!raw) return null;
+  if (raw.includes('|')) {
+    const [bottom = '', top = ''] = raw.split('|').map((s) => s.trim()).map((s) => s.slice(0, 240));
+    return (bottom || top) ? { bottom, top } : null;
+  }
+  const text = args.filter((a) => !/^(bawah|atas|top|bottom|up|down)$/i.test(a)).join(' ').trim().slice(0, 240);
+  if (!text) return null;
+  return captionPosition(args) === 'top' ? { bottom: '', top: text } : { bottom: text, top: '' };
+}
+
+/**
+ * `.sticker <teks bawah>|<teks atas>` — meme sticker, text burned on the bottom and/or top edge.
+ * Works for media sent together with the command AND media being replied to.
+ * No text → plain sticker (stickerCommand).
  */
 export async function stickerWithCaption(sock, chat, msg, args = []) {
   const reply = (text) => sock.sendMessage(chat, { text }, { quoted: msg }).catch(() => {});
@@ -327,9 +361,8 @@ export async function stickerWithCaption(sock, chat, msg, args = []) {
   try {
     const m = unwrap(msg.message) || {};
     const media = classify(unwrap(contextOf(m)?.quotedMessage)) || classify(m);
-    const words = args.filter((a) => !/^(bawah|atas|top|bottom|up|down)$/i.test(a));
-    const text = words.join(' ').trim().slice(0, 240);
-    if (!media || !text) return await stickerCommand(sock, chat, msg, args);
+    const captions = parseCaptions(args);
+    if (!media || !captions) return await stickerCommand(sock, chat, msg, args);
 
     const declared = Number(media.node.fileLength || 0);
     if (declared > MAX_INPUT_BYTES) return await reply('⚠️ That file is too large for a sticker (max 25 MB).');
@@ -337,7 +370,6 @@ export async function stickerWithCaption(sock, chat, msg, args = []) {
     if (!font || !(await ffmpegHasFilter('drawtext'))) {
       return await reply('⚠️ This server\'s FFmpeg has no text renderer or no font installed (set `ATTP_FONT=/path/to/font.ttf`).');
     }
-    const pos = captionPosition(args);
     const userCrop = args.some((a) => /^(crop|fill|full)$/i.test(a));
     const mute = args.some((a) => /^(mute|muted|noaudio|nosound|silent)$/i.test(a));
 
@@ -345,25 +377,28 @@ export async function stickerWithCaption(sock, chat, msg, args = []) {
       const id = uid();
       const inputPath = path.join(getTmpDir(), `meme_in_${id}.bin`);
       const outputPath = path.join(getTmpDir(), `meme_out_${id}.webp`);
-      const txtPath = path.join(getTmpDir(), `meme_txt_${id}.txt`);
-      files.push(inputPath, outputPath, txtPath);
+      files.push(inputPath, outputPath);
+
+      const draws = [];
+      if (captions.bottom) {
+        const txtPath = path.join(getTmpDir(), `meme_txt_b_${id}.txt`);
+        files.push(txtPath);
+        draws.push(drawCaption(captions.bottom, 'bottom', txtPath, font));
+      }
+      if (captions.top) {
+        const txtPath = path.join(getTmpDir(), `meme_txt_t_${id}.txt`);
+        files.push(txtPath);
+        draws.push(drawCaption(captions.top, 'top', txtPath, font));
+      }
+      const extraVf = draws.join(',');           // first drawtext = bottom, second = top
+
       await downloadToFile(media.node, media.kind, inputPath);
-
-      const safeText = text.replace(/\r/g, '').replace(/[^\S\n]+/g, ' ').replace(/%/g, '%%');
-      fs.writeFileSync(txtPath, safeText, 'utf8');
-      const longest = Math.max(...safeText.split('\n').map((l) => l.length), 1);
-      const lines = safeText.split('\n').length;
-      const fontSize = Math.max(18, Math.min(64, Math.floor(Math.min(470 / (longest * 0.62), 190 / Math.max(1, lines * 1.15)))));
-      const y = pos === 'top' ? '26' : 'h-text_h-26';
-      const draw = `drawtext=fontfile='${ffPath(font)}':textfile='${ffPath(txtPath)}':fontcolor=white:fontsize=${fontSize}` +
-        `:line_spacing=6:x=(w-text_w)/2:y=${y}:borderw=5:bordercolor=black@0.92:shadowx=2:shadowy=2:shadowcolor=black@0.5`;
-
       let info = { audio: false, duration: null };
       if (media.animated && !mute) info = await probeMedia(inputPath);
       const withAudio = info.audio;
       const crop = userCrop || (withAudio && !args.some((a) => /^split$/i.test(a)));
 
-      const seconds = await encodeSticker(inputPath, outputPath, { animated: media.animated, crop, extraVf: draw });
+      const seconds = await encodeSticker(inputPath, outputPath, { animated: media.animated, crop, extraVf });
       const audioSeconds = info.duration && seconds ? Math.max(1, Math.min(seconds, Math.ceil(info.duration))) : seconds;
       await sock.sendMessage(chat, { sticker: { url: outputPath }, ...(media.animated ? { isAnimated: true } : {}) }, { quoted: msg });
 

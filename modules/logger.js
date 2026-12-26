@@ -8,6 +8,18 @@ import path from 'node:path';
 import { logsPath } from '../core/paths.js';
 import { getBestUserJid } from '../core/jid-resolver.js';
 import { perSession, sessionLocal, registerFlusher } from '../core/context.js';
+import { CONFIG } from '../config.js';
+
+// All history timestamps are wall-clock time in the bot timezone (WIB / Asia/Jakarta),
+// never the server's local time.
+const wallParts = (d) => {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: CONFIG.timezone || 'Asia/Jakarta', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).formatToParts(d);
+  const get = (t) => parts.find((p) => p.type === t)?.value || '';
+  return { y: get('year'), m: get('month'), day: get('day'), h: get('hour'), i: get('minute'), s: get('second') };
+};
 
 const FLUSH_MS = 2000;
 
@@ -82,13 +94,11 @@ export async function logMessageHistory({
     if (msgId && isDuplicateMsg(msgId)) return;
 
     const now = timestamp ? new Date(timestamp) : new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
-    const dateStr = `${year}-${month}-${day}`;
-    const hours = String(now.getHours()).padStart(2, '0');
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const w = wallParts(now);
+    const dateStr = `${w.y}-${w.m}-${w.day}`;
+    const hours = w.h;
+    const minutes = w.i;
+    const seconds = w.s;
 
     const logFileName = `messages_${sessionId}_${dateStr}.txt`;
     const logFilePath = path.join(logsPath(), logFileName);

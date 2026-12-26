@@ -1,5 +1,10 @@
 // router.js — Zenobyza full router (lazy cold commands)
-import { remember, revealDelete, revealEdit, revealSecretEdit, ghostCommand, classifyMessage, getLedgerEntry } from './modules/ghost.js';
+// Setiap fitur berdiri sendiri: router hanya memanggil handler fitur.
+// Plumbing bersama (klasifikasi amplop protokol + ledger pesan) hidup di core/,
+// bukan di dalam modul fitur manapun (ghost hanyalah salah satu fitur).
+import { revealDelete, revealEdit, revealSecretEdit, ghostCommand } from './modules/ghost.js';
+import { classifyMessage, bodyText } from './core/wa-protocol.js';
+import { remember as rememberMessage, getLedgerEntry } from './core/ledger.js';
 import { logMessageHistory } from './modules/logger.js';
 import { peekCommand } from './modules/peek.js';
 import { lurkCommand, lurkTick } from './modules/lurk.js';
@@ -312,8 +317,14 @@ const CRITICAL_COMMANDS = new Set([
 // commands that must answer instantly even while the bot is being throttled
 const LIMITER_EXEMPT = new Set(['cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom', 'ping', 'alive', 'uptime', 'restart', 'replymode', 'imenu']);
 
-// Zenobyza minimal: semua menu/command dihapus kecuali kontrol fitur offin.
-const ALLOWED_COMMANDS = new Set(['offin']);
+// Zenobyza minimal: hanya fitur yang tercantum di sini yang aktif.
+const ALLOWED_COMMANDS = new Set([
+  'offin',
+  // menu
+  'menu', 'help', 'fitur', 'features',
+  // sticker suite (stiker / meme)
+  'sticker', 's', 'toimg', 'tovid',
+]);
 
 const attachedSockets = new WeakSet();
 
@@ -447,7 +458,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
       }
       if (kind === 'secret_edit') { await revealSecretEdit(sock, msg); continue; }
 
-      try { await remember(sock, msg); } catch (e) { console.error('[router] remember', e.message); }
+      try { await rememberMessage(sock, msg, { mode: 'all', text: bodyText(msg?.message) }); } catch (e) { console.error('[router] remember', e.message); }
       // Auto view-once capture: run for every incoming message, before command filtering.
       // auto-peek retired: view-once capture (lib/capture.js) + ghost ledger cover this.
 
@@ -550,7 +561,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
         'speedtest', 'npm', 'unroll', 'web2img', 'webss', 'tempmail', 'readmail', 'whatanime',
         'githubdiff', 'urban', 'slang', 'gali', 'waveform', '8d', 'bassboost', 'robot', 'vocal', 'hd', 'enhance',
-        'channelinfo', 'unit', 'commandcount', 'meme', 'gclone', 'revoke', 'gshield', 'fakereply',
+        'channelinfo', 'unit', 'commandcount', 'meme', 'sticker', 's', 'toimg', 'tovid', 'gclone', 'revoke', 'gshield', 'fakereply',
         'antipromote', 'antidemote', 'purge', 'antibot', 'warn', 'warns', 'resetwarns', 'privacy', 'stealfull',
         'hddp', 'fulldp', 'vv', 'viewonce',
         'tagallnoadmin', 'hidetagnoadmin', 'apk', 'betaapk', 'mobileinfo', 'laptopinfo',

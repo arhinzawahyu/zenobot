@@ -441,7 +441,7 @@ export const REGISTRY = [
       c('.hd / .enhance'),
       c('.meme "top" | "bottom"'),
       c('.sticker / .s'),
-      c('.sticker <text> [atas|bawah]'),
+      c('.sticker <teks bawah>|<teks atas>'),
       c('.sticker [crop|split|mute]'),
       c('.toimg / .tovid'),
       c('.fancy <text>'),
@@ -719,7 +719,7 @@ function visibleRegistry(isOwnerUser) {
 }
 
 function clockParts() {
-  const tz = CONFIG?.timezone || 'UTC';
+  const tz = CONFIG?.timezone || 'Asia/Jakarta';
   const now = new Date();
   const f = (opts) => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...opts }).format(now); } catch { return new Intl.DateTimeFormat('en-GB', opts).format(now); } };
   return {

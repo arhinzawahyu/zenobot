@@ -534,7 +534,7 @@ export async function channelinfoCommand(sock, chat, msg, args) {
     const subscribers = meta.subscribers || meta.thread_metadata?.subscribers_count || 'N/A';
     const verification = meta.verification || meta.thread_metadata?.verification || 'PLAIN';
     const isVerified = verification !== 'PLAIN' && verification !== 'NONE' ? '✅ Verified' : '❌ Standard';
-    const createdDate = meta.creation_time ? new Date(meta.creation_time * 1000).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'N/A';
+    const createdDate = meta.creation_time ? new Date(meta.creation_time * 1000).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: CONFIG.timezone || 'Asia/Jakarta' }) : 'N/A';
     const jid = meta.id || meta.thread_metadata?.id || 'N/A';
 
     const report = [
