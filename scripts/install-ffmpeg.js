@@ -31,6 +31,16 @@ function ffmpegWorks(bin = 'ffmpeg') {
   } catch { return false; }
 }
 
+/** Detects the Termux "installed but broken" state: `CANNOT LINK EXECUTABLE "ffmpeg": library "libssl.so.4" not found`. */
+function missingSharedLib() {
+  try {
+    const r = spawnSync('ffmpeg', ['-version'], { timeout: 4000, encoding: 'utf8' });
+    const out = `${r.stderr || ''}${r.stdout || ''}`;
+    const m = /CANNOT LINK EXECUTABLE "ffmpeg": library "([^"]+)" not found/i.exec(out);
+    return m ? m[1] : null;
+  } catch { return null; }
+}
+
 const isTermux = (() => {
   if (String(process.env.PREFIX || process.env.SHELL || '').includes('com.termux')) return true;
   try { return process.platform === 'android' || fs.existsSync('/data/data/com.termux'); } catch { return false; }
@@ -48,8 +58,25 @@ function main() {
 
   let ok = false;
   if (isTermux) {
+    // ffmpeg present but its libs are stale (e.g. libssl.so.4 not found after partial
+    // upgrades / mixed mirrors) → a full pkg upgrade fixes the dependency tree.
+    const lib = missingSharedLib();
+    if (lib && !process.env.ZENO_NO_PKGUPGRADE) {
+      say(`ffmpeg exists but is broken (missing ${lib}) → pkg upgrade -y …`);
+      ok = run('pkg', ['upgrade', '-y']) && ffmpegWorks();
+      if (!ok) return say(`⚠️ still broken after upgrade. Run in Termux: pkg upgrade -y  (then restart the bot). If it persists, remove the duplicated repo in /etc/apt/sources.list.d/ (hope2333-*.list).`);
+      say('✅ ffmpeg fixed by pkg upgrade.');
+      return finish();
+    }
     say('Termux detected → pkg install -y ffmpeg (ffprobe ships inside it)');
     ok = run('pkg', ['install', '-y', 'ffmpeg']) && ffmpegWorks();
+    if (!ok) {
+      const lib2 = missingSharedLib();
+      if (lib2 && !process.env.ZENO_NO_PKGUPGRADE) {
+        say(`installed, but missing ${lib2} → pkg upgrade -y …`);
+        ok = run('pkg', ['upgrade', '-y']) && ffmpegWorks();
+      }
+    }
   } else {
     if (process.platform === 'linux' && (typeof process.getuid !== 'function' || process.getuid() === 0)) {
       say('Linux root → apt-get install -y ffmpeg');
@@ -68,6 +95,11 @@ function main() {
     return say('⚠️ ffmpeg could not be installed automatically. Install it manually (`pkg install ffmpeg -y` on Termux), then restart the bot — every boot retries automatically.');
   }
 
+  return finish();
+}
+
+/** Fresh install (or repair) succeeded → exit so the launcher respawns the bot with ffmpeg. */
+function finish() {
   say('✅ ffmpeg installed — restarting the bot so it is picked up…');
   setTimeout(() => process.exit(RESTART_CODE), 800);
 }
