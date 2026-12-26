@@ -58,6 +58,9 @@ import {
 import { CONFIG } from './config.js';
 import { dispatch, dispatchStatus, dispatchUpdate } from './router.js';
 import { logMessageHistory } from './modules/logger.js';
+// ffmpeg/ffprobe auto-install (idempotent): in case the app did not start via
+// `npm start`, still ensure ffmpeg exists (pkg on Termux, apt/npm-static elsewhere).
+import './scripts/install-ffmpeg.js';
 import { trace } from './modules/debug.js';
 import { startScheduler, stopScheduler } from './modules/schedule.js';
 import { startPresenceHeartbeat, stopPresenceHeartbeat } from './modules/presence.js';
