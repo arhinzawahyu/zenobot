@@ -203,7 +203,6 @@ const cpuCommand        = lazy('./modules/ping.js', 'cpuCommand');
 const gpuCommand        = lazy('./modules/ping.js', 'gpuCommand');
 const ramCommand        = lazy('./modules/ping.js', 'ramCommand');
 const romCommand        = lazy('./modules/ping.js', 'romCommand');
-const imenuCommand      = lazy('./modules/help.js', 'imenuCommand');
 
 const gitdlCommand = lazy('./modules/downloader.js', 'gitdlCommand');
 const mfdlCommand  = lazy('./modules/downloader.js', 'mfdlCommand');
@@ -309,13 +308,13 @@ const CRITICAL_COMMANDS = new Set([
   'addsession', 'delsession', 'replymode', 'install', 'uninstall',
   'setvar', 'getvar', 'delvar',
   'addowner', 'delowner', 'ownerlist', 'setowner', 'dlcap', 'disk',
-  'cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom', 'imenu',
+  'cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom',
   'gitdl', 'mfdl', 'url', 'pdl', 'pdlzip', 'restart', 'pinchat', 'unpinchat', 'pdd', 'tag',
   'ytcookies', 'igzip', 'igstory', 'igsearch', 'igprofile',
 ]);
 
 // commands that must answer instantly even while the bot is being throttled
-const LIMITER_EXEMPT = new Set(['cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom', 'ping', 'alive', 'uptime', 'restart', 'replymode', 'imenu']);
+const LIMITER_EXEMPT = new Set(['cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom', 'ping', 'alive', 'uptime', 'restart', 'replymode']);
 
 // Zenobyza minimal: hanya fitur yang tercantum di sini yang aktif.
 const ALLOWED_COMMANDS = new Set([
@@ -906,7 +905,6 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'disk': await diskCommand(csock, chat, msg, rest); break;
           case 'cpulimit': await cpulimitCommand(csock, chat, msg, rest); break;
           case 'ramlimit': await ramlimitCommand(csock, chat, msg, rest); break;
-          case 'imenu': await imenuCommand(csock, chat, msg, rest); break;
           case 'cpu': await cpuCommand(csock, chat, msg); break;
           case 'gpu': await gpuCommand(csock, chat, msg); break;
           case 'ram': await ramCommand(csock, chat, msg); break;
