@@ -1,15 +1,19 @@
 // ─────────────────────────────────────────────
 // Zenobyza · scripts/install-ffmpeg.js
 // Makes ffmpeg/ffprobe available automatically after `npm install` / `npm start`
-// (wired via the postinstall + prestart hooks), so a plain `git pull` → `npm start`
-// on a fresh device just works — including Termux/Android where the static
-// ffmpeg packages ship no build.
+// and at every bot boot (start.js imports this), so a plain
+// `git pull` → `bash zenobot.sh` / `npm start` just works — including
+// Termux/Android where the static ffmpeg packages ship no build.
 //
 // Behaviour (idempotent, never throws):
 //   1. ffmpeg already callable            → nothing to do
-//   2. Termux / Android                    → `pkg install -y ffmpeg ffprobe`
+//   2. Termux / Android                    → `pkg install -y ffmpeg`
+//      (Termux has NO separate ffprobe package — ffprobe ships inside ffmpeg;
+//       asking for it makes apt fail the whole install)
 //   3. Linux root with apt                 → `apt-get install -y ffmpeg`
 //   4. otherwise (linux/macOS/win server)  → `npm i --no-save ffmpeg-static ffprobe-static`
+// After a successful fresh install the process exits with code 23 so the
+// launcher/PM2/worker respawns the bot and the new ffmpeg is picked up instantly.
 // Manual run: node scripts/install-ffmpeg.js
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
@@ -19,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const say = (m) => console.log(`[install-ffmpeg] ${m}`);
+const RESTART_CODE = 23;
 
 function ffmpegWorks(bin = 'ffmpeg') {
   try {
@@ -37,28 +42,34 @@ function run(cmd, args, opts = {}) {
 }
 
 function main() {
+  if (process.env.ZENO_NO_FFINSTALL === '1') return say('disabled (ZENO_NO_FFINSTALL=1) — skipped.');
   if (ffmpegWorks()) return say('ffmpeg already installed — nothing to do.');
-  try { say('ffmpeg not found — installing…'); } catch {}
+  say('ffmpeg not found — installing…');
 
+  let ok = false;
   if (isTermux) {
-    say('Termux detected → pkg install -y ffmpeg ffprobe');
-    if (run('pkg', ['install', '-y', 'ffmpeg', 'ffprobe']) && ffmpegWorks()) return say('✅ ffmpeg installed via pkg.');
-    return say('⚠️ Could not install automatically. Run manually: `pkg install ffmpeg -y` then restart the bot.');
-  }
-
-  if (process.platform === 'linux' && (typeof process.getuid !== 'function' || process.getuid() === 0)) {
-    say('Linux root → apt-get install -y ffmpeg');
-    if (run('apt-get', ['update']) && run('apt-get', ['install', '-y', 'ffmpeg']) && ffmpegWorks()) return say('✅ ffmpeg installed via apt.');
-    say('apt install failed — trying the npm static build instead…');
-  }
-
-  say('Server/other platform → npm i --no-save ffmpeg-static ffprobe-static');
-  try {
-    if (run('npm', ['install', '--no-save', 'ffmpeg-static', 'ffprobe-static'], { cwd: ROOT }) && ffmpegWorks()) {
-      return say('✅ ffmpeg available through the npm static build.');
+    say('Termux detected → pkg install -y ffmpeg (ffprobe ships inside it)');
+    ok = run('pkg', ['install', '-y', 'ffmpeg']) && ffmpegWorks();
+  } else {
+    if (process.platform === 'linux' && (typeof process.getuid !== 'function' || process.getuid() === 0)) {
+      say('Linux root → apt-get install -y ffmpeg');
+      ok = run('apt-get', ['update']) && run('apt-get', ['install', '-y', 'ffmpeg']) && ffmpegWorks();
+      if (!ok) say('apt install failed — trying the npm static build instead…');
     }
-  } catch (e) { say('npm install failed:', e?.message); }
-  return say('⚠️ ffmpeg could not be installed automatically. Install it manually, then restart the bot (npm start auto-retries).');
+    if (!ok) {
+      say('Server/other platform → npm i --no-save ffmpeg-static ffprobe-static');
+      try {
+        ok = run('npm', ['install', '--no-save', 'ffmpeg-static', 'ffprobe-static'], { cwd: ROOT }) && ffmpegWorks();
+      } catch (e) { say('npm install failed:', e?.message); }
+    }
+  }
+
+  if (!ok) {
+    return say('⚠️ ffmpeg could not be installed automatically. Install it manually (`pkg install ffmpeg -y` on Termux), then restart the bot — every boot retries automatically.');
+  }
+
+  say('✅ ffmpeg installed — restarting the bot so it is picked up…');
+  setTimeout(() => process.exit(RESTART_CODE), 800);
 }
 
 main();
