@@ -231,7 +231,7 @@ export async function stickerCommand(sock, chat, msg, args = []) {
     const media = classify(quoted) || classify(m);
 
     if (!media) {
-      return await reply('🎨 *sticker*\n\n❗ No image/video detected. Send the photo/video together with the caption `.sticker ...`, or reply to one with `.sticker`.\n\nTips: add `crop` to fill the square. Video with sound → one sound sticker (`split` = sticker + audio, `mute` = no audio).');
+      return await reply('🎨 *sticker*\n\n❗ No image/video detected. Send the photo/video together with the caption `.sticker ...`, or reply to one with `.sticker`.\n\nTips: `"teks kamu"` = satu teks rapat (spasi aman). Video with sound → one sound sticker (`split` = sticker + audio, `mute` = no audio).');
     }
     const declared = Number(media.node.fileLength || 0);
     if (declared > MAX_INPUT_BYTES) {
@@ -347,12 +347,32 @@ function captionPosition(args) {
 /**
  * Parse the caption into { bottom, top }:
  *   meme  — `.sticker <teks bawah>|<teks atas>`  (pipe = both edges; empty side skipped)
+ *   quote — `.sticker "teks bawah" "teks atas"`  (quoted phrase = ONE text, spaces kept)
  *   legacy— `.sticker <text> [atas|bawah]`       (single edge, chosen by keyword)
  * Returns null when there is no text (plain sticker mode).
  */
 function parseCaptions(args) {
   const raw = args.join(' ').trim();
   if (!raw) return null;
+
+  // "..." keeps a phrase as one piece: spaces stay, and words inside the quotes
+  // ("atas", "crop", "split", …) are literal text, never keywords or flags.
+  const quoted = [];
+  const unquoted = raw.replace(/"([^"]*)"|\u201c([^\u201d]*)\u201d/g, (_, a, b) => {
+    const t = (a ?? b).trim();
+    if (t) quoted.push(t);
+    return ' ';
+  });
+
+  if (quoted.length) {
+    if (quoted.length >= 2) return { bottom: quoted[0].slice(0, 240), top: quoted[1].slice(0, 240) };
+    const tail = unquoted.replace(/\s+/g, ' ').trim();
+    const t = quoted[0].slice(0, 240);
+    return /(atas|top|up)\b/i.test(tail) && !/(bawah|bottom|down)\b/i.test(tail)
+      ? { bottom: '', top: t }
+      : { bottom: t, top: '' };
+  }
+
   if (raw.includes('|')) {
     const [bottom = '', top = ''] = raw.split('|').map((s) => s.trim()).map((s) => s.slice(0, 240));
     return (bottom || top) ? { bottom, top } : null;
